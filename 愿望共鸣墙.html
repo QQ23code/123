@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>愿望共鸣墙 - 你并不孤单</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #ff9a8b;
+            --primary-light: #ffcdc2;
+            --secondary: #6a5af9;
+            --secondary-light: #a29bfe;
+            --accent: #4ecdc4;
+            --dark: #2d3436;
+            --light: #f9f7fe;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f7fe 0%, #f0edff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            color: var(--primary);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .stat-box {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 25px;
+            box-shadow: 0 8px 20px var(--shadow);
+            min-width: 150px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: #777;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* 愿望墙样式 */
+        .wish-wall-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .wish-wall {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(106, 90, 249, 0.1);
+            height: 700px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wall-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wish-wall-area {
+            position: relative;
+            height: calc(100% - 70px);
+            background: #fcfaff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px dashed #e2deff;
+        }
+        
+        /* 愿望卡片样式 */
+        .wish-card {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            width: 220px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 1;
+            border-top: 5px solid;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .wish-card:hover {
+            transform: scale(1.05) !important;
+            z-index: 100;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .wish-card.pink {
+            border-color: var(--primary);
+        }
+        
+        .wish-card.blue {
+            border-color: var(--secondary);
+        }
+        
+        .wish-card.green {
+            border-color: var(--accent);
+        }
+        
+        .wish-card.yellow {
+            border-color: #fdcb6e;
+        }
+        
+        .wish-text {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .wish-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .wish-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .wish-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .resonance-indicator {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .pink .resonance-indicator {
+            background: var(--primary);
+        }
+        
+        .blue .resonance-indicator {
+            background: var(--secondary);
+        }
+        
+        .green .resonance-indicator {
+            background: var(--accent);
+        }
+        
+        .yellow .resonance-indicator {
+            background: #fdcb6e;
+        }
+        
+        /* 提交表单样式 */
+        .wish-form-container {
+            flex: 0 0 400px;
+            min-width: 300px;
+        }
+        
+        .wish-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(106, 90, 249, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e2deff;
+            border-radius: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-light);
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(106, 90, 249, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 共鸣效果样式 */
+        .resonance-effect {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(106, 90, 249, 0.1);
+        }
+        
+        .resonance-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resonance-list {
+            list-style: none;
+        }
+        
+        .resonance-item {
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 15px;
+            background: #fcfaff;
+            border-radius: 0 12px 12px 0;
+            transition: transform 0.3s;
+        }
+        
+        .resonance-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .resonance-text {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .resonance-count {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* 动画效果 */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1100px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .wish-form-container {
+                flex: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .wish-wall {
+                height: 500px;
+            }
+            
+            .wish-card {
+                width: 180px;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 10px;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .stat-box {
+                min-width: 120px;
+                padding: 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* 波纹动画 */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(106, 90, 249, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>愿望共鸣墙</span>
+            </div>
+            <h1>你并不孤单</h1>
+            <p class="subtitle">在这里，匿名分享你的愿望，看看有多少人与你有着相似的期盼与焦虑。每一次共鸣，都是彼此温暖的证明。</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="total-wishes">1,247</div>
+                    <div class="stat-label">愿望已上墙</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="today-wishes">24</div>
+                    <div class="stat-label">今日新增</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="resonance-count">386</div>
+                    <div class="stat-label">共鸣匹配</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="active-users">83</div>
+                    <div class="stat-label">此刻在线</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="wish-wall-container">
+                <div class="wish-wall">
+                    <h2 class="wall-title"><i class="fas fa-thumbtack"></i> 愿望共鸣墙</h2>
+                    <div class="wish-wall-area" id="wish-wall-area">
+                        <!-- 愿望卡片将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="wish-form-container">
+                <div class="wish-form">
+                    <h2 class="form-title"><i class="fas fa-feather-alt"></i> 分享你的愿望</h2>
+                    <form id="wish-form">
+                        <div class="form-group">
+                            <label for="wish-text">写下你的愿望或担忧：</label>
+                            <textarea id="wish-text" placeholder="例如：希望下周的演讲不紧张；希望面试顺利通过；希望今晚能睡个好觉..." maxlength="120"></textarea>
+                            <div class="char-count"><span id="char-count">0</span>/120</div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> 匿名分享到共鸣墙
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="resonance-effect">
+                    <h2 class="resonance-title"><i class="fas fa-users"></i> 今日高频共鸣</h2>
+                    <ul class="resonance-list" id="resonance-list">
+                        <!-- 共鸣列表将通过JavaScript动态生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 愿望数据
+        const wishData = [
+            { id: 1, text: "希望下周的演讲不紧张", category: "anxiety", color: "pink", time: "2小时前", count: 12 },
+            { id: 2, text: "希望能顺利通过期末考试", category: "study", color: "blue", time: "5小时前", count: 8 },
+            { id: 3, text: "希望面试能顺利通过", category: "career", color: "green", time: "1天前", count: 15 },
+            { id: 4, text: "希望家人身体健康平安", category: "family", color: "yellow", time: "3小时前", count: 23 },
+            { id: 5, text: "希望今晚能睡个好觉", category: "health", color: "pink", time: "6小时前", count: 18 },
+            { id: 6, text: "希望能克服社交恐惧", category: "anxiety", color: "blue", time: "1天前", count: 11 },
+            { id: 7, text: "希望能找到人生方向", category: "life", color: "green", time: "2天前", count: 9 },
+            { id: 8, text: "希望能攒够钱去旅行", category: "dream", color: "yellow", time: "4小时前", count: 7 },
+            { id: 9, text: "希望能学会拒绝别人", category: "growth", color: "pink", time: "1天前", count: 14 },
+            { id: 10, text: "希望工作压力能小一点", category: "career", color: "blue", time: "8小时前", count: 20 },
+            { id: 11, text: "希望能坚持健身计划", category: "health", color: "green", time: "2天前", count: 6 },
+            { id: 12, text: "希望能和ta的关系更好", category: "relationship", color: "yellow", time: "1天前", count: 13 },
+            { id: 13, text: "希望不要总是拖延", category: "growth", color: "pink", time: "3小时前", count: 22 },
+            { id: 14, text: "希望能找到志同道合的朋友", category: "social", color: "blue", time: "5小时前", count: 10 },
+            { id: 15, text: "希望下个月的项目能成功", category: "career", color: "green", time: "1天前", count: 5 }
+        ];
+        
+        // 今日高频共鸣数据
+        const resonanceData = [
+            { text: "希望下周的演讲不紧张", count: 12 },
+            { text: "希望工作压力能小一点", count: 20 },
+            { text: "希望今晚能睡个好觉", count: 18 },
+            { text: "希望家人身体健康平安", count: 23 },
+            { text: "希望不要总是拖延", count: 22 }
+        ];
+        
+        // DOM元素
+        const wishWallArea = document.getElementById('wish-wall-area');
+        const wishForm = document.getElementById('wish-form');
+        const wishText = document.getElementById('wish-text');
+        const charCount = document.getElementById('char-count');
+        const resonanceList = document.getElementById('resonance-list');
+        const totalWishesEl = document.getElementById('total-wishes');
+        const todayWishesEl = document.getElementById('today-wishes');
+        const resonanceCountEl = document.getElementById('resonance-count');
+        const activeUsersEl = document.getElementById('active-users');
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 随机生成一些统计数字动画
+            animateNumbers();
+            
+            // 渲染愿望墙
+            renderWishWall();
+            
+            // 渲染共鸣列表
+            renderResonanceList();
+            
+            // 设置字符计数器
+            wishText.addEventListener('input', updateCharCount);
+            
+            // 处理表单提交
+            wishForm.addEventListener('submit', handleWishSubmit);
+            
+            // 创建波纹效果
+            createRippleEffect();
+        });
+        
+        // 渲染愿望墙
+        function renderWishWall() {
+            wishWallArea.innerHTML = '';
+            
+            wishData.forEach(wish => {
+                const card = document.createElement('div');
+                card.className = `wish-card ${wish.color}`;
+                
+                // 随机位置
+                const maxX = wishWallArea.clientWidth - 220;
+                const maxY = wishWallArea.clientHeight - 180;
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                card.style.left = `${randomX}px`;
+                card.style.top = `${randomY}px`;
+                
+                // 随机浮动延迟
+                card.style.animationDelay = `${Math.random() * 5}s`;
+                
+                card.innerHTML = `
+                    <div class="wish-text">${wish.text}</div>
+                    <div class="wish-meta">
+                        <div class="wish-time">
+                            <i class="far fa-clock"></i> ${wish.time}
+                        </div>
+                        <div class="wish-count">
+                            <i class="fas fa-heart"></i> ${wish.count}
+                        </div>
+                    </div>
+                    <div class="resonance-indicator">
+                        <i class="fas fa-users"></i>
+                    </div>
+                `;
+                
+                // 添加点击效果
+                card.addEventListener('click', function() {
+                    showResonancePopup(wish);
+                    createRipple(this);
+                });
+                
+                wishWallArea.appendChild(card);
+            });
+        }
+        
+        // 渲染共鸣列表
+        function renderResonanceList() {
+            resonanceList.innerHTML = '';
+            
+            resonanceData.forEach(item => {
+                const listItem = document.createElement('li');
+                listItem.className = 'resonance-item';
+                listItem.innerHTML = `
+                    <div class="resonance-text">${item.text}</div>
+                    <div class="resonance-count">
+                        <i class="fas fa-user-friends"></i>
+                        <span>${item.count} 人有相同愿望</span>
+                    </div>
+                `;
+                
+                resonanceList.appendChild(listItem);
+            });
+        }
+        
+        // 更新字符计数
+        function updateCharCount() {
+            const count = wishText.value.length;
+            charCount.textContent = count;
+            
+            if (count > 100) {
+                charCount.style.color = '#ff6b6b';
+            } else if (count > 80) {
+                charCount.style.color = '#fdcb6e';
+            } else {
+                charCount.style.color = '#999';
+            }
+        }
+        
+        // 处理愿望提交
+        function handleWishSubmit(e) {
+            e.preventDefault();
+            
+            const wishTextValue = wishText.value.trim();
+            
+            if (!wishTextValue) {
+                alert('请输入您的愿望');
+                return;
+            }
+            
+            if (wishTextValue.length < 3) {
+                alert('愿望内容太短了，请详细描述');
+                return;
+            }
+            
+            // 创建新的愿望
+            const newWish = {
+                id: wishData.length + 1,
+                text: wishTextValue,
+                category: "new",
+                color: getRandomColor(),
+                time: "刚刚",
+                count: 1
+            };
+            
+            // 添加到愿望数据
+            wishData.push(newWish);
+            
+            // 更新统计数据
+            updateStats();
+            
+            // 重新渲染愿望墙
+            renderWishWall();
+            
+            // 清空表单
+            wishText.value = '';
+            updateCharCount();
+            
+            // 显示成功消息
+            showSuccessMessage();
+        }
+        
+        // 获取随机颜色
+        function getRandomColor() {
+            const colors = ['pink', 'blue', 'green', 'yellow'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // 显示共鸣弹窗
+        function showResonancePopup(wish) {
+            // 在实际应用中，这里可能会显示一个模态框，展示相似的愿望
+            // 这里我们简化处理，显示一个提示
+            const similarWishes = wishData.filter(item => 
+                item.category === wish.category && item.id !== wish.id
+            ).slice(0, 3);
+            
+            let message = `你的愿望"${wish.text}"`;
+            
+            if (similarWishes.length > 0) {
+                message += ` 与 ${similarWishes.length} 个愿望相似：\n`;
+                similarWishes.forEach(item => {
+                    message += `• ${item.text}\n`;
+                });
+                message += `\n你并不孤单，很多人有相似的期盼。`;
+            } else {
+                message += ` 是独特的，但依然会有人理解你的感受。`;
+            }
+            
+            alert(message);
+        }
+        
+        // 更新统计数据
+        function updateStats() {
+            // 更新总愿望数
+            const currentTotal = parseInt(totalWishesEl.textContent.replace(',', ''));
+            totalWishesEl.textContent = (currentTotal + 1).toLocaleString();
+            
+            // 更新今日新增
+            const currentToday = parseInt(todayWishesEl.textContent);
+            todayWishesEl.textContent = currentToday + 1;
+            
+            // 更新共鸣匹配数（随机增加）
+            const currentResonance = parseInt(resonanceCountEl.textContent);
+            const newResonance = currentResonance + Math.floor(Math.random() * 3);
+            resonanceCountEl.textContent = newResonance;
+            
+            // 更新在线用户（随机变化）
+            const currentUsers = parseInt(activeUsersEl.textContent);
+            const userChange = Math.floor(Math.random() * 5) - 2; // -2 到 +2
+            const newUsers = Math.max(50, currentUsers + userChange);
+            activeUsersEl.textContent = newUsers;
+        }
+        
+        // 显示成功消息
+        function showSuccessMessage() {
+            const message = document.createElement('div');
+            message.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(to right, #4ecdc4, #6a5af9);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(106, 90, 249, 0.3);
+                z-index: 1000;
+                animation: fadeIn 0.5s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                max-width: 300px;
+            `;
+            
+            message.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>愿望已上墙！</strong><br>
+                    <small>你的匿名愿望已加入共鸣墙，正在寻找相似的心灵...</small>
+                </div>
+            `;
+            
+            document.body.appendChild(message);
+            
+            // 3秒后移除消息
+            setTimeout(() => {
+                message.style.animation = 'fadeIn 0.5s ease reverse';
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        document.body.removeChild(message);
+                    }
+                }, 500);
+            }, 3000);
+        }
+        
+        // 数字动画效果
+        function animateNumbers() {
+            const stats = [
+                { el: totalWishesEl, target: 1247, duration: 2000 },
+                { el: todayWishesEl, target: 24, duration: 1500 },
+                { el: resonanceCountEl, target: 386, duration: 2500 },
+                { el: activeUsersEl, target: 83, duration: 1800 }
+            ];
+            
+            stats.forEach(stat => {
+                animateNumber(stat.el, 0, stat.target, stat.duration);
+            });
+        }
+        
+        function animateNumber(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = Math.floor(progress * (end - start) + start);
+                element.textContent = current.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // 创建波纹效果
+        function createRippleEffect() {
+            document.addEventListener('click', function(e) {
+                // 只在愿望卡片和按钮上创建波纹
+                if (e.target.closest('.wish-card') || e.target.closest('.submit-btn')) {
+                    createRipple(e.target.closest('.wish-card, .submit-btn'), e);
+                }
+            });
+        }
+        
+        function createRipple(element, e) {
+            if (!element) return;
+            
+            const ripple = document.createElement('span');
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+            `;
+            
+            ripple.classList.add('ripple');
+            element.style.position = 'relative';
+            element.style.overflow = 'hidden';
+            element.appendChild(ripple);
+            
+            // 移除波纹元素
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+    </script>
+</body>
+</html>

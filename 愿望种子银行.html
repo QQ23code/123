@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>愿望种子银行</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7BC043;
+            --secondary-color: #0392CF;
+            --accent-color: #F37736;
+            --light-color: #F9FFF6;
+            --dark-color: #2C3E50;
+            --soil-color: #8D6E63;
+            --seed-color: #FFD700;
+            --card-bg: #FFFFFF;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #f9fff6 0%, #e6f7e6 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .seed-illustration {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .seed-icon {
+            font-size: 3rem;
+            color: var(--seed-color);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            margin-bottom: 0.5rem;
+        }
+        
+        .wish-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(123, 192, 67, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+        
+        .label-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(123, 192, 67, 0.2);
+        }
+        
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        
+        .button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(123, 192, 67, 0.3);
+        }
+        
+        .button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(3, 146, 207, 0.3);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .plant-seed-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .clear-btn {
+            background-color: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+        
+        .clear-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .wish-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(123, 192, 67, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .wish-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .wish-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .wish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .wish-title {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .wish-date {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        .wish-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            padding: 1.2rem;
+            background-color: #f9fff6;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .steps-container {
+            background-color: #f5f9ff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px dashed var(--secondary-color);
+        }
+        
+        .steps-title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem;
+            background-color: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            background-color: var(--accent-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        .step-description {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .wish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #ddd;
+        }
+        
+        .wish-category {
+            background-color: rgba(123, 192, 67, 0.1);
+            color: var(--primary-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .delete-btn {
+            background-color: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .wish-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+        }
+        
+        .status-seed {
+            background-color: var(--seed-color);
+        }
+        
+        .status-growing {
+            background-color: var(--primary-color);
+        }
+        
+        .status-blooming {
+            background-color: var(--secondary-color);
+        }
+        
+        .wish-counter {
+            text-align: center;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-top: 8px solid var(--soil-color);
+        }
+        
+        .counter-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: 'ZCOOL XiaoWei', serif;
+        }
+        
+        .counter-text {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .wish-list {
+            max-height: 700px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #aaa;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #999;
+        }
+        
+        .empty-state p {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .motivation-quote {
+            text-align: center;
+            font-style: italic;
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid var(--accent-color);
+            border-right: 4px solid var(--accent-color);
+        }
+        
+        .category-hint {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+        
+        .step-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(123, 192, 67, 0.1);
+            border-radius: 10px;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .wish-card {
+                padding: 1.8rem;
+            }
+            
+            .wish-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .wish-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .card-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        .wish-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .wish-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .wish-list::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .wish-list::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .seed-planted {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--seed-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            opacity: 0.9;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .delete-hint {
+            font-size: 0.9rem;
+            color: #888;
+            background-color: rgba(255, 107, 107, 0.1);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .delete-hint i {
+            margin-right: 5px;
+            color: #ff6b6b;
+        }
+        
+        /* 确认删除对话框 */
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .dialog-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border-top: 8px solid var(--primary-color);
+        }
+        
+        .dialog-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        
+        .dialog-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            min-width: 120px;
+        }
+        
+        .confirm-btn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .category-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+        
+        .category-option {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .category-option:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(123, 192, 67, 0.05);
+        }
+        
+        .category-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(123, 192, 67, 0.1);
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .category-icon {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-seedling"></i> 愿望种子银行</h1>
+            <div class="subtitle">种下愿望，灌溉行动，收获成长</div>
+            <div class="intro-text">
+                将你的微小愿望像种子一样存进银行，我们会帮你将它分解为3个可执行的行动步骤。每个伟大的梦想都始于微小的行动，每天灌溉一点点，终将发芽开花。
+            </div>
+        </header>
+        
+        <div class="wish-counter fade-in">
+            <div class="counter-number" id="total-count">0</div>
+            <div class="counter-text">已种下的愿望种子</div>
+        </div>
+        
+        <div class="app-container">
+            <section class="form-section">
+                <div class="seed-illustration">
+                    <div class="seed-icon pulse">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h2>种下愿望种子</h2>
+                </div>
+                
+                <form id="wish-form">
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-bullseye"></i> 愿望标题
+                        </label>
+                        <input type="text" id="wish-title" placeholder="例如：学会做一道拿手菜" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-calendar-alt"></i> 期望完成时间
+                        </label>
+                        <input type="date" id="wish-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-tags"></i> 愿望类别
+                        </label>
+                        <div class="category-selector" id="category-selector">
+                            <div class="category-option" data-category="学习成长">
+                                <i class="fas fa-graduation-cap category-icon"></i>
+                                学习成长
+                            </div>
+                            <div class="category-option" data-category="健康生活">
+                                <i class="fas fa-heartbeat category-icon"></i>
+                                健康生活
+                            </div>
+                            <div class="category-option" data-category="技能提升">
+                                <i class="fas fa-tools category-icon"></i>
+                                技能提升
+                            </div>
+                            <div class="category-option" data-category="人际关系">
+                                <i class="fas fa-users category-icon"></i>
+                                人际关系
+                            </div>
+                            <div class="category-option" data-category="兴趣爱好">
+                                <i class="fas fa-palette category-icon"></i>
+                                兴趣爱好
+                            </div>
+                            <div class="category-option" data-category="自我照顾">
+                                <i class="fas fa-spa category-icon"></i>
+                                自我照顾
+                            </div>
+                        </div>
+                        <input type="hidden" id="wish-category" value="学习成长" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-edit"></i> 愿望描述（可选）
+                        </label>
+                        <textarea id="wish-description" placeholder="描述一下你的愿望，为什么它对你重要？..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="button plant-seed-btn">
+                        <i class="fas fa-seedling"></i> 种下愿望种子
+                    </button>
+                </form>
+                
+                <div class="step-hint">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>种下愿望后，我们会自动为你生成3个可执行的行动步骤</span>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="button clear-btn" id="clear-form-btn">
+                        <i class="fas fa-eraser"></i> 清空表单
+                    </button>
+                </div>
+                
+                <div class="motivation-quote" id="motivation-quote">
+                    千里之行，始于足下。每个伟大的成就都始于微小的开始。
+                </div>
+            </section>
+            
+            <section class="wish-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-leaf"></i> 我的愿望花园</h2>
+                    <div class="delete-hint">
+                        <i class="fas fa-info-circle"></i> 点击删除按钮可移除愿望种子
+                    </div>
+                </div>
+                <div class="wish-list" id="wish-list">
+                    <div class="empty-state" id="empty-state">
+                        <i class="fas fa-seedling"></i>
+                        <h3>愿望花园还是空的</h3>
+                        <p>种下你的第一个愿望种子，我们为你生成行动指南，开始灌溉成长吧！</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 确认删除对话框 -->
+    <div class="confirmation-dialog" id="confirmation-dialog">
+        <div class="dialog-content">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ff6b6b; margin-bottom: 1rem;"></i>
+            <h3 id="dialog-title">确认删除</h3>
+            <p id="dialog-message">确定要删除这个愿望种子吗？已生成的行动步骤也将被移除。</p>
+            <div class="dialog-buttons">
+                <button class="dialog-btn cancel-btn" id="cancel-delete">取消</button>
+                <button class="dialog-btn confirm-btn" id="confirm-delete">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化变量
+        let wishes = [];
+        const motivationQuotes = [
+            "千里之行，始于足下。每个伟大的成就都始于微小的开始。",
+            "种一棵树最好的时间是十年前，其次是现在。",
+            "不是看到希望才坚持，而是坚持了才会看到希望。",
+            "愿望是种子，行动是阳光雨露，坚持是土壤。",
+            "微小的行动胜过完美的计划，今天就开始吧！",
+            "每天进步一点点，时间会给你惊喜的答案。",
+            "愿望不会自动实现，除非你为它付出行动。"
+        ];
+        
+        // 步骤模板
+        const stepTemplates = {
+            "学习成长": [
+                { title: "明确学习目标", description: "设定具体、可衡量的学习目标，比如每天学习30分钟或每周完成一个章节" },
+                { title: "制定学习计划", description: "安排固定的学习时间，选择适合的学习资源和方法" },
+                { title: "实践与复习", description: "将学到的知识应用到实际中，定期复习巩固记忆" }
+            ],
+            "健康生活": [
+                { title: "设定健康目标", description: "确定具体、可行的健康目标，比如每周运动3次或每天喝8杯水" },
+                { title: "建立健康习惯", description: "将健康活动融入日常生活，形成习惯" },
+                { title: "记录与调整", description: "记录健康进展，根据实际情况调整计划" }
+            ],
+            "技能提升": [
+                { title: "分解技能步骤", description: "将复杂技能分解为多个可练习的小步骤" },
+                { title: "刻意练习", description: "针对每个小步骤进行有目的的重复练习" },
+                { title: "获取反馈", description: "寻求他人反馈或自我评估，不断改进" }
+            ],
+            "人际关系": [
+                { title: "明确关系目标", description: "思考你希望改善或建立的人际关系类型" },
+                { title: "主动联系沟通", description: "制定具体的联系计划，主动与他人交流" },
+                { title: "培养共情能力", description: "学习倾听和理解他人，建立更深层次的连接" }
+            ],
+            "兴趣爱好": [
+                { title: "探索与选择", description: "尝试不同的活动，找到真正感兴趣的方向" },
+                { title: "基础学习", description: "学习兴趣爱好的基础知识和技能" },
+                { title: "实践与享受", description: "定期参与活动，享受过程而非结果" }
+            ],
+            "自我照顾": [
+                { title: "识别需求", description: "了解自己的身心需求，确定自我照顾的重点" },
+                { title: "制定照顾计划", description: "安排固定的自我照顾时间，选择适合的方式" },
+                { title: "实践与调整", description: "坚持执行计划，根据效果调整方法" }
+            ]
+        };
+        
+        // DOM元素
+        const wishForm = document.getElementById('wish-form');
+        const wishList = document.getElementById('wish-list');
+        const emptyState = document.getElementById('empty-state');
+        const totalCountElement = document.getElementById('total-count');
+        const clearFormBtn = document.getElementById('clear-form-btn');
+        const motivationQuoteElement = document.getElementById('motivation-quote');
+        const confirmationDialog = document.getElementById('confirmation-dialog');
+        const dialogTitle = document.getElementById('dialog-title');
+        const dialogMessage = document.getElementById('dialog-message');
+        const cancelDeleteBtn = document.getElementById('cancel-delete');
+        const confirmDeleteBtn = document.getElementById('confirm-delete');
+        const categoryOptions = document.querySelectorAll('.category-option');
+        const wishCategoryInput = document.getElementById('wish-category');
+        
+        // 设置默认日期为1个月后
+        const defaultDate = new Date();
+        defaultDate.setMonth(defaultDate.getMonth() + 1);
+        document.getElementById('wish-date').valueAsDate = defaultDate;
+        
+        // 随机选择一句励志名言
+        motivationQuoteElement.textContent = motivationQuotes[Math.floor(Math.random() * motivationQuotes.length)];
+        
+        // 页面加载时从本地存储加载愿望
+        document.addEventListener('DOMContentLoaded', () => {
+            loadWishes();
+            updateUI();
+        });
+        
+        // 类别选择器
+        categoryOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // 移除所有选中状态
+                categoryOptions.forEach(opt => opt.classList.remove('selected'));
+                // 添加当前选中状态
+                option.classList.add('selected');
+                // 更新隐藏的输入值
+                wishCategoryInput.value = option.dataset.category;
+            });
+        });
+        
+        // 设置默认选中第一个类别
+        categoryOptions[0].classList.add('selected');
+        
+        // 表单提交事件
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('wish-title').value;
+            const date = document.getElementById('wish-date').value;
+            const category = wishCategoryInput.value;
+            const description = document.getElementById('wish-description').value;
+            
+            // 生成步骤
+            const steps = generateSteps(category, title);
+            
+            // 创建愿望对象
+            const wish = {
+                id: Date.now(),
+                title,
+                date,
+                category,
+                description,
+                steps,
+                createdAt: new Date().toISOString(),
+                status: "seed" // seed, growing, blooming
+            };
+            
+            // 添加到愿望数组
+            wishes.unshift(wish);
+            
+            // 保存到本地存储
+            saveWishes();
+            
+            // 更新UI
+            updateUI();
+            
+            // 显示成功消息
+            showNotification('愿望种子已种下！已生成3个行动步骤。', 'success');
+        });
+        
+        // 清空表单
+        clearFormBtn.addEventListener('click', () => {
+            wishForm.reset();
+            // 重置日期为1个月后
+            const defaultDate = new Date();
+            defaultDate.setMonth(defaultDate.getMonth() + 1);
+            document.getElementById('wish-date').valueAsDate = defaultDate;
+            // 重置类别选择
+            categoryOptions.forEach(opt => opt.classList.remove('selected'));
+            categoryOptions[0].classList.add('selected');
+            wishCategoryInput.value = "学习成长";
+            
+            showNotification('表单已清空', 'info');
+        });
+        
+        // 从本地存储加载愿望
+        function loadWishes() {
+            const saved = localStorage.getItem('wishes');
+            if (saved) {
+                wishes = JSON.parse(saved);
+            }
+        }
+        
+        // 保存愿望到本地存储
+        function saveWishes() {
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+        }
+        
+        // 更新UI
+        function updateUI() {
+            // 更新总数
+            totalCountElement.textContent = wishes.length;
+            
+            // 清空愿望列表
+            wishList.innerHTML = '';
+            
+            // 如果没有愿望，显示空状态
+            if (wishes.length === 0) {
+                wishList.appendChild(emptyState);
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // 创建并添加愿望卡片
+            wishes.forEach((wish, index) => {
+                const card = createWishCard(wish, index);
+                wishList.appendChild(card);
+            });
+        }
+        
+        // 生成步骤
+        function generateSteps(category, title) {
+            // 获取对应类别的模板
+            let steps = [...stepTemplates[category] || stepTemplates["学习成长"]];
+            
+            // 根据标题微调步骤
+            if (title.includes("学习") || title.includes("读书") || title.includes("课程")) {
+                steps = stepTemplates["学习成长"];
+            } else if (title.includes("运动") || title.includes("健身") || title.includes("健康")) {
+                steps = stepTemplates["健康生活"];
+            } else if (title.includes("做") || title.includes("烹饪") || title.includes("做饭")) {
+                steps[0].description = "准备必要的工具和食材，观看教学视频了解基本步骤";
+                steps[1].description = "按照食谱尝试制作，记录过程中的关键点和注意事项";
+                steps[2].description = "多次练习改进，尝试调整口味或添加自己的创意";
+            } else if (title.includes("早睡") || title.includes("早起")) {
+                steps[0].description = "设定具体的睡眠/起床时间，逐渐调整生物钟";
+                steps[1].description = "创建睡前/晨间例行程序，减少电子设备使用";
+                steps[2].description = "记录睡眠质量，根据效果调整计划";
+            }
+            
+            return steps;
+        }
+        
+        // 创建愿望卡片元素
+        function createWishCard(wish, index) {
+            const card = document.createElement('div');
+            card.className = 'wish-card fade-in';
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.dataset.id = wish.id;
+            
+            // 格式化日期
+            const formattedDate = new Date(wish.date).toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // 状态显示
+            let statusText, statusClass;
+            switch(wish.status) {
+                case "seed":
+                    statusText = "种子阶段";
+                    statusClass = "status-seed";
+                    break;
+                case "growing":
+                    statusText = "成长中";
+                    statusClass = "status-growing";
+                    break;
+                case "blooming":
+                    statusText = "已开花";
+                    statusClass = "status-blooming";
+                    break;
+                default:
+                    statusText = "种子阶段";
+                    statusClass = "status-seed";
+            }
+            
+            // 类别图标
+            const categoryIcons = {
+                '学习成长': 'fas fa-graduation-cap',
+                '健康生活': 'fas fa-heartbeat',
+                '技能提升': 'fas fa-tools',
+                '人际关系': 'fas fa-users',
+                '兴趣爱好': 'fas fa-palette',
+                '自我照顾': 'fas fa-spa'
+            };
+            
+            const iconClass = categoryIcons[wish.category] || 'fas fa-seedling';
+            
+            card.innerHTML = `
+                <div class="wish-header">
+                    <div>
+                        <div class="wish-title">${wish.title}</div>
+                        <div class="wish-date">期望完成时间：${formattedDate}</div>
+                    </div>
+                    <div class="wish-status">
+                        <div class="status-indicator ${statusClass}"></div>
+                        <span>${statusText}</span>
+                    </div>
+                </div>
+                
+                <div class="wish-description">
+                    <strong>愿望描述：</strong> ${wish.description || '这个愿望对我很重要，我愿意为它付出行动。'}
+                </div>
+                
+                <div class="steps-container">
+                    <div class="steps-title">
+                        <i class="fas fa-list-check"></i> 行动步骤指南
+                    </div>
+                    <div class="step-list">
+                        ${wish.steps.map((step, i) => `
+                            <div class="step-item">
+                                <div class="step-number">${i+1}</div>
+                                <div class="step-content">
+                                    <div class="step-title">${step.title}</div>
+                                    <div class="step-description">${step.description}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="wish-footer">
+                    <div class="wish-category">
+                        <i class="${iconClass}"></i> ${wish.category}
+                    </div>
+                    <div class="card-actions">
+                        <button class="delete-btn delete-wish-btn" data-id="${wish.id}">
+                            <i class="fas fa-trash-alt"></i> 移除种子
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="seed-planted">
+                    <i class="fas fa-seedling"></i>
+                </div>
+            `;
+            
+            // 添加删除按钮事件
+            const deleteBtn = card.querySelector('.delete-wish-btn');
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showConfirmationDialog(
+                    '移除愿望种子',
+                    `确定要移除「${wish.title}」这个愿望种子吗？已生成的行动步骤也将被删除。`,
+                    () => deleteWish(wish.id)
+                );
+            });
+            
+            return card;
+        }
+        
+        // 删除愿望
+        function deleteWish(id) {
+            wishes = wishes.filter(wish => wish.id !== id);
+            saveWishes();
+            updateUI();
+            showNotification('愿望种子已移除', 'info');
+        }
+        
+        // 显示确认对话框
+        function showConfirmationDialog(title, message, callback) {
+            dialogTitle.textContent = title;
+            dialogMessage.textContent = message;
+            deleteCallback = callback;
+            confirmationDialog.style.display = 'flex';
+        }
+        
+        // 隐藏确认对话框
+        function hideConfirmationDialog() {
+            confirmationDialog.style.display = 'none';
+            deleteCallback = null;
+        }
+        
+        // 确认删除按钮事件
+        confirmDeleteBtn.addEventListener('click', () => {
+            if (deleteCallback) {
+                deleteCallback();
+            }
+            hideConfirmationDialog();
+        });
+        
+        // 取消删除按钮事件
+        cancelDeleteBtn.addEventListener('click', hideConfirmationDialog);
+        
+        // 点击对话框外部关闭
+        confirmationDialog.addEventListener('click', (e) => {
+            if (e.target === confirmationDialog) {
+                hideConfirmationDialog();
+            }
+        });
+        
+        // 显示通知
+        function showNotification(message, type) {
+            // 创建通知元素
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            // 添加样式
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: ${type === 'success' ? '#4cd964' : type === 'warning' ? '#ff9500' : '#007aff'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: fadeIn 0.3s ease-out;
+            `;
+            
+            // 添加到页面
+            document.body.appendChild(notification);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // 添加淡出动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(-10px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 添加一些示例愿望（首次使用）
+        if (wishes.length === 0 && !localStorage.getItem('hasWishExamples')) {
+            const examples = [
+                {
+                    id: 1,
+                    title: "学会做一道拿手菜",
+                    date: new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0],
+                    category: "技能提升",
+                    description: "想学会做一道可以招待朋友的拿手菜，增加生活技能也带来成就感。",
+                    steps: [
+                        { title: "选择菜品与研究", description: "选择一道喜欢的菜品，查找2-3个可靠食谱，观看教学视频了解步骤" },
+                        { title: "准备食材与工具", description: "购买所需食材和调料，确保厨房工具齐全，规划烹饪时间" },
+                        { title: "实践与改进", description: "按照食谱尝试制作，记录注意事项，多次练习调整口味" }
+                    ],
+                    createdAt: new Date().toISOString(),
+                    status: "seed"
+                },
+                {
+                    id: 2,
+                    title: "养成早睡早起的习惯",
+                    date: new Date(Date.now() + 21*24*60*60*1000).toISOString().split('T')[0],
+                    category: "健康生活",
+                    description: "希望改善作息，晚上11点前睡觉，早上7点前起床，提高白天精力。",
+                    steps: [
+                        { title: "设定具体目标", description: "确定具体的睡眠/起床时间（如23:00-7:00），逐渐调整生物钟" },
+                        { title: "建立睡前例行程序", description: "创建睡前1小时的放松活动，如阅读、冥想，减少电子设备使用" },
+                        { title: "记录与调整", description: "记录睡眠质量和起床感受，根据效果微调计划和睡前活动" }
+                    ],
+                    createdAt: new Date(Date.now() - 86400000).toISOString(),
+                    status: "growing"
+                }
+            ];
+            
+            wishes.push(...examples);
+            saveWishes();
+            localStorage.setItem('hasWishExamples', 'true');
+            updateUI();
+        }
+    </script>
+</body>
+</html>

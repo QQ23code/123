@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识吸收催化剂 - 完整功能版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f9f9f9 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        h1 {
+            font-family: 'ZCOOL QingKe HuangYou', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* 选项卡样式 */
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 18px 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tab:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .tab.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+        
+        /* 工具内容区域 */
+        .tool-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tool-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 思维导图容器 */
+        .mindmap-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            min-height: 600px;
+        }
+        
+        .mindmap-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .mindmap-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .mindmap-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .mindmap-canvas {
+            position: relative;
+            height: 500px;
+            overflow: auto;
+            padding: 30px;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        /* 节点样式 */
+        .node {
+            position: absolute;
+            padding: 15px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            min-width: 160px;
+            max-width: 220px;
+            cursor: move;
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+            z-index: 10;
+            user-select: none;
+        }
+        
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .node-central {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-left: 5px solid var(--accent);
+            min-width: 200px;
+            max-width: 250px;
+            text-align: center;
+            font-weight: 700;
+            z-index: 50;
+        }
+        
+        .node-level-1 {
+            border-left-color: #3f37c9;
+            background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+        }
+        
+        .node-level-2 {
+            border-left-color: #4cc9f0;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+        }
+        
+        .node-level-3 {
+            border-left-color: #4895ef;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        }
+        
+        .node-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            word-break: break-word;
+        }
+        
+        .node-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            word-break: break-word;
+        }
+        
+        .node-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+            gap: 5px;
+        }
+        
+        .node-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.8rem;
+        }
+        
+        .node-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .node-connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* 记忆卡片样式 */
+        .flashcards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .flashcard {
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+            color: white;
+        }
+        
+        .flashcard-back {
+            background: white;
+            color: var(--dark);
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-light);
+        }
+        
+        .flashcard-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .flashcard-question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .flashcard-hint {
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .flashcard-answer {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .flashcard-example {
+            font-size: 0.9rem;
+            background: var(--light-gray);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        /* 创建区域样式 */
+        .creation-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .creation-title {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-success:hover {
+            background: #22c55e;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* 进度追踪 */
+        .progress-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .progress-title {
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 10px;
+            width: 65%;
+            transition: width 1s ease;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* 底部样式 */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--light-gray);
+            margin-top: 20px;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 思维导图侧边面板 */
+        .mindmap-side-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .panel-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .node-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .node-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .node-list-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .node-list-item.active {
+            background: #e0e7ff;
+            border-left-color: var(--secondary);
+        }
+        
+        .node-list-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .node-list-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .connections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .connection-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .connection-info {
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .mindmap-canvas {
+                height: 450px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                min-width: 100%;
+            }
+            
+            .flashcards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .mindmap-canvas {
+                height: 400px;
+            }
+            
+            .mindmap-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .mindmap-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .creation-panel, .progress-container, .mindmap-container, .mindmap-side-panel {
+                padding: 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .mindmap-canvas {
+                height: 350px;
+                padding: 15px;
+            }
+            
+            .node {
+                min-width: 140px;
+                padding: 12px;
+            }
+        }
+        
+        /* 消息提示 */
+        .message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10000;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .message.success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .message.error {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .message.info {
+            background: var(--primary);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        .tip {
+            background: rgba(75, 108, 183, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #4b6cb7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1><i class="fas fa-brain"></i> 知识吸收催化剂</h1>
+            <p class="subtitle">思维导图 + 记忆卡片 + 进度追踪 - 完整的学习工具套件</p>
+        </header>
+        
+        <!-- 选项卡 -->
+        <div class="tabs">
+            <div class="tab active" data-tab="mindmap">
+                <i class="fas fa-project-diagram"></i> 思维导图
+            </div>
+            <div class="tab" data-tab="flashcards">
+                <i class="fas fa-layer-group"></i> 记忆卡片
+            </div>
+            <div class="tab" data-tab="create">
+                <i class="fas fa-plus-circle"></i> 创建内容
+            </div>
+            <div class="tab" data-tab="progress">
+                <i class="fas fa-chart-line"></i> 进度追踪
+            </div>
+        </div>
+        
+        <!-- 思维导图内容 -->
+        <div class="tool-content active" id="mindmap-content">
+            <div class="mindmap-container">
+                <div class="mindmap-header">
+                    <h3 class="mindmap-title">
+                        <i class="fas fa-sitemap"></i> 无限节点思维导图
+                        <span style="font-size: 1rem; color: var(--gray); margin-left: 10px;">节点数: <span id="node-count">12</span></span>
+                    </h3>
+                    <div class="mindmap-controls">
+                        <button class="btn btn-sm btn-success" id="auto-layout-btn">
+                            <i class="fas fa-magic"></i> 自动布局
+                        </button>
+                        <button class="btn btn-sm btn-outline" id="add-node-btn">
+                            <i class="fas fa-plus"></i> 添加节点
+                        </button>
+                        <button class="btn btn-sm btn-warning" id="reset-layout-btn">
+                            <i class="fas fa-redo"></i> 重置布局
+                        </button>
+                        <button class="btn btn-sm btn-outline" id="export-mindmap-btn">
+                            <i class="fas fa-download"></i> 导出
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mindmap-canvas" id="mindmap-canvas">
+                    <!-- 思维导图节点将通过JavaScript动态生成 -->
+                </div>
+                <div class="node-connections" id="connections"></div>
+            </div>
+            
+            <div class="mindmap-side-panel">
+                <!-- 节点管理 -->
+                <div class="panel-section">
+                    <h4 class="panel-title"><i class="fas fa-cube"></i> 节点管理</h4>
+                    
+                    <div class="form-group">
+                        <label for="node-title">节点标题</label>
+                        <input type="text" id="node-title" placeholder="输入节点标题">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="node-description">节点描述</label>
+                        <textarea id="node-description" placeholder="输入节点描述"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="node-level">节点层级</label>
+                            <select id="node-level">
+                                <option value="central">中央节点</option>
+                                <option value="1">一级节点</option>
+                                <option value="2">二级节点</option>
+                                <option value="3">三级节点</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="node-color">节点颜色</label>
+                            <input type="color" id="node-color" value="#4361ee">
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-success btn-block" id="add-custom-node">
+                            <i class="fas fa-plus-circle"></i> 添加节点
+                        </button>
+                        <button class="btn btn-warning btn-block" id="update-node-btn">
+                            <i class="fas fa-edit"></i> 更新节点
+                        </button>
+                    </div>
+                    
+                    <button class="btn btn-danger btn-block" id="delete-node-btn">
+                        <i class="fas fa-trash"></i> 删除选中节点
+                    </button>
+                </div>
+                
+                <!-- 连接管理 -->
+                <div class="panel-section">
+                    <h4 class="panel-title"><i class="fas fa-link"></i> 连接管理</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="connection-from">从节点</label>
+                            <select id="connection-from">
+                                <option value="">选择起始节点</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="connection-to">到节点</label>
+                            <select id="connection-to">
+                                <option value="">选择目标节点</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="connection-type">连接类型</label>
+                        <select id="connection-type">
+                            <option value="solid">实线</option>
+                            <option value="dashed">虚线</option>
+                            <option value="dotted">点线</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-success btn-block" id="add-connection-btn">
+                            <i class="fas fa-link"></i> 添加连接
+                        </button>
+                        <button class="btn btn-danger btn-block" id="remove-connection-btn">
+                            <i class="fas fa-unlink"></i> 移除连接
+                        </button>
+                    </div>
+                    
+                    <div class="connections-list" id="connections-list">
+                        <!-- 连接列表将在这里动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 节点列表 -->
+                <div class="panel-section">
+                    <h4 class="panel-title"><i class="fas fa-list"></i> 节点列表</h4>
+                    <div class="node-list" id="node-list">
+                        <!-- 节点列表将在这里动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 记忆卡片内容 -->
+        <div class="tool-content" id="flashcards-content">
+            <div class="flashcards-container" id="flashcards-container">
+                <!-- 记忆卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="creation-panel">
+                <h3 class="creation-title"><i class="fas fa-plus-circle"></i> 添加新记忆卡片</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-category">卡片类别</label>
+                        <select id="card-category">
+                            <option value="概念">概念</option>
+                            <option value="术语">术语</option>
+                            <option value="公式">公式</option>
+                            <option value="日期">日期</option>
+                            <option value="人物">人物</option>
+                            <option value="步骤">步骤</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-difficulty">难度级别</label>
+                        <select id="card-difficulty">
+                            <option value="简单">简单</option>
+                            <option value="中等" selected>中等</option>
+                            <option value="困难">困难</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="card-question">问题/正面内容</label>
+                    <textarea id="card-question" placeholder="输入卡片正面的问题或提示..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="card-answer">答案/背面内容</label>
+                    <textarea id="card-answer" placeholder="输入卡片背面的答案或详细解释..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="card-example">示例/提示 (可选)</label>
+                    <textarea id="card-example" placeholder="可添加示例、提示或相关知识点..."></textarea>
+                </div>
+                <button class="btn btn-success btn-block" id="add-flashcard">添加记忆卡片</button>
+                
+                <div class="tip">
+                    <i class="fas fa-lightbulb"></i> 提示：点击记忆卡片可以翻转查看答案，标记已掌握的卡片会在进度追踪中显示。
+                </div>
+            </div>
+        </div>
+        
+        <!-- 创建内容区域 -->
+        <div class="tool-content" id="create-content">
+            <div class="creation-panel">
+                <h3 class="creation-title"><i class="fas fa-magic"></i> 创建新的学习项目</h3>
+                <div class="form-group">
+                    <label for="project-name">项目名称</label>
+                    <input type="text" id="project-name" placeholder="例如：机器学习入门">
+                </div>
+                <div class="form-group">
+                    <label for="project-description">项目描述</label>
+                    <textarea id="project-description" placeholder="描述您的学习目标、范围和重点..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-deadline">目标完成日期</label>
+                        <input type="date" id="project-deadline">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-priority">优先级</label>
+                        <select id="project-priority">
+                            <option value="低">低</option>
+                            <option value="中" selected>中</option>
+                            <option value="高">高</option>
+                            <option value="最高">最高</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="project-tools">选择使用工具</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" name="tools" value="mindmap" checked> 思维导图
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" name="tools" value="flashcards" checked> 记忆卡片
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" name="tools" value="notes"> 学习笔记
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" name="tools" value="quiz"> 自我测验
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-block" id="create-project-btn">创建学习项目</button>
+            </div>
+            
+            <div class="creation-panel">
+                <h3 class="creation-title"><i class="fas fa-download"></i> 导入/导出数据</h3>
+                <p style="margin-bottom: 20px;">您可以将学习数据导出为JSON文件备份，或从JSON文件导入数据。</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button class="btn btn-outline" id="export-data">
+                        <i class="fas fa-file-export"></i> 导出所有数据
+                    </button>
+                    <button class="btn btn-outline" id="import-data">
+                        <i class="fas fa-file-import"></i> 导入数据
+                    </button>
+                    <button class="btn btn-outline" id="reset-data">
+                        <i class="fas fa-redo"></i> 重置为示例数据
+                    </button>
+                </div>
+                
+                <div class="tip">
+                    <i class="fas fa-database"></i> 提示：导出数据会包含思维导图节点、记忆卡片和项目信息，方便您备份和迁移。
+                </div>
+            </div>
+        </div>
+        
+        <!-- 进度追踪内容 -->
+        <div class="tool-content" id="progress-content">
+            <div class="progress-container">
+                <div class="progress-header">
+                    <h3 class="progress-title"><i class="fas fa-chart-line"></i> 学习进度追踪</h3>
+                    <div style="font-weight: 600; color: var(--primary);">完成度: <span id="completion-percentage">65%</span></div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-cards">12</div>
+                        <div class="stat-label">记忆卡片总数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="mastered-cards">8</div>
+                        <div class="stat-label">已掌握卡片</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="mindmap-nodes">12</div>
+                        <div class="stat-label">思维导图节点</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="active-projects">3</div>
+                        <div class="stat-label">活跃项目</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="creation-panel">
+                <h3 class="creation-title"><i class="fas fa-bullseye"></i> 设定学习目标</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="target-cards">目标记忆卡片数量</label>
+                        <input type="number" id="target-cards" min="1" max="100" value="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="target-date">目标完成日期</label>
+                        <input type="date" id="target-date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="daily-goal">每日学习目标 (分钟)</label>
+                    <input type="range" id="daily-goal" min="10" max="120" value="30" style="width: 100%;">
+                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                        <span>10分钟</span>
+                        <span id="daily-goal-value">30分钟</span>
+                        <span>120分钟</span>
+                    </div>
+                </div>
+                <button class="btn btn-block" id="update-goals-btn">更新学习目标</button>
+                
+                <div class="tip">
+                    <i class="fas fa-chart-bar"></i> 提示：进度追踪会帮助您可视化学习进展，看到自己的进步可以增强学习动力。
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部 -->
+        <footer>
+            <p>© 2023 知识吸收催化剂 | 思维导图 + 记忆卡片 + 进度追踪 | 完整的学习工具套件</p>
+            <p>此工具为学习辅助工具，建议结合具体学习内容使用</p>
+        </footer>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentTab = 'mindmap';
+        let flashcards = [];
+        let mindMapNodes = [];
+        let nextNodeId = 13;
+        let nextConnectionId = 1;
+        let connections = [];
+        let selectedNode = null;
+        let draggingNode = null;
+        let projects = [];
+        
+        // 示例数据
+        const sampleFlashcards = [
+            {
+                id: 1,
+                category: "概念",
+                question: "什么是间隔重复？",
+                answer: "间隔重复是一种基于记忆曲线的学习方法，通过在不同时间间隔复习同一内容来增强长期记忆。",
+                example: "例如：学习新单词后，在第1天、第7天、第16天和第35天分别复习。",
+                difficulty: "中等",
+                mastered: true
+            },
+            {
+                id: 2,
+                category: "方法",
+                question: "费曼技巧的核心步骤是什么？",
+                answer: "1. 选择一个概念 2. 像教给一个孩子一样解释它 3. 找出解释中的不足并回头学习 4. 简化并建立类比",
+                example: "用这种方法理解量子力学：假设量子粒子就像同时出现在多个位置的魔术球。",
+                difficulty: "中等",
+                mastered: true
+            },
+            {
+                id: 3,
+                category: "术语",
+                question: "什么是主动回忆？",
+                answer: "主动回忆是一种学习策略，通过努力从记忆中提取信息，而不是被动地重新阅读材料。",
+                example: "合上书本，尝试回忆关键概念，而不是反复阅读同一段落。",
+                difficulty: "简单",
+                mastered: true
+            },
+            {
+                id: 4,
+                category: "概念",
+                question: "思维导图的主要作用是什么？",
+                answer: "思维导图是一种视觉化工具，用于组织信息、展示概念间的关联、激发创意和帮助记忆。",
+                example: "将一本书的核心思想放在中心，分支展示各章节的关键点。",
+                difficulty: "简单",
+                mastered: false
+            },
+            {
+                id: 5,
+                category: "方法",
+                question: "什么是组块化学习策略？",
+                answer: "组块化是将信息分成较小的、有意义的单元（组块），以便更有效地处理和记忆。",
+                example: "将手机号码分成3-4-4格式记忆，而不是11个单独的数字。",
+                difficulty: "中等",
+                mastered: true
+            },
+            {
+                id: 6,
+                category: "术语",
+                question: "解释元认知的概念",
+                answer: "元认知是指对自身认知过程的认知和监控，即思考自己的思考。",
+                example: "学习时问自己：我理解了这个概念吗？或我怎样才能更好地记住这个信息？",
+                difficulty: "困难",
+                mastered: false
+            }
+        ];
+        
+        const sampleMindMapNodes = [
+            // 中央节点
+            { id: 1, title: "知识吸收方法", description: "核心学习策略", x: 500, y: 250, level: "central", color: "#4361ee" },
+            
+            // 一级分支
+            { id: 2, title: "间隔重复", description: "基于记忆曲线的复习", x: 300, y: 100, level: "1", color: "#3f37c9" },
+            { id: 3, title: "主动回忆", description: "从记忆中提取信息", x: 700, y: 100, level: "1", color: "#3f37c9" },
+            { id: 4, title: "费曼技巧", description: "通过教学来学习", x: 300, y: 400, level: "1", color: "#3f37c9" },
+            { id: 5, title: "思维导图", description: "可视化知识结构", x: 700, y: 400, level: "1", color: "#3f37c9" },
+            { id: 6, title: "组块化", description: "信息分块处理", x: 500, y: 450, level: "1", color: "#3f37c9" },
+            
+            // 二级分支
+            { id: 7, title: "遗忘曲线", description: "记忆随时间衰减规律", x: 200, y: 50, level: "2", color: "#4cc9f0" },
+            { id: 8, title: "最优间隔算法", description: "计算最佳复习时间", x: 400, y: 50, level: "2", color: "#4cc9f0" },
+            { id: 9, title: "提取练习效应", description: "通过测试加强记忆", x: 600, y: 50, level: "2", color: "#4cc9f0" },
+            { id: 10, title: "生成效应", description: "自己生成答案的效果", x: 800, y: 50, level: "2", color: "#4cc9f0" },
+            { id: 11, title: "简化与类比", description: "复杂概念的简单解释", x: 350, y: 350, level: "2", color: "#4cc9f0" },
+            { id: 12, title: "放射状思维", description: "从中心向外发散", x: 750, y: 350, level: "2", color: "#4cc9f0" },
+        ];
+        
+        const sampleConnections = [
+            { id: 1, from: 1, to: 2, type: "solid" },
+            { id: 2, from: 1, to: 3, type: "solid" },
+            { id: 3, from: 1, to: 4, type: "solid" },
+            { id: 4, from: 1, to: 5, type: "solid" },
+            { id: 5, from: 1, to: 6, type: "solid" },
+            { id: 6, from: 2, to: 7, type: "dashed" },
+            { id: 7, from: 2, to: 8, type: "dashed" },
+            { id: 8, from: 3, to: 9, type: "dashed" },
+            { id: 9, from: 3, to: 10, type: "dashed" },
+            { id: 10, from: 4, to: 11, type: "dashed" },
+            { id: 11, from: 5, to: 12, type: "dashed" },
+        ];
+        
+        const sampleProjects = [
+            { id: 1, name: "机器学习入门", description: "学习机器学习基础概念和算法", deadline: "2023-12-31", priority: "高", tools: ["mindmap", "flashcards"] },
+            { id: 2, name: "英语词汇提升", description: "每天学习10个新单词", deadline: "2023-11-30", priority: "中", tools: ["flashcards"] },
+            { id: 3, name: "项目管理知识体系", description: "系统学习项目管理方法论", deadline: "2024-01-15", priority: "低", tools: ["mindmap", "notes"] },
+        ];
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载示例数据
+            flashcards = [...sampleFlashcards];
+            mindMapNodes = [...sampleMindMapNodes];
+            connections = [...sampleConnections];
+            projects = [...sampleProjects];
+            nextNodeId = mindMapNodes.length > 0 ? Math.max(...mindMapNodes.map(n => n.id)) + 1 : 1;
+            nextConnectionId = connections.length > 0 ? Math.max(...connections.map(c => c.id)) + 1 : 1;
+            
+            // 初始化选项卡
+            initTabs();
+            
+            // 初始化思维导图
+            initMindMap();
+            
+            // 初始化记忆卡片
+            initFlashcards();
+            
+            // 初始化进度追踪
+            updateProgress();
+            
+            // 更新节点数显示
+            updateNodeCount();
+            
+            // 初始化事件监听器
+            initEventListeners();
+            
+            // 更新节点父级选择框
+            updateConnectionSelects();
+            
+            // 更新节点列表和连接列表
+            updateNodeList();
+            updateConnectionsList();
+            
+            // 初始化每日目标滑块
+            initDailyGoalSlider();
+        });
+        
+        // 初始化选项卡
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+        }
+        
+        // 切换选项卡
+        function switchTab(tabId) {
+            // 更新选项卡样式
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // 更新内容显示
+            document.querySelectorAll('.tool-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabId}-content`).classList.add('active');
+            
+            currentTab = tabId;
+            
+            // 如果切换到思维导图，重新绘制连接线
+            if (tabId === 'mindmap') {
+                setTimeout(drawConnections, 100);
+            }
+        }
+        
+        // 初始化思维导图
+        function initMindMap() {
+            const mindMap = document.getElementById('mindmap-canvas');
+            mindMap.innerHTML = '';
+            
+            // 先添加连接线容器
+            const connectionsContainer = document.createElement('div');
+            connectionsContainer.className = 'node-connections';
+            connectionsContainer.id = 'connections';
+            mindMap.appendChild(connectionsContainer);
+            
+            // 添加节点
+            mindMapNodes.forEach(node => {
+                const nodeElement = createNodeElement(node);
+                mindMap.appendChild(nodeElement);
+            });
+            
+            // 绘制连接线
+            drawConnections();
+        }
+        
+        // 创建节点元素
+        function createNodeElement(node) {
+            const nodeElement = document.createElement('div');
+            nodeElement.className = `node ${node.level === 'central' ? 'node-central' : `node-level-${node.level}`}`;
+            nodeElement.id = `node-${node.id}`;
+            nodeElement.style.left = `${node.x}px`;
+            nodeElement.style.top = `${node.y}px`;
+            nodeElement.style.borderLeftColor = node.color || '#4361ee';
+            
+            // 如果是选中的节点，添加选中样式
+            if (selectedNode && selectedNode.id === node.id) {
+                nodeElement.style.boxShadow = '0 0 0 3px rgba(67, 97, 238, 0.5)';
+            }
+            
+            // 节点内容
+            nodeElement.innerHTML = `
+                <div class="node-title">${node.title}</div>
+                <div class="node-desc">${node.description || '无描述'}</div>
+                <div class="node-actions">
+                    <button class="node-btn edit-node" data-id="${node.id}" title="编辑节点">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="node-btn delete-node" data-id="${node.id}" title="删除节点">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            
+            // 添加事件监听器
+            nodeElement.addEventListener('mousedown', (e) => startDragNode(e, node));
+            nodeElement.addEventListener('click', (e) => selectNode(e, node));
+            
+            // 添加节点按钮事件
+            const editBtn = nodeElement.querySelector('.edit-node');
+            const deleteBtn = nodeElement.querySelector('.delete-node');
+            
+            editBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                selectNode(e, node);
+                fillNodeForm(node);
+            });
+            
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteNode(node.id);
+            });
+            
+            return nodeElement;
+        }
+        
+        // 开始拖拽节点
+        function startDragNode(e, node) {
+            // 如果点击的是按钮，不启动拖动
+            if (e.target.closest('.node-btn')) {
+                return;
+            }
+            
+            e.preventDefault();
+            
+            draggingNode = node;
+            const rect = e.target.getBoundingClientRect();
+            const mindMapRect = document.getElementById('mindmap-canvas').getBoundingClientRect();
+            
+            // 计算偏移量
+            const offsetX = e.clientX - rect.left + mindMapRect.left;
+            const offsetY = e.clientY - rect.top + mindMapRect.top;
+            
+            // 开始拖拽
+            document.addEventListener('mousemove', dragNode);
+            document.addEventListener('mouseup', stopDragNode);
+            
+            function dragNode(e) {
+                if (!draggingNode) return;
+                
+                // 计算新位置
+                let x = e.clientX - offsetX;
+                let y = e.clientY - offsetY;
+                
+                // 限制在画布内
+                const canvasRect = document.getElementById('mindmap-canvas').getBoundingClientRect();
+                x = Math.max(10, Math.min(x, canvasRect.width - 160));
+                y = Math.max(10, Math.min(y, canvasRect.height - 100));
+                
+                // 更新节点位置
+                draggingNode.x = x;
+                draggingNode.y = y;
+                
+                // 更新节点元素位置
+                const nodeElement = document.getElementById(`node-${draggingNode.id}`);
+                if (nodeElement) {
+                    nodeElement.style.left = `${x}px`;
+                    nodeElement.style.top = `${y}px`;
+                }
+                
+                // 重绘连接线
+                drawConnections();
+            }
+            
+            function stopDragNode() {
+                draggingNode = null;
+                document.removeEventListener('mousemove', dragNode);
+                document.removeEventListener('mouseup', stopDragNode);
+            }
+        }
+        
+        // 选择节点
+        function selectNode(e, node) {
+            e.stopPropagation();
+            
+            selectedNode = node;
+            fillNodeForm(node);
+            
+            // 重新渲染以显示选中效果
+            initMindMap();
+            
+            // 更新节点列表
+            updateNodeList();
+            
+            // 更新选中节点统计
+            document.getElementById('selected-node').textContent = node.title;
+        }
+        
+        // 填充节点表单
+        function fillNodeForm(node) {
+            document.getElementById('node-title').value = node.title;
+            document.getElementById('node-description').value = node.description || '';
+            document.getElementById('node-level').value = node.level;
+            document.getElementById('node-color').value = node.color || '#4361ee';
+        }
+        
+        // 清空节点表单
+        function clearNodeForm() {
+            document.getElementById('node-title').value = '';
+            document.getElementById('node-description').value = '';
+            document.getElementById('node-level').value = '1';
+            document.getElementById('node-color').value = '#4361ee';
+        }
+        
+        // 绘制连接线
+        function drawConnections() {
+            const connectionsContainer = document.getElementById('connections');
+            connectionsContainer.innerHTML = '';
+            
+            // 创建SVG容器
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("width", "100%");
+            svg.setAttribute("height", "100%");
+            svg.style.position = "absolute";
+            svg.style.top = "0";
+            svg.style.left = "0";
+            svg.style.zIndex = "1";
+            svg.style.pointerEvents = "none";
+            
+            connections.forEach(connection => {
+                const fromNode = mindMapNodes.find(n => n.id === connection.from);
+                const toNode = mindMapNodes.find(n => n.id === connection.to);
+                
+                if (!fromNode || !toNode) return;
+                
+                // 计算连接线的起点和终点（节点中心点）
+                const startX = fromNode.x + 80;
+                const startY = fromNode.y + 50;
+                const endX = toNode.x + 80;
+                const endY = toNode.y + 50;
+                
+                // 创建连接线
+                const line = document.createElementNS(svgNS, "line");
+                line.setAttribute("x1", startX);
+                line.setAttribute("y1", startY);
+                line.setAttribute("x2", endX);
+                line.setAttribute("y2", endY);
+                line.setAttribute("stroke", fromNode.color || "#4361ee");
+                line.setAttribute("stroke-width", "2");
+                line.setAttribute("opacity", "0.6");
+                
+                // 根据连接类型设置样式
+                if (connection.type === 'dashed') {
+                    line.setAttribute("stroke-dasharray", "5,5");
+                } else if (connection.type === 'dotted') {
+                    line.setAttribute("stroke-dasharray", "2,2");
+                }
+                
+                svg.appendChild(line);
+            });
+            
+            connectionsContainer.appendChild(svg);
+        }
+        
+        // 添加新节点
+        function addNewNode() {
+            const title = document.getElementById('node-title').value.trim();
+            const description = document.getElementById('node-description').value.trim();
+            const level = document.getElementById('node-level').value;
+            const color = document.getElementById('node-color').value;
+            
+            if (!title) {
+                showMessage('请输入节点标题！', 'error');
+                return;
+            }
+            
+            // 创建新节点
+            const canvasRect = document.getElementById('mindmap-canvas').getBoundingClientRect();
+            const newNode = {
+                id: nextNodeId++,
+                title: title,
+                description: description || '新节点',
+                x: 100 + Math.random() * (canvasRect.width - 200),
+                y: 100 + Math.random() * (canvasRect.height - 150),
+                level: level,
+                color: color
+            };
+            
+            mindMapNodes.push(newNode);
+            initMindMap();
+            updateNodeCount();
+            updateConnectionSelects();
+            updateNodeList();
+            
+            // 选中新节点
+            selectNode({ stopPropagation: () => {} }, newNode);
+            
+            // 清空表单
+            clearNodeForm();
+            
+            showMessage(`已添加新节点: ${title}`, 'success');
+        }
+        
+        // 更新节点
+        function updateSelectedNode() {
+            if (!selectedNode) {
+                showMessage('请先选择一个节点！', 'error');
+                return;
+            }
+            
+            const title = document.getElementById('node-title').value.trim();
+            const description = document.getElementById('node-description').value.trim();
+            const level = document.getElementById('node-level').value;
+            const color = document.getElementById('node-color').value;
+            
+            if (!title) {
+                showMessage('节点标题不能为空！', 'error');
+                return;
+            }
+            
+            // 更新节点
+            const nodeIndex = mindMapNodes.findIndex(n => n.id === selectedNode.id);
+            if (nodeIndex !== -1) {
+                mindMapNodes[nodeIndex].title = title;
+                mindMapNodes[nodeIndex].description = description;
+                mindMapNodes[nodeIndex].level = level;
+                mindMapNodes[nodeIndex].color = color;
+            }
+            
+            initMindMap();
+            updateConnectionSelects();
+            updateNodeList();
+            
+            showMessage(`节点已更新: ${title}`, 'success');
+        }
+        
+        // 删除节点
+        function deleteNode(nodeId) {
+            if (mindMapNodes.length <= 1) {
+                showMessage('至少需要保留一个节点！', 'error');
+                return;
+            }
+            
+            const node = mindMapNodes.find(n => n.id === nodeId);
+            if (!node) return;
+            
+            if (confirm(`确定要删除节点 "${node.title}" 吗？`)) {
+                // 从数组中移除节点
+                const nodeIndex = mindMapNodes.findIndex(n => n.id === nodeId);
+                mindMapNodes.splice(nodeIndex, 1);
+                
+                // 删除与该节点相关的连接
+                connections = connections.filter(
+                    conn => conn.from !== nodeId && conn.to !== nodeId
+                );
+                
+                // 如果删除的是选中的节点，清空选中状态
+                if (selectedNode && selectedNode.id === nodeId) {
+                    selectedNode = null;
+                    clearNodeForm();
+                }
+                
+                initMindMap();
+                updateNodeCount();
+                updateConnectionSelects();
+                updateNodeList();
+                updateConnectionsList();
+                
+                showMessage(`已删除节点: ${node.title}`, 'success');
+            }
+        }
+        
+        // 自动布局
+        function autoLayout() {
+            const centralNode = mindMapNodes.find(n => n.level === 'central');
+            if (!centralNode) return;
+            
+            // 设置中央节点位置
+            const canvasRect = document.getElementById('mindmap-canvas').getBoundingClientRect();
+            centralNode.x = canvasRect.width / 2 - 100;
+            centralNode.y = canvasRect.height / 2 - 50;
+            
+            // 获取各级节点
+            const level1Nodes = mindMapNodes.filter(n => n.level === '1');
+            const level2Nodes = mindMapNodes.filter(n => n.level === '2');
+            
+            // 布局一级节点 (围绕中央节点)
+            const radius1 = 200;
+            const angleStep1 = (2 * Math.PI) / level1Nodes.length;
+            
+            level1Nodes.forEach((node, index) => {
+                const angle = angleStep1 * index;
+                node.x = centralNode.x + radius1 * Math.cos(angle) - 80;
+                node.y = centralNode.y + radius1 * Math.sin(angle) - 50;
+            });
+            
+            // 布局二级节点 (围绕对应的一级节点)
+            // 这里简化处理，实际应用中可以根据连接关系确定父节点
+            level2Nodes.forEach((node, index) => {
+                // 简单分配：每个一级节点分配一些二级节点
+                const parentIndex = index % level1Nodes.length;
+                const parentNode = level1Nodes[parentIndex];
+                
+                if (parentNode) {
+                    const offsetAngle = (index / level1Nodes.length) * (Math.PI / 2) - Math.PI / 4;
+                    const radius2 = 150;
+                    
+                    node.x = parentNode.x + radius2 * Math.cos(offsetAngle) - 80;
+                    node.y = parentNode.y + radius2 * Math.sin(offsetAngle) - 50;
+                }
+            });
+            
+            // 重新渲染
+            initMindMap();
+            
+            showMessage('自动布局已完成！', 'success');
+        }
+        
+        // 更新节点计数显示
+        function updateNodeCount() {
+            document.getElementById('node-count').textContent = mindMapNodes.length;
+            document.getElementById('mindmap-nodes').textContent = mindMapNodes.length;
+        }
+        
+        // 更新连接选择框
+        function updateConnectionSelects() {
+            const fromSelect = document.getElementById('connection-from');
+            const toSelect = document.getElementById('connection-to');
+            
+            // 清空选项
+            fromSelect.innerHTML = '<option value="">选择起始节点</option>';
+            toSelect.innerHTML = '<option value="">选择目标节点</option>';
+            
+            // 添加节点选项
+            mindMapNodes.forEach(node => {
+                const option1 = document.createElement('option');
+                option1.value = node.id;
+                option1.textContent = `${node.title} (ID: ${node.id})`;
+                fromSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = node.id;
+                option2.textContent = `${node.title} (ID: ${node.id})`;
+                toSelect.appendChild(option2);
+            });
+            
+            // 如果有选中的节点，设置为默认选项
+            if (selectedNode) {
+                fromSelect.value = selectedNode.id;
+            }
+        }
+        
+        // 更新节点列表
+        function updateNodeList() {
+            const nodeList = document.getElementById('node-list');
+            nodeList.innerHTML = '';
+            
+            if (mindMapNodes.length === 0) {
+                nodeList.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 10px;">暂无节点</div>';
+                return;
+            }
+            
+            mindMapNodes.forEach(node => {
+                const listItem = document.createElement('div');
+                listItem.className = `node-list-item ${selectedNode && selectedNode.id === node.id ? 'active' : ''}`;
+                listItem.dataset.id = node.id;
+                
+                listItem.innerHTML = `
+                    <div class="node-list-title">${node.title}</div>
+                    <div class="node-list-actions">
+                        <button class="node-btn select-node-btn" data-id="${node.id}" title="选择节点">
+                            <i class="fas fa-mouse-pointer"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // 添加事件监听器
+                listItem.addEventListener('click', (e) => {
+                    if (!e.target.closest('.node-btn')) {
+                        const node = mindMapNodes.find(n => n.id === node.id);
+                        if (node) {
+                            selectNode(e, node);
+                        }
+                    }
+                });
+                
+                const selectBtn = listItem.querySelector('.select-node-btn');
+                selectBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const node = mindMapNodes.find(n => n.id === node.id);
+                    if (node) {
+                        selectNode(e, node);
+                    }
+                });
+                
+                nodeList.appendChild(listItem);
+            });
+        }
+        
+        // 更新连接列表
+        function updateConnectionsList() {
+            const connectionsList = document.getElementById('connections-list');
+            connectionsList.innerHTML = '';
+            
+            if (connections.length === 0) {
+                connectionsList.innerHTML = '<div style="text-align: center; color: #6c757d; padding: 10px;">暂无连接</div>';
+                return;
+            }
+            
+            connections.forEach(conn => {
+                const fromNode = mindMapNodes.find(n => n.id === conn.from);
+                const toNode = mindMapNodes.find(n => n.id === conn.to);
+                
+                if (!fromNode || !toNode) return;
+                
+                const connectionItem = document.createElement('div');
+                connectionItem.className = 'connection-item';
+                
+                connectionItem.innerHTML = `
+                    <div class="connection-info">
+                        <strong>${fromNode.title}</strong> → <strong>${toNode.title}</strong>
+                    </div>
+                    <button class="node-btn remove-connection-btn" data-from="${conn.from}" data-to="${conn.to}" title="移除连接">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                const removeBtn = connectionItem.querySelector('.remove-connection-btn');
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeConnection(conn.from, conn.to);
+                });
+                
+                connectionsList.appendChild(connectionItem);
+            });
+        }
+        
+        // 添加连接
+        function addConnection() {
+            const fromId = parseInt(document.getElementById('connection-from').value);
+            const toId = parseInt(document.getElementById('connection-to').value);
+            const type = document.getElementById('connection-type').value;
+            
+            if (!fromId || !toId) {
+                showMessage('请选择起始节点和目标节点！', 'error');
+                return;
+            }
+            
+            if (fromId === toId) {
+                showMessage('不能连接节点到自身！', 'error');
+                return;
+            }
+            
+            // 检查连接是否已存在
+            const existingConnection = connections.find(
+                conn => (conn.from === fromId && conn.to === toId) || 
+                       (conn.from === toId && conn.to === fromId)
+            );
+            
+            if (existingConnection) {
+                showMessage('这两个节点之间已存在连接！', 'error');
+                return;
+            }
+            
+            // 创建新连接
+            const newConnection = {
+                id: nextConnectionId++,
+                from: fromId,
+                to: toId,
+                type: type
+            };
+            
+            connections.push(newConnection);
+            drawConnections();
+            updateConnectionsList();
+            
+            showMessage('连接已添加！', 'success');
+        }
+        
+        // 移除连接
+        function removeConnection(fromId, toId) {
+            const connectionIndex = connections.findIndex(
+                conn => conn.from === fromId && conn.to === toId
+            );
+            
+            if (connectionIndex === -1) {
+                showMessage('未找到指定的连接！', 'error');
+                return;
+            }
+            
+            connections.splice(connectionIndex, 1);
+            drawConnections();
+            updateConnectionsList();
+            
+            showMessage('连接已移除！', 'success');
+        }
+        
+        // 初始化记忆卡片
+        function initFlashcards() {
+            const container = document.getElementById('flashcards-container');
+            container.innerHTML = '';
+            
+            flashcards.forEach(card => {
+                const flashcard = createFlashcardElement(card);
+                container.appendChild(flashcard);
+            });
+        }
+        
+        // 创建记忆卡片元素
+        function createFlashcardElement(card) {
+            const flashcard = document.createElement('div');
+            flashcard.className = 'flashcard';
+            if (card.mastered) {
+                flashcard.classList.add('mastered');
+            }
+            
+            flashcard.innerHTML = `
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <div class="flashcard-category">${card.category} · ${card.difficulty}</div>
+                        <div class="flashcard-question">${card.question}</div>
+                        <div class="flashcard-hint">点击卡片查看答案</div>
+                        ${card.mastered ? '<div style="margin-top: 15px; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem;"><i class="fas fa-check"></i> 已掌握</div>' : ''}
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-category" style="color: #4361ee;">${card.category} · ${card.difficulty}</div>
+                        <div class="flashcard-answer">${card.answer}</div>
+                        ${card.example ? `<div class="flashcard-example"><strong>示例：</strong>${card.example}</div>` : ''}
+                        <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+                            <button class="mark-mastered-btn" data-id="${card.id}" style="background: ${card.mastered ? '#4ade80' : '#e9ecef'}; color: ${card.mastered ? 'white' : '#495057'}; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer;">
+                                ${card.mastered ? '<i class="fas fa-check"></i> 已掌握' : '<i class="far fa-check-circle"></i> 标记为已掌握'}
+                            </button>
+                            <div style="font-size: 0.8rem; color: #6c757d;">点击卡片返回</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加翻转事件
+            flashcard.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('mark-mastered-btn')) {
+                    this.classList.toggle('flipped');
+                }
+            });
+            
+            // 添加掌握按钮事件
+            const markBtn = flashcard.querySelector('.mark-mastered-btn');
+            markBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const cardId = parseInt(this.getAttribute('data-id'));
+                toggleMastered(cardId);
+            });
+            
+            return flashcard;
+        }
+        
+        // 切换卡片掌握状态
+        function toggleMastered(cardId) {
+            const cardIndex = flashcards.findIndex(card => card.id === cardId);
+            if (cardIndex !== -1) {
+                flashcards[cardIndex].mastered = !flashcards[cardIndex].mastered;
+                initFlashcards(); // 重新渲染卡片
+                updateProgress(); // 更新进度
+                
+                const action = flashcards[cardIndex].mastered ? '已掌握' : '取消掌握';
+                showMessage(`卡片"${flashcards[cardIndex].question}" ${action}`, 'success');
+            }
+        }
+        
+        // 添加记忆卡片
+        function addFlashcard() {
+            const category = document.getElementById('card-category').value;
+            const difficulty = document.getElementById('card-difficulty').value;
+            const question = document.getElementById('card-question').value.trim();
+            const answer = document.getElementById('card-answer').value.trim();
+            const example = document.getElementById('card-example').value.trim();
+            
+            if (!question || !answer) {
+                showMessage('请填写问题和答案！', 'error');
+                return;
+            }
+            
+            // 创建新卡片
+            const newCard = {
+                id: flashcards.length > 0 ? Math.max(...flashcards.map(c => c.id)) + 1 : 1,
+                category,
+                question,
+                answer,
+                example,
+                difficulty,
+                mastered: false
+            };
+            
+            flashcards.push(newCard);
+            initFlashcards();
+            updateProgress();
+            
+            // 清空表单
+            document.getElementById('card-question').value = '';
+            document.getElementById('card-answer').value = '';
+            document.getElementById('card-example').value = '';
+            
+            showMessage('记忆卡片已添加！', 'success');
+        }
+        
+        // 更新进度显示
+        function updateProgress() {
+            const totalCards = flashcards.length;
+            const masteredCards = flashcards.filter(card => card.mastered).length;
+            const completionPercentage = totalCards > 0 ? Math.round((masteredCards / totalCards) * 100) : 0;
+            
+            document.getElementById('total-cards').textContent = totalCards;
+            document.getElementById('mastered-cards').textContent = masteredCards;
+            document.getElementById('completion-percentage').textContent = `${completionPercentage}%`;
+            document.getElementById('active-projects').textContent = projects.length;
+            
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = `${completionPercentage}%`;
+        }
+        
+        // 创建学习项目
+        function createProject() {
+            const name = document.getElementById('project-name').value.trim();
+            const description = document.getElementById('project-description').value.trim();
+            const deadline = document.getElementById('project-deadline').value;
+            const priority = document.getElementById('project-priority').value;
+            
+            if (!name) {
+                showMessage('请输入项目名称！', 'error');
+                return;
+            }
+            
+            // 获取选中的工具
+            const toolCheckboxes = document.querySelectorAll('input[name="tools"]:checked');
+            const selectedTools = Array.from(toolCheckboxes).map(cb => cb.value);
+            
+            // 创建新项目
+            const newProject = {
+                id: projects.length > 0 ? Math.max(...projects.map(p => p.id)) + 1 : 1,
+                name,
+                description,
+                deadline: deadline || null,
+                priority,
+                tools: selectedTools
+            };
+            
+            projects.push(newProject);
+            
+            // 清空表单
+            document.getElementById('project-name').value = '';
+            document.getElementById('project-description').value = '';
+            document.getElementById('project-deadline').value = '';
+            
+            updateProgress();
+            showMessage(`学习项目"${name}"已创建！`, 'success');
+        }
+        
+        // 初始化每日目标滑块
+        function initDailyGoalSlider() {
+            const dailyGoalSlider = document.getElementById('daily-goal');
+            const dailyGoalValue = document.getElementById('daily-goal-value');
+            
+            if (dailyGoalSlider && dailyGoalValue) {
+                dailyGoalSlider.addEventListener('input', function() {
+                    dailyGoalValue.textContent = `${this.value}分钟`;
+                });
+            }
+        }
+        
+        // 更新学习目标
+        function updateGoals() {
+            const targetCards = document.getElementById('target-cards').value;
+            const targetDate = document.getElementById('target-date').value;
+            const dailyGoal = document.getElementById('daily-goal').value;
+            
+            // 这里可以将目标保存到本地存储或全局变量
+            // 为了简化，我们只显示消息
+            showMessage('学习目标已更新！', 'success');
+            
+            // 更新显示
+            document.getElementById('daily-goal-value').textContent = `${dailyGoal}分钟`;
+        }
+        
+        // 导出所有数据
+        function exportData() {
+            const data = {
+                flashcards,
+                mindMapNodes,
+                connections,
+                projects,
+                metadata: {
+                    exportedAt: new Date().toISOString(),
+                    version: '1.0'
+                }
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = '知识吸收催化剂数据.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showMessage('数据已导出！', 'success');
+        }
+        
+        // 导入数据
+        function importData() {
+            // 创建文件输入元素
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.json';
+            
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        
+                        // 验证数据格式
+                        if (!data.flashcards || !Array.isArray(data.flashcards)) {
+                            throw new Error('数据格式错误：缺少记忆卡片数据');
+                        }
+                        
+                        // 导入数据
+                        flashcards = data.flashcards;
+                        mindMapNodes = data.mindMapNodes || [];
+                        connections = data.connections || [];
+                        projects = data.projects || [];
+                        
+                        // 更新ID计数器
+                        if (mindMapNodes.length > 0) {
+                            nextNodeId = Math.max(...mindMapNodes.map(n => n.id)) + 1;
+                        }
+                        
+                        if (connections.length > 0) {
+                            nextConnectionId = Math.max(...connections.map(c => c.id)) + 1;
+                        }
+                        
+                        // 重新初始化所有组件
+                        initMindMap();
+                        initFlashcards();
+                        updateProgress();
+                        updateNodeCount();
+                        updateConnectionSelects();
+                        updateNodeList();
+                        updateConnectionsList();
+                        
+                        showMessage('数据导入成功！', 'success');
+                    } catch (error) {
+                        showMessage(`导入失败: ${error.message}`, 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            });
+            
+            fileInput.click();
+        }
+        
+        // 重置为示例数据
+        function resetData() {
+            if (confirm('确定要重置为示例数据吗？这将清除您当前的所有数据。')) {
+                flashcards = [...sampleFlashcards];
+                mindMapNodes = [...sampleMindMapNodes];
+                connections = [...sampleConnections];
+                projects = [...sampleProjects];
+                nextNodeId = mindMapNodes.length > 0 ? Math.max(...mindMapNodes.map(n => n.id)) + 1 : 1;
+                nextConnectionId = connections.length > 0 ? Math.max(...connections.map(c => c.id)) + 1 : 1;
+                selectedNode = null;
+                
+                initMindMap();
+                initFlashcards();
+                updateProgress();
+                updateNodeCount();
+                updateConnectionSelects();
+                updateNodeList();
+                updateConnectionsList();
+                clearNodeForm();
+                
+                showMessage('已重置为示例数据！', 'success');
+            }
+        }
+        
+        // 导出思维导图
+        function exportMindMap() {
+            const mindMapData = {
+                nodes: mindMapNodes,
+                connections: connections,
+                exportedAt: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(mindMapData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = '思维导图数据.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showMessage('思维导图数据已导出！', 'success');
+        }
+        
+        // 显示消息
+        function showMessage(message, type = 'info') {
+            // 移除现有消息
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // 创建新消息
+            const messageElement = document.createElement('div');
+            messageElement.className = `message ${type}`;
+            messageElement.textContent = message;
+            
+            document.body.appendChild(messageElement);
+            
+            // 3秒后移除消息
+            setTimeout(() => {
+                messageElement.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (messageElement.parentNode) {
+                        messageElement.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // 初始化事件监听器
+        function initEventListeners() {
+            // 思维导图相关事件
+            document.getElementById('auto-layout-btn').addEventListener('click', autoLayout);
+            document.getElementById('add-custom-node').addEventListener('click', addNewNode);
+            document.getElementById('update-node-btn').addEventListener('click', updateSelectedNode);
+            document.getElementById('delete-node-btn').addEventListener('click', () => {
+                if (selectedNode) {
+                    deleteNode(selectedNode.id);
+                } else {
+                    showMessage('请先选择一个节点！', 'error');
+                }
+            });
+            document.getElementById('add-connection-btn').addEventListener('click', addConnection);
+            document.getElementById('remove-connection-btn').addEventListener('click', () => {
+                const fromId = parseInt(document.getElementById('connection-from').value);
+                const toId = parseInt(document.getElementById('connection-to').value);
+                
+                if (!fromId || !toId) {
+                    showMessage('请选择起始节点和目标节点！', 'error');
+                    return;
+                }
+                
+                removeConnection(fromId, toId);
+            });
+            document.getElementById('export-mindmap-btn').addEventListener('click', exportMindMap);
+            
+            // 记忆卡片相关事件
+            document.getElementById('add-flashcard').addEventListener('click', addFlashcard);
+            
+            // 创建内容相关事件
+            document.getElementById('create-project-btn').addEventListener('click', createProject);
+            
+            // 进度追踪相关事件
+            document.getElementById('update-goals-btn').addEventListener('click', updateGoals);
+            
+            // 数据导入导出事件
+            document.getElementById('export-data').addEventListener('click', exportData);
+            document.getElementById('import-data').addEventListener('click', importData);
+            document.getElementById('reset-data').addEventListener('click', resetData);
+            
+            // 画布点击事件（取消选择节点）
+            document.getElementById('mindmap-canvas').addEventListener('click', (e) => {
+                // 如果点击的是画布背景（不是节点）
+                if (e.target === document.getElementById('mindmap-canvas') || 
+                    e.target === document.getElementById('connections') ||
+                    e.target.tagName === 'svg' || e.target.tagName === 'line') {
+                    selectedNode = null;
+                    clearNodeForm();
+                    initMindMap(); // 重新渲染以清除选中效果
+                    updateNodeList();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

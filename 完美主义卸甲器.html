@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完美主义卸甲器 | 给自我松绑的趣味工具箱</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF9A8B;
+            --primary-light: #FFACA1;
+            --secondary: #8BC6EC;
+            --secondary-light: #A5D4F0;
+            --accent: #FFD166;
+            --accent-light: #FFE0A1;
+            --dark: #4A5568;
+            --light: #FAF9F6;
+            --success: #95E1A0;
+            --warning: #FF9A8B;
+            --info: #8BC6EC;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* 标题区域 */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px var(--shadow);
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* 标签页导航 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            background-color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        /* 标签页内容 */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-title {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* 进度条 */
+        .progress-container {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .progress-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background-color: #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            width: 0%;
+            border-radius: 12px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        /* 反驳语句区域 */
+        .rebuttal-item {
+            background-color: rgba(255, 154, 139, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+            position: relative;
+        }
+        
+        .rebuttal-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .perfectionist-thought {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .rebuttal-text {
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .rebuttal-text:before {
+            content: "✨";
+            font-size: 1.2rem;
+        }
+        
+        /* 案例集区域 */
+        .case-item {
+            background-color: rgba(139, 198, 236, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+            position: relative;
+        }
+        
+        .case-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .case-description {
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .lesson {
+            background-color: rgba(255, 209, 102, 0.2);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-style: italic;
+            border-left: 3px solid var(--accent);
+        }
+        
+        /* 对话框区域 */
+        .dialog-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 50px;
+        }
+        
+        .dialog-title {
+            color: var(--dark);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .dialog-box {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .user-question {
+            background-color: rgba(255, 154, 139, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px dashed var(--primary);
+        }
+        
+        .user-question textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+            font-size: 1.1rem;
+            resize: vertical;
+            background-color: white;
+            transition: all 0.3s;
+        }
+        
+        .user-question textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 154, 139, 0.2);
+        }
+        
+        .response-area {
+            background-color: rgba(139, 198, 236, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px dashed var(--secondary);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        #responseText {
+            font-size: 1.3rem;
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .response-category {
+            font-style: italic;
+            color: var(--dark);
+            opacity: 0.8;
+            align-self: flex-end;
+        }
+        
+        .dialog-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px var(--shadow);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* 更多范例区域 */
+        .more-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .example-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .example-text {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* 历史记录区域 */
+        .history-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-top: 40px;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .history-title {
+            color: var(--dark);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .history-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .history-item {
+            background-color: rgba(245, 247, 250, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--info);
+            position: relative;
+        }
+        
+        .history-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .history-category {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .history-time {
+            font-size: 0.9rem;
+            color: var(--dark);
+            opacity: 0.7;
+        }
+        
+        .history-question {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .history-response {
+            line-height: 1.6;
+            font-style: italic;
+            color: var(--dark);
+            padding-left: 10px;
+            border-left: 3px solid var(--accent-light);
+        }
+        
+        /* 装饰元素 */
+        .decoration {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        .decoration-1 {
+            top: 5%;
+            right: 5%;
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            filter: blur(25px);
+        }
+        
+        .decoration-2 {
+            bottom: 10%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            filter: blur(30px);
+        }
+        
+        .decoration-3 {
+            top: 50%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--dark);
+            font-size: 1rem;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+        }
+        
+        .small-btn {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .modal-title {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .card, .dialog-container, .history-container {
+                padding: 25px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 350px;
+                justify-content: center;
+            }
+            
+            .dialog-actions, .more-examples, .progress-actions, .history-actions {
+                flex-direction: column;
+            }
+            
+            .progress-header, .history-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .small-btn {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+    <div class="decoration decoration-3"></div>
+    
+    <div class="container">
+        <header>
+            <h1>完美主义卸甲器</h1>
+            <p class="tagline">对抗"必须/应该"思维的趣味工具箱，包含反驳语句、案例集和个性化对话，帮你卸下完美主义铠甲！</p>
+        </header>
+        
+        <!-- 进度条 -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <h3 class="progress-title"><i class="fas fa-chart-line icon"></i> 今日完美主义卸甲进度</h3>
+                <div class="progress-actions">
+                    <button class="btn-info small-btn" id="saveProgress">
+                        <i class="fas fa-save"></i> 保存进度
+                    </button>
+                    <button class="btn-secondary small-btn" id="loadProgress">
+                        <i class="fas fa-download"></i> 加载进度
+                    </button>
+                    <button class="btn-warning small-btn" id="resetProgress">
+                        <i class="fas fa-redo"></i> 重置进度
+                    </button>
+                    <button class="btn-accent small-btn" id="exportProgress">
+                        <i class="fas fa-file-export"></i> 导出进度
+                    </button>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">今天你已卸下了0%的完美主义包袱，继续加油！</p>
+        </div>
+        
+        <!-- 标签页导航 -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tab1">
+                <i class="fas fa-ban icon"></i> 思维反驳器
+            </button>
+            <button class="tab-btn" data-tab="tab2">
+                <i class="fas fa-heart icon"></i> 搞砸案例集
+            </button>
+            <button class="tab-btn" data-tab="tab3">
+                <i class="fas fa-comments icon"></i> 个性化对话
+            </button>
+            <button class="tab-btn" data-tab="tab4">
+                <i class="fas fa-lightbulb icon"></i> 更多范例
+            </button>
+        </div>
+        
+        <!-- 标签页1: 思维反驳器 -->
+        <div class="tab-content active" id="tab1">
+            <div class="main-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-brain icon"></i> 常见的"必须/应该"思维</h2>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我必须做到完美，否则就是失败</div>
+                        <div class="rebuttal-text">追求完美就像追地平线，永远追不到但累死自己。完成比完美更重要！</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我应该让所有人都喜欢我</div>
+                        <div class="rebuttal-text">连人民币都有人不喜欢，何况我们凡人？做真实的自己才能吸引同频的人。</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我必须一次就做对，不能犯错</div>
+                        <div class="rebuttal-text">婴儿学走路都会摔倒无数次，成年人为什么不能给自己试错的机会？</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我应该时刻保持高效和忙碌</div>
+                        <div class="rebuttal-text">机器都需要休息维护，何况血肉之躯？允许自己"浪费"时间也是重要能力。</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我必须控制一切，计划不能有变</div>
+                        <div class="rebuttal-text">生活就像天气预报，计划永远赶不上变化。学会与不确定性共舞才是真本事。</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-magic icon"></i> 更多反驳范例</h2>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我不应该展现脆弱，必须一直坚强</div>
+                        <div class="rebuttal-text">树木在风中弯曲才不会折断，适当的脆弱是韧性的表现，不是弱点。</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我应该知道所有问题的答案</div>
+                        <div class="rebuttal-text">Google都不知道所有答案，凭什么要求自己全知全能？说"我不知道"是智慧的开始。</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我必须超越所有人，成为最优秀的</div>
+                        <div class="rebuttal-text">森林里既有参天大树也有可爱蘑菇，各自有各自的美。你不需要成为别人，只需要成为更好的自己。</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我不应该寻求帮助，必须自己解决</div>
+                        <div class="rebuttal-text">连超级英雄都有团队，求助不是软弱，而是高效利用资源。</div>
+                    </div>
+                    
+                    <div class="rebuttal-item">
+                        <div class="perfectionist-thought"><i class="fas fa-brain"></i> 我应该时刻保持积极，不能有负面情绪</div>
+                        <div class="rebuttal-text">情绪就像天气，有晴有雨才完整。允许自己有坏情绪，它们也是你的一部分。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签页2: 搞砸案例集 -->
+        <div class="tab-content" id="tab2">
+            <div class="main-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-heart icon"></i> "搞砸了也很可爱"案例集</h2>
+                    
+                    <div class="case-item">
+                        <div class="case-title"><i class="fas fa-cookie-bite"></i> 烤焦的饼干</div>
+                        <div class="case-description">小王第一次烤饼干，因为看剧太入迷，饼干全烤焦了。她没有扔掉，而是用糖霜画上搞笑表情，做成"焦糖表情包饼干"，发到朋友圈后意外收获无数点赞，朋友都说有创意！</div>
+                        <div class="lesson">搞砸的创意：有时"失败作品"反而能成为独特创意的起点。</div>
+                    </div>
+                    
+                    <div class="case-item">
+                        <div class="case-title"><i class="fas fa-file-powerpoint"></i> 忘词的演讲</div>
+                        <div class="case-description">小李在重要演讲中突然忘词，沉默10秒后，他诚实地说："抱歉我太紧张，脑子一片空白。"没想到观众报以鼓励掌声，后续演讲反而更自然流畅，获得比预期更好的评价。</div>
+                        <div class="lesson">真实的脆弱：展现脆弱反而能建立更真实的连接，完美无缺有时让人难以接近。</div>
+                    </div>
+                    
+                    <div class="case-item">
+                        <div class="case-title"><i class="fas fa-paint-brush"></i> "失败"的艺术品</div>
+                        <div class="case-description">著名画家鲍勃·罗斯经常在电视节目中"搞砸"画作，但他总能把所谓的"错误"变成美丽的"意外"，比如把画错的一笔变成一只飞过的小鸟。他最有名的一句话就是："我们没有错误，只有快乐的意外。"</div>
+                        <div class="lesson">快乐的意外：所谓"错误"可能只是尚未被发现的新可能性。</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-star icon"></i> 更多搞砸案例</h2>
+                    
+                    <div class="case-item">
+                        <div class="case-title"><i class="fas fa-utensils"></i> 咸过头的汤</div>
+                        <div class="case-description">小陈做饭时不小心把汤做咸了，她没有倒掉，而是加入土豆块吸收盐分，最后做成了一道美味的土豆浓汤，家人赞不绝口，还成了她的招牌菜。</div>
+                        <div class="lesson">灵活应变：搞砸了不要紧，关键是如何灵活应对，化"危机"为转机。</div>
+                    </div>
+                    
+                    <div class="case-item">
+                        <div class="case-title"><i class="fas fa-trophy"></i> 第二名的小张</div>
+                        <div class="case-description">小张准备了半年的比赛只拿了第二名，非常沮丧。但因为他出色的表现，被一位评委看中，获得了更好的工作机会，这比第一名奖品有价值得多。</div>
+                        <div class="lesson">意外的收获：有时"失败"会带你走向更合适的道路。</div>
+                    </div>
+                    
+                    <div class="case-item">
+                        <div class="case-title"><i class="fas fa-laptop"></i> 错误的代码</div>
+                        <div class="case-description">程序员小刘写错了一段代码，导致程序崩溃。但在调试过程中，他发现了一个更严重但一直被忽略的系统漏洞，最终因此获得了年度优秀员工奖。</div>
+                        <div class="lesson">错误的价值：有些错误能揭示更重要的真相。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签页3: 个性化对话 -->
+        <div class="tab-content" id="tab3">
+            <div class="dialog-container">
+                <h2 class="dialog-title"><i class="fas fa-comments icon"></i> 完美主义对话助手</h2>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem; max-width: 800px; margin-left: auto; margin-right: auto;">写下你的完美主义困扰，让我们一起来分析并找到轻松的应对方式！</p>
+                
+                <div class="dialog-box">
+                    <div class="user-question">
+                        <h3 style="margin-bottom: 15px; color: var(--dark);"><i class="fas fa-question-circle"></i> 你的完美主义困扰是什么？</h3>
+                        <textarea id="userQuestion" placeholder="例如：我总是觉得自己做得不够好，即使别人已经表扬了我..."></textarea>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--dark); opacity: 0.7;">提示：描述具体情境和你的感受，这样可以得到更有针对性的回应。</p>
+                    </div>
+                    
+                    <div class="response-area">
+                        <div id="responseText">在这里会显示对你的完美主义思维的分析和趣味反驳...</div>
+                        <div id="responseCategory" class="response-category"></div>
+                    </div>
+                    
+                    <div class="dialog-actions">
+                        <button class="btn-primary" id="analyzeQuestion">
+                            <i class="fas fa-search"></i> 分析我的问题
+                        </button>
+                        <button class="btn-secondary" id="getAnotherResponse">
+                            <i class="fas fa-random"></i> 换个角度看看
+                        </button>
+                        <button class="btn-accent" id="saveResponse">
+                            <i class="fas fa-save"></i> 保存这个回应
+                        </button>
+                        <button class="btn-warning" id="clearQuestion">
+                            <i class="fas fa-eraser"></i> 清空重写
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 对话历史区域 -->
+            <div class="history-container">
+                <div class="history-header">
+                    <h3 class="history-title"><i class="fas fa-history icon"></i> 对话历史</h3>
+                    <div class="history-actions">
+                        <button class="btn-info small-btn" id="saveHistory">
+                            <i class="fas fa-save"></i> 保存历史
+                        </button>
+                        <button class="btn-secondary small-btn" id="loadHistory">
+                            <i class="fas fa-download"></i> 加载历史
+                        </button>
+                        <button class="btn-warning small-btn" id="resetHistory">
+                            <i class="fas fa-trash"></i> 清空历史
+                        </button>
+                        <button class="btn-accent small-btn" id="exportHistory">
+                            <i class="fas fa-file-export"></i> 导出历史
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="history-list" id="conversationHistory">
+                    <p style="text-align: center; color: var(--dark); opacity: 0.7; padding: 30px;">你还没有开始对话，写下你的问题并点击"分析我的问题"吧！</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签页4: 更多范例 -->
+        <div class="tab-content" id="tab4">
+            <div class="dialog-container">
+                <h2 class="dialog-title"><i class="fas fa-lightbulb icon"></i> 更多完美主义应对范例</h2>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem; max-width: 800px; margin-left: auto; margin-right: auto;">点击卡片查看详细分析和趣味反驳</p>
+                
+                <div class="more-examples">
+                    <div class="example-card" data-example="1">
+                        <div class="example-title"><i class="fas fa-briefcase"></i> 工作场景</div>
+                        <div class="example-text">"这个报告我必须写得完美无缺，否则领导会觉得我不够专业。"</div>
+                    </div>
+                    
+                    <div class="example-card" data-example="2">
+                        <div class="example-title"><i class="fas fa-users"></i> 社交场景</div>
+                        <div class="example-text">"我在聚会上说错了一句话，大家肯定都在笑话我，我应该更谨慎的。"</div>
+                    </div>
+                    
+                    <div class="example-card" data-example="3">
+                        <div class="example-title"><i class="fas fa-home"></i> 家庭场景</div>
+                        <div class="example-text">"家里乱糟糟的，我真是个失败的主妇/丈夫，我应该把家打理得井井有条。"</div>
+                    </div>
+                    
+                    <div class="example-card" data-example="4">
+                        <div class="example-title"><i class="fas fa-graduation-cap"></i> 学习场景</div>
+                        <div class="example-text">"这次考试我只得了85分，我真是个失败者，我应该考到95分以上的。"</div>
+                    </div>
+                    
+                    <div class="example-card" data-example="5">
+                        <div class="example-title"><i class="fas fa-heartbeat"></i> 健康场景</div>
+                        <div class="example-text">"我今天又没去健身房，我太缺乏意志力了，我应该坚持每天锻炼的。"</div>
+                    </div>
+                    
+                    <div class="example-card" data-example="6">
+                        <div class="example-title"><i class="fas fa-palette"></i> 创意场景</div>
+                        <div class="example-text">"我的作品太平庸了，没有任何创新，我应该创作出真正独特的东西。"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>完美主义卸甲器 | 心理健康自我关爱工具 | © 2023</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">记住：完成比完美重要，真实比完美动人。允许自己做个可爱的普通人！</p>
+        </footer>
+    </div>
+    
+    <!-- 范例详情模态框 -->
+    <div class="modal" id="exampleModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeExampleModal">&times;</span>
+            <h2 class="modal-title" id="exampleModalTitle">范例详情</h2>
+            <div id="exampleModalContent">
+                <!-- 内容将通过JavaScript动态填充 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 保存成功提示模态框 -->
+    <div class="modal" id="saveSuccessModal">
+        <div class="modal-content" style="text-align: center; padding: 50px;">
+            <span class="close-modal" id="closeSaveModal">&times;</span>
+            <div style="font-size: 5rem; color: var(--success); margin-bottom: 20px;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="modal-title">保存成功！</h2>
+            <p id="saveSuccessMessage" style="margin-bottom: 30px; font-size: 1.2rem;">您的数据已成功保存到浏览器本地存储中。</p>
+            <button class="btn-primary" id="closeSaveSuccessBtn">
+                <i class="fas fa-check"></i> 好的
+            </button>
+        </div>
+    </div>
+    
+    <!-- 加载确认模态框 -->
+    <div class="modal" id="loadConfirmModal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-modal" id="closeLoadModal">&times;</span>
+            <h2 class="modal-title">加载确认</h2>
+            <p id="loadConfirmMessage" style="margin-bottom: 30px; font-size: 1.2rem;">这将覆盖当前的数据，您确定要加载吗？</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button class="btn-primary" id="confirmLoadBtn">
+                    <i class="fas fa-check"></i> 确定加载
+                </button>
+                <button class="btn-warning" id="cancelLoadBtn">
+                    <i class="fas fa-times"></i> 取消
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 重置确认模态框 -->
+    <div class="modal" id="resetConfirmModal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-modal" id="closeResetModal">&times;</span>
+            <h2 class="modal-title">重置确认</h2>
+            <p id="resetConfirmMessage" style="margin-bottom: 30px; font-size: 1.2rem;">这将永久删除所有数据，您确定要重置吗？</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button class="btn-warning" id="confirmResetBtn">
+                    <i class="fas fa-trash"></i> 确定重置
+                </button>
+                <button class="btn-secondary" id="cancelResetBtn">
+                    <i class="fas fa-times"></i> 取消
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // DOM元素
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const userQuestion = document.getElementById('userQuestion');
+        const responseText = document.getElementById('responseText');
+        const responseCategory = document.getElementById('responseCategory');
+        const analyzeBtn = document.getElementById('analyzeQuestion');
+        const anotherResponseBtn = document.getElementById('getAnotherResponse');
+        const saveResponseBtn = document.getElementById('saveResponse');
+        const clearQuestionBtn = document.getElementById('clearQuestion');
+        const conversationHistory = document.getElementById('conversationHistory');
+        const exampleCards = document.querySelectorAll('.example-card');
+        
+        // 保存/重置按钮
+        const saveProgressBtn = document.getElementById('saveProgress');
+        const loadProgressBtn = document.getElementById('loadProgress');
+        const resetProgressBtn = document.getElementById('resetProgress');
+        const exportProgressBtn = document.getElementById('exportProgress');
+        const saveHistoryBtn = document.getElementById('saveHistory');
+        const loadHistoryBtn = document.getElementById('loadHistory');
+        const resetHistoryBtn = document.getElementById('resetHistory');
+        const exportHistoryBtn = document.getElementById('exportHistory');
+        
+        // 模态框
+        const exampleModal = document.getElementById('exampleModal');
+        const closeExampleModal = document.getElementById('closeExampleModal');
+        const exampleModalTitle = document.getElementById('exampleModalTitle');
+        const exampleModalContent = document.getElementById('exampleModalContent');
+        
+        const saveSuccessModal = document.getElementById('saveSuccessModal');
+        const closeSaveModal = document.getElementById('closeSaveModal');
+        const saveSuccessMessage = document.getElementById('saveSuccessMessage');
+        const closeSaveSuccessBtn = document.getElementById('closeSaveSuccessBtn');
+        
+        const loadConfirmModal = document.getElementById('loadConfirmModal');
+        const closeLoadModal = document.getElementById('closeLoadModal');
+        const loadConfirmMessage = document.getElementById('loadConfirmMessage');
+        const confirmLoadBtn = document.getElementById('confirmLoadBtn');
+        const cancelLoadBtn = document.getElementById('cancelLoadBtn');
+        
+        const resetConfirmModal = document.getElementById('resetConfirmModal');
+        const closeResetModal = document.getElementById('closeResetModal');
+        const resetConfirmMessage = document.getElementById('resetConfirmMessage');
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        
+        // 状态变量
+        let currentLoadType = null; // 'progress' 或 'history'
+        let currentResetType = null; // 'progress' 或 'history'
+        
+        // 完美主义思维数据库
+        const perfectionistPatterns = [
+            {
+                keywords: ['不够好', '不完美', '不满意', '还可以更好'],
+                category: '自我要求过高',
+                responses: [
+                    "你知道吗？达芬奇的《蒙娜丽莎》在他自己眼里也是'未完成作品'。有时候，'足够好'就是完美的另一种形式。",
+                    "追求更好是动力，但苛求完美是压力。试着把'这还不够好'换成'这已经是我当前能做到的最好状态了'。",
+                    "自然界没有完美的直线，却造就了美丽的山川河流。不完美往往更有生命力。"
+                ]
+            },
+            {
+                keywords: ['别人会怎么想', '别人笑话', '别人评价', '别人觉得'],
+                category: '过度关注他人评价',
+                responses: [
+                    "想象一下：你记得上周三同事穿的是什么衣服吗？不记得吧？别人其实也没那么关注我们的小失误。",
+                    "别人的想法是他们的课题，不是你的。就像天气一样，你无法控制，但可以决定带什么心情出门。",
+                    "就算真的有人注意到你的小失误，99%的人一转头就忘了，剩下1%的人可能会觉得'原来他也会犯错，挺真实的'。"
+                ]
+            },
+            {
+                keywords: ['应该', '必须', '一定', '非得'],
+                category: '僵化思维',
+                responses: [
+                    "'应该'这个词就像心理紧身衣，试着换成'我可以选择...'或'我倾向于...'，给自己一些呼吸空间。",
+                    "生活不是数学题，没有那么多'必须'的公式。允许一些弹性，就像允许河流有弯曲一样自然。",
+                    "把'我必须...'改成'我希望能...但如果不成功也没关系'，压力瞬间减少一半。"
+                ]
+            },
+            {
+                keywords: ['失败', '错误', '搞砸', '丢脸'],
+                category: '错误恐惧症',
+                responses: [
+                    "爱迪生发明灯泡前'失败'了上千次，他说：'我没有失败，我只是找到了一千种不行的方法。'",
+                    "错误不是终点，而是路标。它只是在告诉你：'嘿，这条路不通，试试别的方向。'",
+                    "想想你学骑自行车的经历：没有摔跤，哪来的自由骑行？错误是成长的必修课。"
+                ]
+            },
+            {
+                keywords: ['浪费时间', '效率低', '拖延', '懒'],
+                category: '效率焦虑',
+                responses: [
+                    "大自然中，土地需要休耕才能更肥沃，人也需要'浪费'一些时间才能更有创造力。",
+                    "拖延有时是潜意识的智慧——它在告诉你：'这件事可能没那么重要'或者'你现在需要休息'。",
+                    "看看猫，它们每天花大量时间'无所事事'，却是天生的压力管理大师。"
+                ]
+            },
+            {
+                keywords: ['控制', '计划', '变化', '不确定'],
+                category: '控制欲过强',
+                responses: [
+                    "试图控制一切就像抓住流水——越用力，流失得越快。学会与不确定性共舞。",
+                    "计划是地图，变化是风景。没有偏离计划，哪来意外的美丽风景？",
+                    "最有趣的旅行往往来自迷路，最美好的相遇常常出于偶然。给生活留一些惊喜的空间。"
+                ]
+            }
+        ];
+        
+        // 更多范例数据
+        const exampleDetails = {
+            1: {
+                title: "工作场景",
+                thought: "这个报告我必须写得完美无缺，否则领导会觉得我不够专业。",
+                analysis: "这是典型的'全有或全无'思维——要么完美，要么就是失败。这种思维忽略了中间地带：一份'足够好'的报告同样可以展现专业性。",
+                rebuttals: [
+                    "领导看报告通常关注核心内容和解决方案，而不是每个标点符号。",
+                    "追求完美的报告可能永远无法完成，而按时提交的'良好'报告更有实际价值。",
+                    "试着问自己：如果这份报告达到80分而不是100分，最坏的结果是什么？通常你会发现，80分已经足够。"
+                ],
+                tips: ["设定时间限制而非完美标准", "先完成再完善", "询问领导的具体期望而不是自己猜测完美标准"]
+            },
+            2: {
+                title: "社交场景",
+                thought: "我在聚会上说错了一句话，大家肯定都在笑话我，我应该更谨慎的。",
+                analysis: "这是'读心术'思维——你以为知道别人在想什么，以及'过度概括'——从一件小事得出普遍结论。",
+                rebuttals: [
+                    "人们通常更关注自己的表现，而不是仔细分析你的每句话。",
+                    "即使有人注意到，真实的小失误反而让人感觉更亲切、更可信。",
+                    "完美无缺的社交表现可能让人感觉有距离，而适度的不完美更有人情味。"
+                ],
+                tips: ["回想一下别人在聚会上的小失误，你通常很快就忘了", "用幽默化解小尴尬", "记住：人们喜欢的是真实的你，而不是完美的表演"]
+            },
+            3: {
+                title: "家庭场景",
+                thought: "家里乱糟糟的，我真是个失败的主妇/丈夫，我应该把家打理得井井有条。",
+                analysis: "这是'标签化'思维——用一件事定义整个自我价值，以及'应该'思维带来的不必要压力。",
+                rebuttals: [
+                    "家是生活的地方，不是展示厅。有生活气息的家比完美的样板房更温暖。",
+                    "判断标准可以调整：整洁有序是目标之一，但不是唯一目标。家人的幸福感受更重要。",
+                    "看看那些有孩子的家庭，有点乱是常态，那代表着活力和生活。"
+                ],
+                tips: ["设定合理的整洁标准", "分配整理时间而不是要求时刻完美", "关注家的温馨感而非完美整洁度"]
+            },
+            4: {
+                title: "学习场景",
+                thought: "这次考试我只得了85分，我真是个失败者，我应该考到95分以上的。",
+                analysis: "这是典型的'非黑即白'思维——85分已经是不错的成绩，却被定义为'失败'。",
+                rebuttals: [
+                    "85分意味着你已经掌握了85%的内容，这是值得肯定的成就。",
+                    "学习是持续的过程，一次考试成绩不定义你的能力或价值。",
+                    "关注进步而非完美分数：比起上次考试，你进步了吗？"
+                ],
+                tips: ["庆祝已掌握的内容而非纠结失分点", "分析错题作为学习机会而非失败证据", "设定进步目标而非绝对分数目标"]
+            },
+            5: {
+                title: "健康场景",
+                thought: "我今天又没去健身房，我太缺乏意志力了，我应该坚持每天锻炼的。",
+                analysis: "'全有或全无'思维在健身领域的表现——要么每天锻炼，要么就是失败。忽略了休息也是健康的一部分。",
+                rebuttals: [
+                    "身体需要休息，休息日同样是健身计划的重要部分。",
+                    "意志力是有限资源，偶尔'偷懒'是身体在发出需要休息的信号。",
+                    "健身是终身习惯，偶尔中断不会抹杀长期努力。"
+                ],
+                tips: ["将'每天锻炼'改为'每周3-5次'更可持续", "倾听身体信号而非严格遵循计划", "关注长期趋势而非单日表现"]
+            },
+            6: {
+                title: "创意场景",
+                thought: "我的作品太平庸了，没有任何创新，我应该创作出真正独特的东西。",
+                analysis: "创意领域的完美主义往往源于对'原创性'的过度追求，忽略了所有创意都是在前人基础上的发展和融合。",
+                rebuttals: [
+                    "大多数创新都是现有元素的重新组合，而非完全从零创造。",
+                    "完成一个'普通'作品比永远停留在构思'完美'作品更有价值。",
+                    "你的独特视角本身就是创新，无需刻意追求与众不同。"
+                ],
+                tips: ["允许自己创作'糟糕'的初稿", "关注表达而非创新", "完成比完美更重要，尤其是在创意领域"]
+            }
+        };
+        
+        // 对话历史记录
+        let conversationLog = [];
+        
+        // 初始化进度
+        let progress = 0;
+        
+        // 页面加载时从本地存储加载数据
+        window.addEventListener('load', function() {
+            loadAllData();
+            
+            // 初始化"换个角度"按钮为禁用状态
+            anotherResponseBtn.disabled = true;
+            
+            // 随机选择一个范例卡片，添加轻微动画效果
+            setTimeout(() => {
+                const randomCard = exampleCards[Math.floor(Math.random() * exampleCards.length)];
+                randomCard.style.transform = 'translateY(-5px)';
+                randomCard.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.1)';
+                randomCard.style.borderColor = 'var(--accent)';
+                
+                setTimeout(() => {
+                    randomCard.style.transform = '';
+                    randomCard.style.boxShadow = '';
+                    randomCard.style.borderColor = '';
+                }, 1500);
+            }, 2000);
+        });
+        
+        // 标签页切换
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // 更新活动标签页按钮
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // 显示对应的内容
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // 增加进度
+                updateProgress(5);
+                saveAllData(); // 自动保存
+            });
+        });
+        
+        // 分析问题按钮点击事件
+        analyzeBtn.addEventListener('click', function() {
+            const question = userQuestion.value.trim();
+            
+            if (!question) {
+                responseText.textContent = "请先描述你的完美主义困扰，这样我才能给你针对性的回应哦！";
+                responseCategory.textContent = "";
+                return;
+            }
+            
+            // 分析用户问题，匹配模式
+            const matchedPattern = findMatchingPattern(question);
+            const response = generateResponse(matchedPattern);
+            
+            // 显示回应
+            responseText.textContent = response.text;
+            responseCategory.textContent = `识别为：${response.category}`;
+            
+            // 添加到对话历史
+            addToHistory(question, response.text, response.category);
+            
+            // 增加进度
+            updateProgress(10);
+            
+            // 启用"换个角度"按钮
+            anotherResponseBtn.disabled = false;
+            
+            // 自动保存
+            saveAllData();
+        });
+        
+        // 换个角度按钮点击事件
+        anotherResponseBtn.addEventListener('click', function() {
+            const question = userQuestion.value.trim();
+            
+            if (!question) {
+                responseText.textContent = "请先描述你的完美主义困扰，然后我才能从不同角度分析！";
+                responseCategory.textContent = "";
+                return;
+            }
+            
+            // 分析用户问题，匹配模式
+            const matchedPattern = findMatchingPattern(question);
+            const response = generateResponse(matchedPattern, true); // true表示要不同的回应
+            
+            // 显示回应
+            responseText.textContent = response.text;
+            responseCategory.textContent = `识别为：${response.category} | 另一个角度`;
+            
+            // 添加到对话历史
+            addToHistory(question, response.text, `${response.category} (另一个角度)`);
+            
+            // 增加进度
+            updateProgress(5);
+            
+            // 自动保存
+            saveAllData();
+        });
+        
+        // 保存回应按钮点击事件
+        saveResponseBtn.addEventListener('click', function() {
+            const response = responseText.textContent;
+            
+            if (response.includes("在这里会显示") || response.includes("请先描述")) {
+                alert("请先获得一个回应再保存哦！");
+                return;
+            }
+            
+            // 创建blob并下载
+            const blob = new Blob([`完美主义卸甲器回应\n\n类别：${responseCategory.textContent}\n\n回应内容：\n${response}\n\n记录时间：${new Date().toLocaleString()}`], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `完美主义卸甲回应_${new Date().toLocaleDateString().replace(/\//g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // 显示保存成功消息
+            showSaveSuccess("回应已保存到文件！");
+            
+            // 增加进度
+            updateProgress(15);
+            
+            // 自动保存
+            saveAllData();
+        });
+        
+        // 清空问题按钮点击事件
+        clearQuestionBtn.addEventListener('click', function() {
+            if (userQuestion.value.trim() || !responseText.textContent.includes("在这里会显示")) {
+                if (confirm("确定要清空当前问题和回应吗？")) {
+                    userQuestion.value = "";
+                    responseText.textContent = "在这里会显示对你的完美主义思维的分析和趣味反驳...";
+                    responseCategory.textContent = "";
+                    anotherResponseBtn.disabled = true;
+                }
+            } else {
+                alert("当前没有问题需要清空哦！");
+            }
+        });
+        
+        // 保存进度按钮点击事件
+        saveProgressBtn.addEventListener('click', function() {
+            saveAllData();
+            showSaveSuccess("进度和对话历史已保存到浏览器本地存储！");
+        });
+        
+        // 加载进度按钮点击事件
+        loadProgressBtn.addEventListener('click', function() {
+            currentLoadType = 'progress';
+            loadConfirmMessage.textContent = "这将覆盖当前的进度和对话历史，您确定要加载吗？";
+            loadConfirmModal.style.display = 'flex';
+        });
+        
+        // 重置进度按钮点击事件
+        resetProgressBtn.addEventListener('click', function() {
+            currentResetType = 'progress';
+            resetConfirmMessage.textContent = "这将永久删除所有进度和对话历史数据，您确定要重置吗？";
+            resetConfirmModal.style.display = 'flex';
+        });
+        
+        // 导出进度按钮点击事件
+        exportProgressBtn.addEventListener('click', function() {
+            exportAllData();
+        });
+        
+        // 保存历史按钮点击事件
+        saveHistoryBtn.addEventListener('click', function() {
+            saveAllData();
+            showSaveSuccess("对话历史已保存到浏览器本地存储！");
+        });
+        
+        // 加载历史按钮点击事件
+        loadHistoryBtn.addEventListener('click', function() {
+            currentLoadType = 'history';
+            loadConfirmMessage.textContent = "这将覆盖当前的对话历史，您确定要加载吗？";
+            loadConfirmModal.style.display = 'flex';
+        });
+        
+        // 重置历史按钮点击事件
+        resetHistoryBtn.addEventListener('click', function() {
+            currentResetType = 'history';
+            resetConfirmMessage.textContent = "这将永久删除所有对话历史数据，您确定要重置吗？";
+            resetConfirmModal.style.display = 'flex';
+        });
+        
+        // 导出历史按钮点击事件
+        exportHistoryBtn.addEventListener('click', function() {
+            exportHistoryData();
+        });
+        
+        // 确认加载按钮点击事件
+        confirmLoadBtn.addEventListener('click', function() {
+            if (currentLoadType === 'progress') {
+                loadAllData();
+                showSaveSuccess("进度和对话历史已加载！");
+            } else if (currentLoadType === 'history') {
+                loadConversationHistory();
+                showSaveSuccess("对话历史已加载！");
+            }
+            loadConfirmModal.style.display = 'none';
+        });
+        
+        // 取消加载按钮点击事件
+        cancelLoadBtn.addEventListener('click', function() {
+            loadConfirmModal.style.display = 'none';
+        });
+        
+        // 确认重置按钮点击事件
+        confirmResetBtn.addEventListener('click', function() {
+            if (currentResetType === 'progress') {
+                resetAllData();
+                showSaveSuccess("所有数据已重置！");
+            } else if (currentResetType === 'history') {
+                resetConversationHistory();
+                showSaveSuccess("对话历史已重置！");
+            }
+            resetConfirmModal.style.display = 'none';
+        });
+        
+        // 取消重置按钮点击事件
+        cancelResetBtn.addEventListener('click', function() {
+            resetConfirmModal.style.display = 'none';
+        });
+        
+        // 范例卡片点击事件
+        exampleCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const exampleId = this.getAttribute('data-example');
+                const example = exampleDetails[exampleId];
+                
+                if (example) {
+                    // 填充模态框内容
+                    exampleModalTitle.textContent = example.title;
+                    
+                    let contentHTML = `
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">完美主义思维：</h3>
+                            <p style="background-color: rgba(255, 154, 139, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid var(--primary);">"${example.thought}"</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="color: var(--secondary); margin-bottom: 10px;">思维分析：</h3>
+                            <p>${example.analysis}</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3 style="color: var(--accent); margin-bottom: 10px;">趣味反驳：</h3>
+                            <ul style="padding-left: 20px;">
+                    `;
+                    
+                    example.rebuttals.forEach(rebuttal => {
+                        contentHTML += `<li style="margin-bottom: 10px;">${rebuttal}</li>`;
+                    });
+                    
+                    contentHTML += `
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: var(--success); margin-bottom: 10px;">实用小贴士：</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    `;
+                    
+                    example.tips.forEach(tip => {
+                        contentHTML += `<span style="background-color: rgba(149, 225, 160, 0.2); padding: 8px 12px; border-radius: 20px; font-size: 0.9rem;">${tip}</span>`;
+                    });
+                    
+                    contentHTML += `
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 25px; text-align: center;">
+                            <button class="btn-primary" id="useThisExample" style="margin: 0 auto;">
+                                <i class="fas fa-comment"></i> 用这个例子开始对话
+                            </button>
+                        </div>
+                    `;
+                    
+                    exampleModalContent.innerHTML = contentHTML;
+                    
+                    // 显示模态框
+                    exampleModal.style.display = 'flex';
+                    
+                    // 为"用这个例子开始对话"按钮添加事件
+                    setTimeout(() => {
+                        const useExampleBtn = document.getElementById('useThisExample');
+                        if (useExampleBtn) {
+                            useExampleBtn.addEventListener('click', function() {
+                                // 切换到对话标签页
+                                document.querySelector('[data-tab="tab3"]').click();
+                                
+                                // 填充用户问题
+                                userQuestion.value = example.thought;
+                                
+                                // 关闭模态框
+                                exampleModal.style.display = 'none';
+                                
+                                // 自动分析
+                                setTimeout(() => {
+                                    analyzeBtn.click();
+                                }, 500);
+                            });
+                        }
+                    }, 100);
+                }
+            });
+        });
+        
+        // 关闭范例模态框
+        closeExampleModal.addEventListener('click', function() {
+            exampleModal.style.display = 'none';
+        });
+        
+        // 关闭保存成功模态框
+        closeSaveModal.addEventListener('click', function() {
+            saveSuccessModal.style.display = 'none';
+        });
+        
+        closeSaveSuccessBtn.addEventListener('click', function() {
+            saveSuccessModal.style.display = 'none';
+        });
+        
+        // 关闭加载确认模态框
+        closeLoadModal.addEventListener('click', function() {
+            loadConfirmModal.style.display = 'none';
+        });
+        
+        // 关闭重置确认模态框
+        closeResetModal.addEventListener('click', function() {
+            resetConfirmModal.style.display = 'none';
+        });
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(event) {
+            if (event.target === exampleModal) {
+                exampleModal.style.display = 'none';
+            }
+            if (event.target === saveSuccessModal) {
+                saveSuccessModal.style.display = 'none';
+            }
+            if (event.target === loadConfirmModal) {
+                loadConfirmModal.style.display = 'none';
+            }
+            if (event.target === resetConfirmModal) {
+                resetConfirmModal.style.display = 'none';
+            }
+        });
+        
+        // 辅助函数：查找匹配的模式
+        function findMatchingPattern(question) {
+            question = question.toLowerCase();
+            let bestMatch = null;
+            let maxMatches = 0;
+            
+            perfectionistPatterns.forEach(pattern => {
+                let matches = 0;
+                pattern.keywords.forEach(keyword => {
+                    if (question.includes(keyword)) {
+                        matches++;
+                    }
+                });
+                
+                if (matches > maxMatches) {
+                    maxMatches = matches;
+                    bestMatch = pattern;
+                }
+            });
+            
+            // 如果没有匹配到任何模式，返回默认模式
+            if (!bestMatch) {
+                bestMatch = {
+                    category: '通用完美主义思维',
+                    responses: [
+                        "完美主义就像背着装满石头的背包登山，每放下一个'应该'，就轻松一分。试着问自己：如果我不追求完美，最坏的结果是什么？通常你会发现，那个'最坏结果'其实并不可怕。",
+                        "完成比完美更重要。一个完成的不完美作品，胜过一千个只在想象中的完美方案。",
+                        "完美是一个移动的目标，你永远追不上它。但'足够好'是一个你可以随时到达的地方。"
+                    ]
+                };
+            }
+            
+            return bestMatch;
+        }
+        
+        // 辅助函数：生成回应
+        function generateResponse(pattern, getDifferent = false) {
+            // 如果是请求不同的回应，尝试从不同的角度回应
+            if (getDifferent && pattern.responses.length > 1) {
+                // 获取当前显示的回应
+                const currentResponse = responseText.textContent;
+                
+                // 找到不同的回应
+                for (let i = 0; i < pattern.responses.length; i++) {
+                    if (pattern.responses[i] !== currentResponse) {
+                        return {
+                            text: pattern.responses[i],
+                            category: pattern.category
+                        };
+                    }
+                }
+            }
+            
+            // 否则返回随机回应
+            const randomIndex = Math.floor(Math.random() * pattern.responses.length);
+            return {
+                text: pattern.responses[randomIndex],
+                category: pattern.category
+            };
+        }
+        
+        // 辅助函数：添加到对话历史
+        function addToHistory(question, response, category) {
+            const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const date = new Date().toLocaleDateString();
+            
+            // 添加到历史记录数组
+            conversationLog.unshift({
+                question,
+                response,
+                category,
+                timestamp,
+                date
+            });
+            
+            // 只保留最近的20条记录
+            if (conversationLog.length > 20) {
+                conversationLog.pop();
+            }
+            
+            // 更新历史显示
+            updateHistoryDisplay();
+        }
+        
+        // 辅助函数：更新历史显示
+        function updateHistoryDisplay() {
+            if (conversationLog.length === 0) {
+                conversationHistory.innerHTML = '<p style="text-align: center; color: var(--dark); opacity: 0.7; padding: 30px;">你还没有开始对话，写下你的问题并点击"分析我的问题"吧！</p>';
+                return;
+            }
+            
+            let historyHTML = '';
+            
+            conversationLog.forEach((entry, index) => {
+                historyHTML += `
+                    <div class="history-item">
+                        <div class="history-item-header">
+                            <span class="history-category">${entry.category}</span>
+                            <span class="history-time">${entry.date} ${entry.timestamp}</span>
+                        </div>
+                        <div class="history-question">
+                            <strong>问题：</strong> ${entry.question}
+                        </div>
+                        <div class="history-response">
+                            <strong>回应：</strong> ${entry.response}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            conversationHistory.innerHTML = historyHTML;
+        }
+        
+        // 辅助函数：更新进度条
+        function updateProgress(increment = 0) {
+            progress = Math.min(progress + increment, 100);
+            progressFill.style.width = `${progress}%`;
+            
+            let message = "";
+            if (progress === 0) {
+                message = "今天你已卸下了0%的完美主义包袱，点击按钮开始卸甲吧！";
+            } else if (progress < 30) {
+                message = `今天你已卸下了${progress}%的完美主义包袱，好的开始！`;
+            } else if (progress < 70) {
+                message = `今天你已卸下了${progress}%的完美主义包袱，感觉更轻松了吧？`;
+            } else if (progress < 100) {
+                message = `今天你已卸下了${progress}%的完美主义包袱，快要完全自由了！`;
+            } else {
+                message = "恭喜！今天你已100%卸下完美主义包袱，做个自由快乐的普通人吧！";
+            }
+            
+            progressText.textContent = message;
+        }
+        
+        // 辅助函数：显示保存成功消息
+        function showSaveSuccess(message) {
+            saveSuccessMessage.textContent = message;
+            saveSuccessModal.style.display = 'flex';
+        }
+        
+        // 辅助函数：保存所有数据到本地存储
+        function saveAllData() {
+            const saveData = {
+                progress: progress,
+                conversationLog: conversationLog,
+                lastSaveTime: new Date().toLocaleString()
+            };
+            
+            localStorage.setItem('perfectionismArmorRemoverData', JSON.stringify(saveData));
+        }
+        
+        // 辅助函数：从本地存储加载所有数据
+        function loadAllData() {
+            const savedData = localStorage.getItem('perfectionismArmorRemoverData');
+            
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    // 加载进度
+                    if (data.progress !== undefined) {
+                        progress = data.progress;
+                        updateProgress(0); // 更新显示但不增加进度
+                    }
+                    
+                    // 加载对话历史
+                    if (data.conversationLog && Array.isArray(data.conversationLog)) {
+                        conversationLog = data.conversationLog;
+                        updateHistoryDisplay();
+                    }
+                    
+                    // 显示加载成功消息
+                    if (data.lastSaveTime) {
+                        console.log(`数据加载成功，最后保存时间：${data.lastSaveTime}`);
+                    }
+                } catch (error) {
+                    console.error("加载数据时出错：", error);
+                }
+            }
+        }
+        
+        // 辅助函数：加载对话历史
+        function loadConversationHistory() {
+            const savedData = localStorage.getItem('perfectionismArmorRemoverData');
+            
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    
+                    // 加载对话历史
+                    if (data.conversationLog && Array.isArray(data.conversationLog)) {
+                        conversationLog = data.conversationLog;
+                        updateHistoryDisplay();
+                    }
+                } catch (error) {
+                    console.error("加载对话历史时出错：", error);
+                }
+            }
+        }
+        
+        // 辅助函数：重置所有数据
+        function resetAllData() {
+            progress = 0;
+            conversationLog = [];
+            updateProgress(0);
+            updateHistoryDisplay();
+            userQuestion.value = "";
+            responseText.textContent = "在这里会显示对你的完美主义思维的分析和趣味反驳...";
+            responseCategory.textContent = "";
+            anotherResponseBtn.disabled = true;
+            
+            // 清除本地存储
+            localStorage.removeItem('perfectionismArmorRemoverData');
+        }
+        
+        // 辅助函数：重置对话历史
+        function resetConversationHistory() {
+            conversationLog = [];
+            updateHistoryDisplay();
+            
+            // 更新本地存储，只保留进度
+            const savedData = localStorage.getItem('perfectionismArmorRemoverData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    data.conversationLog = [];
+                    data.lastSaveTime = new Date().toLocaleString();
+                    localStorage.setItem('perfectionismArmorRemoverData', JSON.stringify(data));
+                } catch (error) {
+                    console.error("重置对话历史时出错：", error);
+                }
+            }
+        }
+        
+        // 辅助函数：导出所有数据
+        function exportAllData() {
+            const exportData = {
+                progress: progress,
+                conversationLog: conversationLog,
+                exportTime: new Date().toLocaleString(),
+                totalConversations: conversationLog.length,
+                progressPercentage: progress + "%"
+            };
+            
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `完美主义卸甲器数据_${new Date().toLocaleDateString().replace(/\//g, '-')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showSaveSuccess("所有数据已导出为JSON文件！");
+        }
+        
+        // 辅助函数：导出对话历史
+        function exportHistoryData() {
+            if (conversationLog.length === 0) {
+                alert("当前没有对话历史可以导出！");
+                return;
+            }
+            
+            let historyText = "完美主义卸甲器 - 对话历史记录\n";
+            historyText += "=".repeat(50) + "\n\n";
+            historyText += `导出时间：${new Date().toLocaleString()}\n`;
+            historyText += `总对话数：${conversationLog.length}\n\n`;
+            historyText += "=".repeat(50) + "\n\n";
+            
+            conversationLog.forEach((entry, index) => {
+                historyText += `对话 ${index + 1}:\n`;
+                historyText += `时间：${entry.date} ${entry.timestamp}\n`;
+                historyText += `类别：${entry.category}\n`;
+                historyText += `问题：${entry.question}\n`;
+                historyText += `回应：${entry.response}\n`;
+                historyText += "-".repeat(40) + "\n\n";
+            });
+            
+            const blob = new Blob([historyText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `完美主义卸甲器对话历史_${new Date().toLocaleDateString().replace(/\//g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showSaveSuccess("对话历史已导出为文本文件！");
+        }
+        
+        // 键盘快捷键
+        document.addEventListener('keydown', function(event) {
+            // Ctrl+Enter 提交问题
+            if (event.ctrlKey && event.key === 'Enter') {
+                event.preventDefault();
+                analyzeBtn.click();
+            }
+            
+            // Esc 清空问题
+            if (event.key === 'Escape' && document.activeElement === userQuestion) {
+                clearQuestionBtn.click();
+            }
+        });
+        
+        // 页面关闭前自动保存数据
+        window.addEventListener('beforeunload', function() {
+            saveAllData();
+        });
+    </script>
+</body>
+</html>

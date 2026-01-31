@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长期主义支持系统包 - 增强版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #2c3e50;
+            --accent: #63b3ed;
+            --spring: #4CAF50;
+            --summer: #FF9800;
+            --autumn: #FF5722;
+            --winter: #2196F3;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #f5f7fa;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(120deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 0;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .feature-desc {
+            color: #555;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            margin-top: auto;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, var(--gray), #bdc3c7);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #2ecc71);
+        }
+        
+        .dialog-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .dialog-content {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .dialog-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.2s;
+        }
+        
+        .dialog-close:hover {
+            color: var(--primary);
+        }
+        
+        .dialog-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .storage-section {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .storage-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .storage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #f5f5f5;
+            transition: background 0.2s;
+        }
+        
+        .storage-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .storage-item:last-child {
+            border-bottom: none;
+        }
+        
+        .storage-item-content {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .storage-item-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        
+        .delete-btn:hover {
+            color: #c0392b;
+        }
+        
+        .user-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .user-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea.user-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .season-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .season-card {
+            flex: 1;
+            min-width: 220px;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .season-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .spring { border-top: 4px solid var(--spring); }
+        .summer { border-top: 4px solid var(--summer); }
+        .autumn { border-top: 4px solid var(--autumn); }
+        .winter { border-top: 4px solid var(--winter); }
+        
+        .season-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-table th, .progress-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .progress-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .progress-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .rest-method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .rest-method-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .rest-method-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .rest-completion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .peer-message {
+            background: #f0f7ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .peer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .peer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .peer-info {
+            flex: 1;
+        }
+        
+        .peer-name {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .peer-status {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .milestone-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 4px solid #9c27b0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .milestone-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .milestone-icon {
+            font-size: 1.5rem;
+            color: #9c27b0;
+        }
+        
+        .contract-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .contract-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid #f0f0f0;
+            transition: border-color 0.3s;
+        }
+        
+        .contract-card:hover {
+            border-color: var(--primary);
+        }
+        
+        .contract-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .contract-date {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .season-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .dialog-content {
+                padding: 30px 20px;
+            }
+            
+            .tab-container {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>长期主义支持系统包</h1>
+            <p class="subtitle">针对需要长期坚持目标但易动力枯竭的用户，提供系统而非碎片的支持</p>
+        </header>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gas-pump"></i>
+                </div>
+                <h2 class="feature-title">韧性燃料补给站</h2>
+                <p class="feature-desc">当您感到"想放弃"时，这里提供三种补给：智慧故事、五分钟恢复法、来自虚拟"同期坚持者"的共鸣话语，以及您给自己的鼓励。</p>
+                <button class="btn" onclick="openFuelStation()">获取动力补给</button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h2 class="feature-title">季节性目标调整器</h2>
+                <p class="feature-desc">结合四季变迁的隐喻，引导您在春（规划）、夏（冲刺）、秋（复盘）、冬（蓄能）不同季节，以不同节奏和重点对待长期目标。</p>
+                <button class="btn" onclick="openSeasonAdjuster()">查看四季调整指南</button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-flag-checkered"></i>
+                </div>
+                <h2 class="feature-title">隐形里程碑探测器</h2>
+                <p class="feature-desc">帮助您发现并庆祝那些非量化的进步，如"第一次感到享受过程"、"应对挫折的方式更灵活了"等容易被忽视的成长标志。</p>
+                <button class="btn" onclick="openMilestoneDetector()">探测隐形里程碑</button>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h2 class="feature-title">长期项目伙伴契约</h2>
+                <p class="feature-desc">一份您与自己签订的"伙伴协议"，明确在困难时如何自我对话、如何奖励自己，将自我关系从"监督与被监督"变为"支持性伙伴"。</p>
+                <button class="btn" onclick="openPartnerContract()">签订伙伴契约</button>
+            </div>
+        </div>
+        
+        <!-- 韧性燃料补给站对话框 -->
+        <div id="fuelStationDialog" class="dialog-modal">
+            <div class="dialog-content">
+                <button class="dialog-close" onclick="closeDialog('fuelStationDialog')">&times;</button>
+                <h2 class="dialog-title"><i class="fas fa-gas-pump"></i> 韧性燃料补给站</h2>
+                
+                <div class="tab-container">
+                    <div class="tab active" onclick="switchTab('fuelTab', 'wisdom')">智慧故事</div>
+                    <div class="tab" onclick="switchTab('fuelTab', 'rest')">五分钟休息法</div>
+                    <div class="tab" onclick="switchTab('fuelTab', 'peer')">同期坚持者</div>
+                    <div class="tab" onclick="switchTab('fuelTab', 'selfEncourage')">自我鼓励</div>
+                </div>
+                
+                <!-- 智慧故事标签 -->
+                <div id="wisdom" class="tab-content active">
+                    <div class="peer-message">
+                        <div class="peer-header">
+                            <div class="peer-avatar">哲</div>
+                            <div class="peer-info">
+                                <div class="peer-name">智慧导师</div>
+                                <div class="peer-status">分享坚持的悖论</div>
+                            </div>
+                        </div>
+                        <p>古希腊哲学家芝诺曾提出"阿基里斯与乌龟"的悖论：快跑者永远追不上慢跑者，因为他必须首先到达慢跑者的出发点，而这时慢跑者已经向前移动了一段距离。这个悖论的启示是：追求目标就像这个追赶过程，看似永远无法到达终点，但只要我们持续行动，每一次努力都让我们离目标更近。那些看似微不足道的坚持，最终会累积成质的变化。</p>
+                    </div>
+                    <p style="margin-top: 15px; color: #666;">当您感到坚持不下去时，记住：您不是没有进步，只是进步微小到难以察觉。坚持下去，量变终将引起质变。</p>
+                </div>
+                
+                <!-- 五分钟休息法标签 -->
+                <div id="rest" class="tab-content">
+                    <div class="rest-method-grid">
+                        <div class="rest-method-card">
+                            <h3 class="rest-method-title">深呼吸练习</h3>
+                            <p>用4秒吸气，屏息4秒，用6秒缓慢呼气。重复5次。</p>
+                            <div class="rest-completion">
+                                <span>已完成次数：<span id="breathCount">0</span></span>
+                                <button class="btn btn-success" onclick="completeRest('breath')">完成一次</button>
+                            </div>
+                        </div>
+                        
+                        <div class="rest-method-card">
+                            <h3 class="rest-method-title">身体扫描</h3>
+                            <p>从头到脚依次放松每个身体部位，关注紧张区域并有意放松。</p>
+                            <div class="rest-completion">
+                                <span>已完成次数：<span id="bodyScanCount">0</span></span>
+                                <button class="btn btn-success" onclick="completeRest('bodyScan')">完成一次</button>
+                            </div>
+                        </div>
+                        
+                        <div class="rest-method-card">
+                            <h3 class="rest-method-title">视觉休息</h3>
+                            <p>注视远处物体20秒，然后闭眼20秒，重复3次。</p>
+                            <div class="rest-completion">
+                                <span>已完成次数：<span id="visionCount">0</span></span>
+                                <button class="btn btn-success" onclick="completeRest('vision')">完成一次</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="storage-section">
+                        <h3>休息记录</h3>
+                        <div class="storage-list" id="restRecords">
+                            <!-- 休息记录将在这里动态生成 -->
+                        </div>
+                        <button class="btn btn-secondary" onclick="clearRestRecords()">清空记录</button>
+                    </div>
+                </div>
+                
+                <!-- 同期坚持者标签 -->
+                <div id="peer" class="tab-content">
+                    <div class="peer-message">
+                        <div class="peer-header">
+                            <div class="peer-avatar">健</div>
+                            <div class="peer-info">
+                                <div class="peer-name">健身坚持者 • 小张</div>
+                                <div class="peer-status">第92天 • 刚刚完成今日训练</div>
+                            </div>
+                        </div>
+                        <p>今天真的特别不想去健身房，感觉全身都在抗拒。但我想起上周这个时候，我也有同样的感受，可坚持去了之后，那种完成训练的成就感让我一整天都很有精神。所以我告诉自己："就换好衣服，走到健身房门口，如果还是不想练，就回来。"结果换好衣服后，我竟然自然而然地开始热身了。有时候，我们只需要骗过那个想偷懒的自己。</p>
+                    </div>
+                    
+                    <div class="peer-message">
+                        <div class="peer-header">
+                            <div class="peer-avatar">书</div>
+                            <div class="peer-info">
+                                <div class="peer-name">阅读挑战者 • 小李</div>
+                                <div class="peer-status">第45天 • 正在阅读《深度工作》</div>
+                            </div>
+                        </div>
+                        <p>今天只读了10分钟，远没有达到我的每日目标。如果是以前，我可能会觉得"今天失败了"，然后破罐破摔。但现在我学会对自己说："10分钟也是阅读，总比完全放弃好。" 长期坚持不是每天都完美，而是在不完美之后还能继续前进。明天我会试着读久一点，但今天这10分钟，我也为自己骄傲。</p>
+                    </div>
+                    
+                    <div class="peer-message">
+                        <div class="peer-header">
+                            <div class="peer-avatar">代</div>
+                            <div class="peer-info">
+                                <div class="peer-name">编程学习者 • 小王</div>
+                                <div class="peer-status">第156天 • 刚刚解决了一个bug</div>
+                            </div>
+                        </div>
+                        <p>今天遇到了一个困扰我3小时的bug，找了各种方法都解决不了。几乎要放弃的时候，我决定去散步10分钟。神奇的是，散步时我突然想到了一个可能的原因，回来一试果然解决了！有时候，适当的远离问题反而能看清问题。长期学习编程让我明白，坚持不是一直埋头苦干，而是懂得何时需要后退一步。</p>
+                    </div>
+                    
+                    <button class="btn" onclick="generateNewPeerMessage()" style="margin-top: 15px;">获取新的坚持者分享</button>
+                </div>
+                
+                <!-- 自我鼓励标签 -->
+                <div id="selfEncourage" class="tab-content">
+                    <h3>给自己一句鼓励的话</h3>
+                    <textarea class="user-input" id="selfEncouragementInput" placeholder="写下现在最需要听到的鼓励...例如：你已经做得很好了，休息一下也没关系，重要的是继续前进。"></textarea>
+                    <button class="btn" onclick="saveSelfEncouragement()">保存鼓励</button>
+                    
+                    <div class="storage-section">
+                        <h3>我的鼓励记录</h3>
+                        <div class="storage-list" id="encouragementRecords">
+                            <!-- 鼓励记录将在这里动态生成 -->
+                        </div>
+                        <button class="btn btn-secondary" onclick="clearEncouragementRecords()">清空记录</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 季节性目标调整器对话框 -->
+        <div id="seasonDialog" class="dialog-modal">
+            <div class="dialog-content">
+                <button class="dialog-close" onclick="closeDialog('seasonDialog')">&times;</button>
+                <h2 class="dialog-title"><i class="fas fa-seedling"></i> 季节性目标调整器</h2>
+                
+                <div class="season-container" style="margin-bottom: 30px;">
+                    <div class="season-card spring">
+                        <h3 class="season-title"><i class="fas fa-leaf"></i> 春季 - 规划</h3>
+                        <p>播种期：制定可行的计划，设定清晰但灵活的目标，建立习惯的基础。</p>
+                    </div>
+                    <div class="season-card summer">
+                        <h3 class="season-title"><i class="fas fa-sun"></i> 夏季 - 冲刺</h3>
+                        <p>生长期：集中精力执行，提高强度，克服障碍，享受进展的喜悦。</p>
+                    </div>
+                    <div class="season-card autumn">
+                        <h3 class="season-title"><i class="fas fa-apple-alt"></i> 秋季 - 复盘</h3>
+                        <p>收获期：评估成果，总结经验，调整策略，庆祝已取得的进展。</p>
+                    </div>
+                    <div class="season-card winter">
+                        <h3 class="season-title"><i class="fas fa-snowflake"></i> 冬季 - 蓄能</h3>
+                        <p>休整期：允许自己放松，为下一周期储备能量，进行反思和内省。</p>
+                    </div>
+                </div>
+                
+                <h3>我的季节性目标</h3>
+                <table class="progress-table">
+                    <thead>
+                        <tr>
+                            <th>季节</th>
+                            <th>目标</th>
+                            <th>进度</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seasonGoalsTable">
+                        <!-- 目标行将在这里动态生成 -->
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 30px;">
+                    <h3>添加新目标</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; margin-bottom: 20px;">
+                        <select class="user-input" id="seasonSelect">
+                            <option value="spring">春季</option>
+                            <option value="summer">夏季</option>
+                            <option value="autumn">秋季</option>
+                            <option value="winter">冬季</option>
+                        </select>
+                        <input type="text" class="user-input" id="seasonGoalInput" placeholder="输入目标描述">
+                        <input type="number" class="user-input" id="seasonProgressInput" placeholder="进度 (0-100)" min="0" max="100">
+                    </div>
+                    <button class="btn" onclick="addSeasonGoal()">添加目标</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 隐形里程碑探测器对话框 -->
+        <div id="milestoneDialog" class="dialog-modal">
+            <div class="dialog-content">
+                <button class="dialog-close" onclick="closeDialog('milestoneDialog')">&times;</button>
+                <h2 class="dialog-title"><i class="fas fa-flag-checkered"></i> 隐形里程碑探测器</h2>
+                
+                <p>请选择您最近可能达到的隐形里程碑：</p>
+                
+                <div class="milestone-grid">
+                    <div class="milestone-item" onclick="selectMilestone('第一次感到享受过程')">
+                        <div class="milestone-icon"><i class="fas fa-heart"></i></div>
+                        <div>
+                            <h4>第一次感到享受过程</h4>
+                            <p>不再只是为了结果，而是开始享受活动本身</p>
+                        </div>
+                    </div>
+                    
+                    <div class="milestone-item" onclick="selectMilestone('应对挫折更灵活')">
+                        <div class="milestone-icon"><i class="fas fa-redo"></i></div>
+                        <div>
+                            <h4>应对挫折更灵活</h4>
+                            <p>遇到困难时不再轻易放弃，而是寻找替代方案</p>
+                        </div>
+                    </div>
+                    
+                    <div class="milestone-item" onclick="selectMilestone('自动化的习惯形成')">
+                        <div class="milestone-icon"><i class="fas fa-brain"></i></div>
+                        <div>
+                            <h4>自动化的习惯形成</h4>
+                            <p>无需太多意志力就能开始执行任务</p>
+                        </div>
+                    </div>
+                    
+                    <div class="milestone-item" onclick="selectMilestone('对目标的重新定义')">
+                        <div class="milestone-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div>
+                            <h4>对目标的重新定义</h4>
+                            <p>对成功标准有了更深刻、更个性化的理解</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3>记录您的隐形里程碑</h3>
+                    <input type="text" class="user-input" id="milestoneInput" placeholder="或输入您自己的隐形里程碑描述">
+                    <textarea class="user-input" id="milestoneDetails" placeholder="详细描述这个里程碑对您的意义..."></textarea>
+                    <button class="btn" onclick="saveMilestone()">保存里程碑</button>
+                </div>
+                
+                <div class="storage-section">
+                    <h3>我的里程碑记录</h3>
+                    <div class="storage-list" id="milestoneRecords">
+                        <!-- 里程碑记录将在这里动态生成 -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="clearMilestoneRecords()">清空记录</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 长期项目伙伴契约对话框 -->
+        <div id="partnerDialog" class="dialog-modal">
+            <div class="dialog-content">
+                <button class="dialog-close" onclick="closeDialog('partnerDialog')">&times;</button>
+                <h2 class="dialog-title"><i class="fas fa-handshake"></i> 长期项目伙伴契约</h2>
+                
+                <div class="contract-grid" id="contractList">
+                    <!-- 契约卡片将在这里动态生成 -->
+                </div>
+                
+                <div style="margin-top: 30px; background: #f8f9fa; padding: 25px; border-radius: 12px;">
+                    <h3>创建新伙伴契约</h3>
+                    <input type="text" class="user-input" id="contractName" placeholder="契约名称 (例如：健身伙伴契约)">
+                    <input type="text" class="user-input" id="contractGoal" placeholder="长期目标 (例如：坚持每天锻炼30分钟，持续一年)">
+                    <textarea class="user-input" id="contractEncouragement" placeholder="当我感到想放弃时，我会对自己说..."></textarea>
+                    <textarea class="user-input" id="contractReward" placeholder="当我达成小胜利时，我会奖励自己..."></textarea>
+                    <textarea class="user-input" id="contractFlexibility" placeholder="我允许自己灵活调整计划的场景..."></textarea>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn" onclick="createContract()">创建伙伴契约</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>长期主义支持系统包 &copy; 2023 | 设计用于帮助坚持长期目标的追求者</p>
+            <p>本系统提供心理和策略支持，但不替代专业心理咨询</p>
+        </footer>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentTab = 'wisdom';
+        
+        // 对话框控制函数
+        function openFuelStation() {
+            document.getElementById('fuelStationDialog').style.display = 'flex';
+            loadRestRecords();
+            loadEncouragementRecords();
+            updateRestCounts();
+        }
+        
+        function openSeasonAdjuster() {
+            document.getElementById('seasonDialog').style.display = 'flex';
+            loadSeasonGoals();
+        }
+        
+        function openMilestoneDetector() {
+            document.getElementById('milestoneDialog').style.display = 'flex';
+            loadMilestoneRecords();
+        }
+        
+        function openPartnerContract() {
+            document.getElementById('partnerDialog').style.display = 'flex';
+            loadContracts();
+        }
+        
+        function closeDialog(dialogId) {
+            document.getElementById(dialogId).style.display = 'none';
+        }
+        
+        // 标签切换函数
+        function switchTab(containerId, tabId) {
+            // 更新标签状态
+            const container = document.getElementById(containerId) || document.getElementById('fuelStationDialog');
+            const tabs = container.querySelectorAll('.tab');
+            const tabContents = container.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                if (tab.textContent.includes(tabId === 'wisdom' ? '智慧故事' : 
+                                             tabId === 'rest' ? '五分钟休息法' : 
+                                             tabId === 'peer' ? '同期坚持者' : '自我鼓励')) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            tabContents.forEach(content => {
+                if (content.id === tabId) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            
+            currentTab = tabId;
+        }
+        
+        // 休息方法完成计数
+        function completeRest(type) {
+            let count = localStorage.getItem(`${type}Count`) || 0;
+            count = parseInt(count) + 1;
+            localStorage.setItem(`${type}Count`, count);
+            
+            // 更新显示
+            updateRestCounts();
+            
+            // 添加记录
+            const records = JSON.parse(localStorage.getItem('restRecords') || '[]');
+            records.unshift({
+                method: type === 'breath' ? '深呼吸练习' : type === 'bodyScan' ? '身体扫描' : '视觉休息',
+                date: new Date().toLocaleString('zh-CN')
+            });
+            localStorage.setItem('restRecords', JSON.stringify(records));
+            
+            // 刷新记录列表
+            loadRestRecords();
+            
+            // 显示成功提示
+            alert(`完成！您已累计完成${count}次${type === 'breath' ? '深呼吸练习' : type === 'bodyScan' ? '身体扫描' : '视觉休息'}。`);
+        }
+        
+        function updateRestCounts() {
+            document.getElementById('breathCount').textContent = localStorage.getItem('breathCount') || 0;
+            document.getElementById('bodyScanCount').textContent = localStorage.getItem('bodyScanCount') || 0;
+            document.getElementById('visionCount').textContent = localStorage.getItem('visionCount') || 0;
+        }
+        
+        // 加载休息记录
+        function loadRestRecords() {
+            const records = JSON.parse(localStorage.getItem('restRecords') || '[]');
+            const container = document.getElementById('restRecords');
+            
+            if (records.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>暂无休息记录</p></div>';
+                return;
+            }
+            
+            let html = '';
+            records.forEach((record, index) => {
+                html += `
+                    <div class="storage-item">
+                        <div class="storage-item-content">
+                            <div>${record.method}</div>
+                            <div class="storage-item-time">${record.date}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteRestRecord(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function deleteRestRecord(index) {
+            const records = JSON.parse(localStorage.getItem('restRecords') || '[]');
+            if (index >= 0 && index < records.length) {
+                records.splice(index, 1);
+                localStorage.setItem('restRecords', JSON.stringify(records));
+                loadRestRecords();
+            }
+        }
+        
+        function clearRestRecords() {
+            if (confirm('确定要清空所有休息记录吗？此操作不可撤销。')) {
+                localStorage.removeItem('restRecords');
+                localStorage.removeItem('breathCount');
+                localStorage.removeItem('bodyScanCount');
+                localStorage.removeItem('visionCount');
+                loadRestRecords();
+                updateRestCounts();
+            }
+        }
+        
+        // 自我鼓励功能
+        function saveSelfEncouragement() {
+            const input = document.getElementById('selfEncouragementInput');
+            const text = input.value.trim();
+            
+            if (!text) {
+                alert('请输入鼓励内容');
+                return;
+            }
+            
+            const records = JSON.parse(localStorage.getItem('encouragementRecords') || '[]');
+            records.unshift({
+                text: text,
+                date: new Date().toLocaleString('zh-CN')
+            });
+            
+            localStorage.setItem('encouragementRecords', JSON.stringify(records));
+            input.value = '';
+            loadEncouragementRecords();
+            
+            alert('鼓励已保存！');
+        }
+        
+        function loadEncouragementRecords() {
+            const records = JSON.parse(localStorage.getItem('encouragementRecords') || '[]');
+            const container = document.getElementById('encouragementRecords');
+            
+            if (records.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>暂无鼓励记录</p></div>';
+                return;
+            }
+            
+            let html = '';
+            records.forEach((record, index) => {
+                html += `
+                    <div class="storage-item">
+                        <div class="storage-item-content">
+                            <div>${record.text}</div>
+                            <div class="storage-item-time">${record.date}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteEncouragementRecord(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function deleteEncouragementRecord(index) {
+            const records = JSON.parse(localStorage.getItem('encouragementRecords') || '[]');
+            if (index >= 0 && index < records.length) {
+                records.splice(index, 1);
+                localStorage.setItem('encouragementRecords', JSON.stringify(records));
+                loadEncouragementRecords();
+            }
+        }
+        
+        function clearEncouragementRecords() {
+            if (confirm('确定要清空所有鼓励记录吗？此操作不可撤销。')) {
+                localStorage.removeItem('encouragementRecords');
+                loadEncouragementRecords();
+            }
+        }
+        
+        // 同期坚持者功能
+        function generateNewPeerMessage() {
+            const messages = [
+                {
+                    name: "早起挑战者 • 小赵",
+                    avatar: "早",
+                    status: "第67天 • 今天5:30起床",
+                    content: "今天闹钟响的时候，我真的想按掉继续睡。但我想到昨天早起后，我多出了整整一小时安静的时间，完成了最重要的任务。于是我用'五分钟法则'告诉自己：'就起床五分钟，如果还是困，就回来睡。'结果五分钟后，我已经完全清醒了。有时候，最难的是开始的那一步。"
+                },
+                {
+                    name: "写作坚持者 • 小刘",
+                    avatar: "写",
+                    status: "第120天 • 刚刚完成今日写作",
+                    content: "今天写作时遇到瓶颈，对着空白文档坐了半小时。以前我会因此焦虑，但现在我学会了接受这种状态。我起身泡了杯茶，听了一首喜欢的音乐，然后重新开始。这次我不强求写出完美的句子，只是把想到的记录下来。结果，流畅的感觉慢慢回来了。长期坚持教会我：状态有起伏是正常的，重要的是保持行动。"
+                },
+                {
+                    name: "语言学习者 • 小陈",
+                    avatar: "语",
+                    status: "第89天 • 正在练习西班牙语",
+                    content: "今天练习口语时，发现自己犯了同样的语法错误，感觉很沮丧。但我提醒自己：89天前，我连基本问候都说不好。现在我已经可以进行简单的对话了。进步是渐进的，有时候甚至难以察觉。重要的是我还在坚持，每天进步一点点。"
+                }
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            const peerMessagesContainer = document.getElementById('peer');
+            const newMessage = document.createElement('div');
+            newMessage.className = 'peer-message';
+            newMessage.innerHTML = `
+                <div class="peer-header">
+                    <div class="peer-avatar">${randomMessage.avatar}</div>
+                    <div class="peer-info">
+                        <div class="peer-name">${randomMessage.name}</div>
+                        <div class="peer-status">${randomMessage.status}</div>
+                    </div>
+                </div>
+                <p>${randomMessage.content}</p>
+            `;
+            
+            // 插入到最前面
+            peerMessagesContainer.insertBefore(newMessage, peerMessagesContainer.firstChild);
+            
+            // 限制只保留5条消息
+            const allMessages = peerMessagesContainer.querySelectorAll('.peer-message');
+            if (allMessages.length > 5) {
+                peerMessagesContainer.removeChild(allMessages[allMessages.length - 1]);
+            }
+        }
+        
+        // 季节性目标功能
+        function loadSeasonGoals() {
+            const goals = JSON.parse(localStorage.getItem('seasonGoals') || '[]');
+            const tableBody = document.getElementById('seasonGoalsTable');
+            
+            if (goals.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 30px; color: #999;">
+                            暂无目标，请添加您的季节性目标
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            goals.forEach((goal, index) => {
+                const seasonNames = {
+                    spring: '春季',
+                    summer: '夏季',
+                    autumn: '秋季',
+                    winter: '冬季'
+                };
+                
+                const seasonColors = {
+                    spring: '#4CAF50',
+                    summer: '#FF9800',
+                    autumn: '#FF5722',
+                    winter: '#2196F3'
+                };
+                
+                html += `
+                    <tr>
+                        <td><span style="color:${seasonColors[goal.season]}; font-weight:600;">${seasonNames[goal.season]}</span></td>
+                        <td>${goal.text}</td>
+                        <td>
+                            <div>${goal.progress}%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${goal.progress}%"></div>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="delete-btn" onclick="deleteSeasonGoal(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = html;
+        }
+        
+        function addSeasonGoal() {
+            const season = document.getElementById('seasonSelect').value;
+            const text = document.getElementById('seasonGoalInput').value.trim();
+            const progress = parseInt(document.getElementById('seasonProgressInput').value);
+            
+            if (!text) {
+                alert('请输入目标描述');
+                return;
+            }
+            
+            if (isNaN(progress) || progress < 0 || progress > 100) {
+                alert('请输入0-100之间的有效进度值');
+                return;
+            }
+            
+            const goals = JSON.parse(localStorage.getItem('seasonGoals') || '[]');
+            goals.push({
+                season: season,
+                text: text,
+                progress: progress
+            });
+            
+            localStorage.setItem('seasonGoals', JSON.stringify(goals));
+            
+            // 清空输入
+            document.getElementById('seasonGoalInput').value = '';
+            document.getElementById('seasonProgressInput').value = '';
+            
+            // 刷新表格
+            loadSeasonGoals();
+            
+            alert('目标已添加！');
+        }
+        
+        function deleteSeasonGoal(index) {
+            if (confirm('确定要删除这个目标吗？')) {
+                const goals = JSON.parse(localStorage.getItem('seasonGoals') || '[]');
+                if (index >= 0 && index < goals.length) {
+                    goals.splice(index, 1);
+                    localStorage.setItem('seasonGoals', JSON.stringify(goals));
+                    loadSeasonGoals();
+                }
+            }
+        }
+        
+        // 隐形里程碑功能
+        function selectMilestone(text) {
+            document.getElementById('milestoneInput').value = text;
+        }
+        
+        function saveMilestone() {
+            const title = document.getElementById('milestoneInput').value.trim();
+            const details = document.getElementById('milestoneDetails').value.trim();
+            
+            if (!title) {
+                alert('请输入里程碑标题');
+                return;
+            }
+            
+            const records = JSON.parse(localStorage.getItem('milestoneRecords') || '[]');
+            records.unshift({
+                title: title,
+                details: details,
+                date: new Date().toLocaleString('zh-CN')
+            });
+            
+            localStorage.setItem('milestoneRecords', JSON.stringify(records));
+            
+            // 清空输入
+            document.getElementById('milestoneInput').value = '';
+            document.getElementById('milestoneDetails').value = '';
+            
+            // 刷新记录列表
+            loadMilestoneRecords();
+            
+            alert('里程碑已保存！');
+        }
+        
+        function loadMilestoneRecords() {
+            const records = JSON.parse(localStorage.getItem('milestoneRecords') || '[]');
+            const container = document.getElementById('milestoneRecords');
+            
+            if (records.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>暂无里程碑记录</p></div>';
+                return;
+            }
+            
+            let html = '';
+            records.forEach((record, index) => {
+                html += `
+                    <div class="storage-item">
+                        <div class="storage-item-content">
+                            <div><strong>${record.title}</strong></div>
+                            <div>${record.details || '无详细描述'}</div>
+                            <div class="storage-item-time">${record.date}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteMilestoneRecord(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function deleteMilestoneRecord(index) {
+            const records = JSON.parse(localStorage.getItem('milestoneRecords') || '[]');
+            if (index >= 0 && index < records.length) {
+                records.splice(index, 1);
+                localStorage.setItem('milestoneRecords', JSON.stringify(records));
+                loadMilestoneRecords();
+            }
+        }
+        
+        function clearMilestoneRecords() {
+            if (confirm('确定要清空所有里程碑记录吗？此操作不可撤销。')) {
+                localStorage.removeItem('milestoneRecords');
+                loadMilestoneRecords();
+            }
+        }
+        
+        // 长期项目伙伴契约功能
+        function loadContracts() {
+            const contracts = JSON.parse(localStorage.getItem('contracts') || '[]');
+            const container = document.getElementById('contractList');
+            
+            if (contracts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fas fa-file-contract"></i>
+                        <p>暂无伙伴契约，请创建您的第一份伙伴契约</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            contracts.forEach((contract, index) => {
+                html += `
+                    <div class="contract-card">
+                        <h3 class="contract-title">${contract.name}</h3>
+                        <div class="contract-date">创建于：${contract.date}</div>
+                        <p><strong>目标：</strong>${contract.goal.substring(0, 60)}${contract.goal.length > 60 ? '...' : ''}</p>
+                        <div style="margin-top: 15px; display: flex; justify-content: space-between;">
+                            <button class="btn btn-success" onclick="viewContract(${index})">查看</button>
+                            <button class="delete-btn" onclick="deleteContract(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function createContract() {
+            const name = document.getElementById('contractName').value.trim();
+            const goal = document.getElementById('contractGoal').value.trim();
+            const encouragement = document.getElementById('contractEncouragement').value.trim();
+            const reward = document.getElementById('contractReward').value.trim();
+            const flexibility = document.getElementById('contractFlexibility').value.trim();
+            
+            if (!name || !goal) {
+                alert('请至少填写契约名称和目标');
+                return;
+            }
+            
+            const contracts = JSON.parse(localStorage.getItem('contracts') || '[]');
+            contracts.unshift({
+                name: name,
+                goal: goal,
+                encouragement: encouragement,
+                reward: reward,
+                flexibility: flexibility,
+                date: new Date().toLocaleString('zh-CN')
+            });
+            
+            localStorage.setItem('contracts', JSON.stringify(contracts));
+            
+            // 清空输入
+            document.getElementById('contractName').value = '';
+            document.getElementById('contractGoal').value = '';
+            document.getElementById('contractEncouragement').value = '';
+            document.getElementById('contractReward').value = '';
+            document.getElementById('contractFlexibility').value = '';
+            
+            // 刷新契约列表
+            loadContracts();
+            
+            alert('伙伴契约已创建！');
+        }
+        
+        function viewContract(index) {
+            const contracts = JSON.parse(localStorage.getItem('contracts') || '[]');
+            if (index >= 0 && index < contracts.length) {
+                const contract = contracts[index];
+                
+                const contractText = `
+                    <strong>长期项目伙伴契约</strong><br><br>
+                    <strong>契约名称：</strong> ${contract.name}<br>
+                    <strong>创建日期：</strong> ${contract.date}<br><br>
+                    <strong>长期目标：</strong><br>${contract.goal}<br><br>
+                    <strong>鼓励条款：</strong><br>${contract.encouragement || '未设置'}<br><br>
+                    <strong>奖励条款：</strong><br>${contract.reward || '未设置'}<br><br>
+                    <strong>灵活性条款：</strong><br>${contract.flexibility || '未设置'}
+                `;
+                
+                alert(contractText);
+            }
+        }
+        
+        function deleteContract(index) {
+            if (confirm('确定要删除这份伙伴契约吗？')) {
+                const contracts = JSON.parse(localStorage.getItem('contracts') || '[]');
+                if (index >= 0 && index < contracts.length) {
+                    contracts.splice(index, 1);
+                    localStorage.setItem('contracts', JSON.stringify(contracts));
+                    loadContracts();
+                }
+            }
+        }
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            console.log("长期主义支持系统已加载完毕！");
+            console.log("记住：真正的长期主义不是永不疲倦，而是懂得如何在疲倦时继续前进。");
+            
+            // 初始化休息计数显示
+            updateRestCounts();
+        }
+        
+        // 点击对话框外部关闭对话框
+        window.onclick = function(event) {
+            const dialogs = document.querySelectorAll('.dialog-modal');
+            dialogs.forEach(dialog => {
+                if (event.target === dialog) {
+                    dialog.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

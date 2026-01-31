@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生罗盘校准仪 - 主观感受与判断方向版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            color: #333;
+            background-color: #f9f7f3;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f9f7f3 0%, #eae6df 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            border: 1px solid #eae6df;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #8B7355, #D4B996, #8B7355);
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            color: #2c1810;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #5a4a3a;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            font-weight: 300;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: #7a6a5a;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .app-steps {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.6;
+        }
+
+        .step-indicator.active {
+            opacity: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #D4B996;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .step-indicator.active .step-number {
+            background-color: #8B7355;
+            transform: scale(1.1);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: #5a4a3a;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .step-content {
+            display: none;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eae6df;
+            margin-bottom: 40px;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #2c1810;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px solid #eae6df;
+            padding-bottom: 15px;
+        }
+
+        /* 步骤1：价值观选择 */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .value-card {
+            background-color: #f9f7f3;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border-color: #D4B996;
+        }
+
+        .value-card.selected {
+            border-color: #8B7355;
+            background-color: #f5f1e9;
+        }
+
+        .value-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 25px;
+            height: 25px;
+            background-color: #8B7355;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: #8B7355;
+            margin-bottom: 15px;
+        }
+
+        .value-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c1810;
+            margin-bottom: 10px;
+        }
+
+        .value-description {
+            font-size: 0.95rem;
+            color: #7a6a5a;
+            line-height: 1.5;
+        }
+
+        .custom-value-input {
+            margin-top: 30px;
+        }
+
+        .custom-value-input input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eae6df;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .custom-value-input input:focus {
+            outline: none;
+            border-color: #8B7355;
+        }
+
+        /* 步骤2：价值观排序 */
+        .sortable-list {
+            margin-bottom: 40px;
+        }
+
+        .sortable-item {
+            display: flex;
+            align-items: center;
+            background-color: #f9f7f3;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: move;
+            transition: all 0.3s;
+            border: 1px solid #eae6df;
+        }
+
+        .sortable-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transform: translateX(5px);
+        }
+
+        .sortable-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+        }
+
+        .item-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8B7355;
+            margin-right: 20px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .item-content {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c1810;
+            margin-bottom: 5px;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #7a6a5a;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #8B7355;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #f0ebe1;
+        }
+
+        /* 步骤3：主观感受与判断测试 */
+        .subjective-test-container {
+            margin-bottom: 40px;
+        }
+
+        .subjective-test-card {
+            background-color: #f9f7f3;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #8B7355;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .test-title {
+            font-size: 1.5rem;
+            color: #2c1810;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .test-text {
+            font-size: 1.1rem;
+            color: #5a4a3a;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* 评分题样式 */
+        .rating-question {
+            margin-bottom: 25px;
+        }
+
+        .rating-question-text {
+            font-size: 1.1rem;
+            color: #2c1810;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .rating-label {
+            font-size: 0.9rem;
+            color: #7a6a5a;
+            text-align: center;
+            width: 20%;
+        }
+
+        .rating-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .rating-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 2px solid #eae6df;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #5a4a3a;
+        }
+
+        .rating-option:hover {
+            border-color: #D4B996;
+            transform: scale(1.1);
+        }
+
+        .rating-option.selected {
+            background-color: #8B7355;
+            color: white;
+            border-color: #8B7355;
+        }
+
+        /* 排序题样式 */
+        .sorting-question {
+            margin-bottom: 25px;
+        }
+
+        .sorting-question-text {
+            font-size: 1.1rem;
+            color: #2c1810;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .sorting-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 200px;
+        }
+
+        .sorting-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px solid #eae6df;
+            cursor: move;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .sorting-option:hover {
+            border-color: #D4B996;
+        }
+
+        .sorting-option.dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sorting-option-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #f0ebe1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: 600;
+            color: #8B7355;
+        }
+
+        .sorting-option-text {
+            flex-grow: 1;
+            color: #5a4a3a;
+        }
+
+        /* 优先级题样式 */
+        .priority-question {
+            margin-bottom: 25px;
+        }
+
+        .priority-question-text {
+            font-size: 1.1rem;
+            color: #2c1810;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .priority-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .priority-option {
+            padding: 12px 20px;
+            background-color: white;
+            border-radius: 25px;
+            border: 2px solid #eae6df;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #5a4a3a;
+            font-weight: 500;
+        }
+
+        .priority-option:hover {
+            border-color: #D4B996;
+        }
+
+        .priority-option.selected {
+            background-color: #8B7355;
+            color: white;
+            border-color: #8B7355;
+        }
+
+        .priority-option.selected::after {
+            content: ' ✓';
+            font-weight: bold;
+        }
+
+        /* 步骤4：结果分析 */
+        .results-container {
+            margin-bottom: 40px;
+        }
+
+        .results-summary {
+            background: linear-gradient(135deg, #f5f1e9 0%, #eae6df 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 1px solid #D4B996;
+        }
+
+        .results-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #2c1810;
+            margin-bottom: 20px;
+        }
+
+        .results-text {
+            font-size: 1.2rem;
+            color: #5a4a3a;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .values-pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .pyramid-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .pyramid-item {
+            background-color: #8B7355;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 0 5px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.2);
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .pyramid-item.top {
+            background-color: #2c1810;
+            padding: 25px;
+            font-size: 1.3rem;
+        }
+
+        .pyramid-item.middle {
+            background-color: #5a4a3a;
+            padding: 22px;
+            font-size: 1.2rem;
+        }
+
+        .pyramid-row:nth-child(1) .pyramid-item {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .pyramid-row:nth-child(2) .pyramid-item {
+            width: 80%;
+            max-width: 320px;
+        }
+
+        .pyramid-row:nth-child(3) .pyramid-item {
+            width: 60%;
+            max-width: 240px;
+        }
+
+        .insights-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .insight-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            border-top: 4px solid #D4B996;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .insight-title {
+            font-size: 1.3rem;
+            color: #2c1810;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .insight-text {
+            color: #5a4a3a;
+            line-height: 1.7;
+        }
+
+        .subjective-analysis-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #f9f7f3;
+            border-radius: 15px;
+            border-left: 5px solid #8B7355;
+        }
+
+        .subjective-analysis-title {
+            font-size: 1.5rem;
+            color: #2c1810;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .subjective-analysis-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eae6df;
+        }
+
+        .subjective-analysis-item:last-child {
+            border-bottom: none;
+        }
+
+        .subjective-analysis-item-title {
+            font-size: 1.2rem;
+            color: #5a4a3a;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subjective-analysis-item-text {
+            color: #7a6a5a;
+            line-height: 1.7;
+        }
+
+        .personality-type {
+            background: linear-gradient(135deg, #2c1810, #5a4a3a);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .personality-type-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-family: 'Cinzel', serif;
+        }
+
+        .personality-type-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 按钮样式 */
+        .buttons-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 180px;
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        .btn-prev {
+            background-color: #f0ebe1;
+            color: #5a4a3a;
+        }
+
+        .btn-prev:hover {
+            background-color: #eae6df;
+        }
+
+        .btn-next {
+            background-color: #8B7355;
+            color: white;
+        }
+
+        .btn-next:hover {
+            background-color: #7a6345;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(139, 115, 85, 0.3);
+        }
+
+        .btn-complete {
+            background-color: #2c1810;
+            color: white;
+        }
+
+        .btn-complete:hover {
+            background-color: #1a100a;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(44, 24, 16, 0.3);
+        }
+
+        .btn-reset {
+            background-color: transparent;
+            color: #8B7355;
+            border: 2px solid #8B7355;
+        }
+
+        .btn-reset:hover {
+            background-color: rgba(139, 115, 85, 0.1);
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 8px;
+            background-color: #eae6df;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4B996, #8B7355);
+            width: 25%;
+            transition: width 0.5s ease;
+        }
+
+        /* 保存/导出功能 */
+        .export-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .export-btn i {
+            margin-right: 8px;
+        }
+
+        .export-btn.save {
+            background-color: #8B7355;
+            color: white;
+        }
+
+        .export-btn.save:hover {
+            background-color: #7a6345;
+        }
+
+        .export-btn.share {
+            background-color: #D4B996;
+            color: #2c1810;
+        }
+
+        .export-btn.share:hover {
+            background-color: #c9aa7a;
+        }
+
+        .export-btn.print {
+            background-color: #f0ebe1;
+            color: #5a4a3a;
+        }
+
+        .export-btn.print:hover {
+            background-color: #eae6df;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .step-content {
+                padding: 25px 20px;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .btn {
+                min-width: 100%;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .rating-option {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">人生罗盘校准仪</h1>
+            <p class="subtitle">通过主观感受与判断探索您的价值观体系，识别什么对您才是真正重要的</p>
+            <p class="intro-text">本工具将引导您通过四个步骤：选择价值观、排序价值观、主观判断测试和深度分析，最终生成属于您个人的价值观罗盘，帮助您在人生重要决策时找到方向。</p>
+            
+            <div class="app-steps">
+                <div class="step-indicator active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">选择价值观</div>
+                </div>
+                <div class="step-indicator" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">排序价值观</div>
+                </div>
+                <div class="step-indicator" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">主观判断测试</div>
+                </div>
+                <div class="step-indicator" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">深度分析</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <!-- 步骤1：选择价值观 -->
+        <div class="step-content active" id="step1">
+            <h2 class="step-title">第一步：选择您重视的价值观</h2>
+            <p style="text-align: center; color: #5a4a3a; margin-bottom: 30px;">请从以下价值观中选择6-8个对您最重要的（点击选择/取消选择）</p>
+            
+            <div class="values-grid" id="valuesGrid">
+                <!-- 价值观卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="custom-value-input">
+                <h3 style="color: #2c1810; margin-bottom: 15px; text-align: center;">添加自定义价值观</h3>
+                <input type="text" id="customValueInput" placeholder="输入您重视但列表中未包含的价值观...">
+                <button class="btn" id="addCustomValue" style="background-color: #D4B996; color: #2c1810; width: 100%;">
+                    <i class="fas fa-plus"></i> 添加自定义价值观
+                </button>
+            </div>
+            
+            <div class="buttons-container">
+                <div></div> <!-- 占位 -->
+                <button class="btn btn-next" id="step1Next">
+                    <i class="fas fa-arrow-right"></i> 继续到排序
+                </button>
+            </div>
+        </div>
+        
+        <!-- 步骤2：排序价值观 -->
+        <div class="step-content" id="step2">
+            <h2 class="step-title">第二步：为您的价值观排序</h2>
+            <p style="text-align: center; color: #5a4a3a; margin-bottom: 30px;">请将您的价值观按重要性从高到低排序（拖动或使用上下箭头调整）</p>
+            
+            <div class="sortable-list" id="sortableList">
+                <!-- 排序列表将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn btn-prev" id="step2Prev">
+                    <i class="fas fa-arrow-left"></i> 返回上一步
+                </button>
+                <button class="btn btn-next" id="step2Next">
+                    <i class="fas fa-arrow-right"></i> 继续到主观测试
+                </button>
+            </div>
+        </div>
+        
+        <!-- 步骤3：主观感受与判断测试 -->
+        <div class="step-content" id="step3">
+            <h2 class="step-title">第三步：主观感受与判断测试</h2>
+            <p style="text-align: center; color: #5a4a3a; margin-bottom: 30px;">请根据您的主观感受和判断回答以下问题，这将帮助我们深入了解您的价值观体系</p>
+            
+            <div class="subjective-test-container" id="subjectiveTestContainer">
+                <!-- 主观测试将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn btn-prev" id="step3Prev">
+                    <i class="fas fa-arrow-left"></i> 返回上一步
+                </button>
+                <button class="btn btn-next" id="step3Next">
+                    生成深度分析 <i class="fas fa-chart-pie"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 步骤4：结果分析 -->
+        <div class="step-content" id="step4">
+            <h2 class="step-title">第四步：您的人生罗盘深度分析</h2>
+            
+            <div class="results-container">
+                <div class="results-summary">
+                    <h3 class="results-title">您的主观价值观体系</h3>
+                    <p class="results-text" id="resultsSummaryText">
+                        <!-- 结果摘要将通过JavaScript动态生成 -->
+                    </p>
+                    
+                    <div class="values-pyramid" id="valuesPyramid">
+                        <!-- 价值观金字塔将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div id="personalityTypeSection">
+                    <!-- 人格类型分析将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="subjective-analysis-section" id="subjectiveAnalysisSection">
+                    <!-- 主观分析将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="insights-container" id="insightsContainer">
+                    <!-- 洞察卡片将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="export-options">
+                    <button class="export-btn save" id="saveResults">
+                        <i class="fas fa-save"></i> 保存结果
+                    </button>
+                    <button class="export-btn share" id="shareResults">
+                        <i class="fas fa-share-alt"></i> 分享结果
+                    </button>
+                    <button class="export-btn print" id="printResults">
+                        <i class="fas fa-print"></i> 打印结果
+                    </button>
+                </div>
+            </div>
+            
+            <div class="buttons-container">
+                <button class="btn btn-reset" id="resetTool">
+                    <i class="fas fa-redo"></i> 重新开始校准
+                </button>
+                <button class="btn btn-complete" id="completeTool">
+                    <i class="fas fa-compass"></i> 完成校准
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 预定义价值观列表
+            const predefinedValues = [
+                { id: 1, name: "成就", description: "完成有意义的目标，获得认可与成功", icon: "fas fa-trophy" },
+                { id: 2, name: "自由", description: "独立自主，不受限制地选择自己的生活", icon: "fas fa-dove" },
+                { id: 3, name: "安全", description: "生活稳定，有保障，免受威胁与不确定性", icon: "fas fa-shield-alt" },
+                { id: 4, name: "家庭", description: "与家人保持亲密关系，照顾家人的福祉", icon: "fas fa-home" },
+                { id: 5, name: "健康", description: "身体和心理健康，充满活力", icon: "fas fa-heartbeat" },
+                { id: 6, name: "学习", description: "获取新知识，发展技能，持续成长", icon: "fas fa-graduation-cap" },
+                { id: 7, name: "友谊", description: "拥有真诚的朋友，维持深厚的人际关系", icon: "fas fa-users" },
+                { id: 8, name: "诚实", description: "保持真诚，言行一致，值得信赖", icon: "fas fa-handshake" },
+                { id: 9, name: "创造力", description: "产生新想法，表达自我，创新", icon: "fas fa-paint-brush" },
+                { id: 10, name: "财富", description: "拥有经济资源，实现财务自由", icon: "fas fa-coins" },
+                { id: 11, name: "平衡", description: "工作与生活平衡，各方面和谐发展", icon: "fas fa-balance-scale" },
+                { id: 12, name: "贡献", description: "帮助他人，对社会产生积极影响", icon: "fas fa-hands-helping" },
+                { id: 13, name: "冒险", description: "尝试新事物，寻求刺激与挑战", icon: "fas fa-mountain" },
+                { id: 14, name: "和平", description: "内心平静，与他人和谐相处", icon: "fas fa-peace" },
+                { id: 15, name: "权力", description: "影响他人，掌控资源与决策", icon: "fas fa-crown" },
+                { id: 16, name: "自律", description: "自我控制，坚持原则与计划", icon: "fas fa-user-check" },
+                { id: 17, name: "智慧", description: "深刻理解，明智判断，洞见本质", icon: "fas fa-brain" },
+                { id: 18, name: "正直", description: "坚持道德原则，言行一致", icon: "fas fa-gavel" }
+            ];
+            
+            // 主观测试题目
+            const subjectiveTests = [
+                {
+                    id: 1,
+                    type: "rating",
+                    title: "生活满意度评估",
+                    text: "请评估以下陈述与您当前生活状态的符合程度",
+                    questions: [
+                        {
+                            id: "life_satisfaction_1",
+                            text: "我对自己目前的职业发展感到满意",
+                            labels: ["非常不符合", "不符合", "一般", "符合", "非常符合"]
+                        },
+                        {
+                            id: "life_satisfaction_2",
+                            text: "我的人际关系让我感到充实和满足",
+                            labels: ["非常不符合", "不符合", "一般", "符合", "非常符合"]
+                        },
+                        {
+                            id: "life_satisfaction_3",
+                            text: "我有足够的时间追求个人兴趣和爱好",
+                            labels: ["非常不符合", "不符合", "一般", "符合", "非常符合"]
+                        },
+                        {
+                            id: "life_satisfaction_4",
+                            text: "我的生活整体上符合我的价值观",
+                            labels: ["非常不符合", "不符合", "一般", "符合", "非常符合"]
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    type: "sorting",
+                    title: "决策优先级排序",
+                    text: "当面临重大人生决策时，您通常会考虑哪些因素？请按重要性从高到低排序",
+                    options: [
+                        { id: "decision_1", text: "这个选择是否符合我的长期目标" },
+                        { id: "decision_2", text: "这个选择是否会让我的家人感到幸福" },
+                        { id: "decision_3", text: "这个选择是否有助于我的个人成长" },
+                        { id: "decision_4", text: "这个选择是否能带来经济上的安全感" },
+                        { id: "decision_5", text: "这个选择是否让我感到兴奋和充满活力" },
+                        { id: "decision_6", text: "这个选择是否符合我的道德原则" }
+                    ]
+                },
+                {
+                    id: 3,
+                    type: "priority",
+                    title: "时间分配优先级",
+                    text: "如果您有额外的一周空闲时间，您会选择如何分配？请选择您最可能做的3件事",
+                    options: [
+                        { id: "time_1", text: "学习新技能或知识", value: "学习" },
+                        { id: "time_2", text: "陪伴家人或朋友", value: "家庭/友谊" },
+                        { id: "time_3", text: "专注于个人健康与锻炼", value: "健康" },
+                        { id: "time_4", text: "从事创造性活动", value: "创造力" },
+                        { id: "time_5", text: "帮助他人或参与志愿活动", value: "贡献" },
+                        { id: "time_6", text: "规划财务或投资", value: "财富" },
+                        { id: "time_7", text: "冒险或尝试新体验", value: "冒险" },
+                        { id: "time_8", text: "休息和放松，恢复精力", value: "平衡/和平" }
+                    ],
+                    maxSelections: 3
+                },
+                {
+                    id: 4,
+                    type: "rating",
+                    title: "价值观冲突评估",
+                    text: "当以下价值观之间发生冲突时，您通常如何选择？",
+                    questions: [
+                        {
+                            id: "conflict_1",
+                            text: "当职业成就与家庭时间冲突时，我倾向于",
+                            labels: ["总是选择家庭", "通常选择家庭", "视情况而定", "通常选择职业", "总是选择职业"]
+                        },
+                        {
+                            id: "conflict_2",
+                            text: "当个人自由与他人期望冲突时，我倾向于",
+                            labels: ["总是顺从他人", "通常顺从他人", "寻求平衡", "通常坚持自己", "总是坚持自己"]
+                        },
+                        {
+                            id: "conflict_3",
+                            text: "当经济安全与冒险机会冲突时，我倾向于",
+                            labels: ["总是选择安全", "通常选择安全", "谨慎权衡", "通常选择冒险", "总是选择冒险"]
+                        },
+                        {
+                            id: "conflict_4",
+                            text: "当诚实可能伤害他人感情时，我倾向于",
+                            labels: ["总是选择诚实", "通常选择诚实", "视情况而定", "通常照顾感受", "总是照顾感受"]
+                        }
+                    ]
+                }
+            ];
+            
+            // 应用状态
+            let currentStep = 1;
+            let selectedValues = [];
+            let sortedValues = [];
+            let testResponses = {};
+            let customValues = [];
+            
+            // DOM元素
+            const stepIndicators = document.querySelectorAll('.step-indicator');
+            const stepContents = document.querySelectorAll('.step-content');
+            const progressFill = document.getElementById('progressFill');
+            const valuesGrid = document.getElementById('valuesGrid');
+            const customValueInput = document.getElementById('customValueInput');
+            const addCustomValueBtn = document.getElementById('addCustomValue');
+            const sortableList = document.getElementById('sortableList');
+            const subjectiveTestContainer = document.getElementById('subjectiveTestContainer');
+            const resultsSummaryText = document.getElementById('resultsSummaryText');
+            const valuesPyramid = document.getElementById('valuesPyramid');
+            const personalityTypeSection = document.getElementById('personalityTypeSection');
+            const subjectiveAnalysisSection = document.getElementById('subjectiveAnalysisSection');
+            const insightsContainer = document.getElementById('insightsContainer');
+            
+            // 初始化应用
+            init();
+            
+            function init() {
+                // 从本地存储加载数据（如果存在）
+                loadFromLocalStorage();
+                
+                // 渲染价值观选择网格
+                renderValuesGrid();
+                
+                // 渲染主观测试
+                renderSubjectiveTests();
+                
+                // 设置事件监听器
+                setupEventListeners();
+                
+                // 更新UI
+                updateStepIndicator();
+                updateProgressBar();
+            }
+            
+            function renderValuesGrid() {
+                valuesGrid.innerHTML = '';
+                
+                // 渲染预定义价值观
+                predefinedValues.forEach(value => {
+                    const isSelected = selectedValues.some(v => v.id === value.id && !v.custom);
+                    
+                    const valueCard = document.createElement('div');
+                    valueCard.className = `value-card ${isSelected ? 'selected' : ''}`;
+                    valueCard.dataset.id = value.id;
+                    valueCard.innerHTML = `
+                        <div class="value-icon">
+                            <i class="${value.icon}"></i>
+                        </div>
+                        <div class="value-name">${value.name}</div>
+                        <div class="value-description">${value.description}</div>
+                    `;
+                    
+                    valuesGrid.appendChild(valueCard);
+                });
+                
+                // 渲染自定义价值观
+                customValues.forEach(customValue => {
+                    const isSelected = selectedValues.some(v => v.id === customValue.id && v.custom);
+                    
+                    const valueCard = document.createElement('div');
+                    valueCard.className = `value-card ${isSelected ? 'selected' : ''}`;
+                    valueCard.dataset.id = customValue.id;
+                    valueCard.dataset.custom = 'true';
+                    valueCard.innerHTML = `
+                        <div class="value-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="value-name">${customValue.name}</div>
+                        <div class="value-description">${customValue.description || '自定义价值观'}</div>
+                    `;
+                    
+                    valuesGrid.appendChild(valueCard);
+                });
+            }
+            
+            function renderSortableList() {
+                sortableList.innerHTML = '';
+                
+                if (sortedValues.length === 0) {
+                    // 如果没有排序的值，使用选中的值
+                    sortedValues = [...selectedValues];
+                }
+                
+                sortedValues.forEach((value, index) => {
+                    const sortableItem = document.createElement('div');
+                    sortableItem.className = 'sortable-item';
+                    sortableItem.dataset.id = value.id;
+                    sortableItem.dataset.custom = value.custom || false;
+                    sortableItem.draggable = true;
+                    
+                    sortableItem.innerHTML = `
+                        <div class="item-number">${index + 1}</div>
+                        <div class="item-content">
+                            <div class="item-name">${value.name}</div>
+                            <div class="item-description">${value.description || (value.custom ? '自定义价值观' : predefinedValues.find(v => v.id === value.id)?.description || '')}</div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="action-btn move-up" title="上移">
+                                <i class="fas fa-arrow-up"></i>
+                            </button>
+                            <button class="action-btn move-down" title="下移">
+                                <i class="fas fa-arrow-down"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    sortableList.appendChild(sortableItem);
+                });
+                
+                // 设置拖拽功能
+                setupDragAndDrop();
+            }
+            
+            function renderSubjectiveTests() {
+                subjectiveTestContainer.innerHTML = '';
+                
+                subjectiveTests.forEach((test, index) => {
+                    const testCard = document.createElement('div');
+                    testCard.className = 'subjective-test-card';
+                    testCard.dataset.id = test.id;
+                    testCard.dataset.type = test.type;
+                    
+                    let testContent = '';
+                    
+                    if (test.type === "rating") {
+                        testContent = renderRatingTest(test);
+                    } else if (test.type === "sorting") {
+                        testContent = renderSortingTest(test);
+                    } else if (test.type === "priority") {
+                        testContent = renderPriorityTest(test);
+                    }
+                    
+                    testCard.innerHTML = `
+                        <div class="test-title">测试 ${index + 1}: ${test.title}</div>
+                        <div class="test-text">${test.text}</div>
+                        ${testContent}
+                    `;
+                    
+                    subjectiveTestContainer.appendChild(testCard);
+                });
+                
+                // 设置排序题的拖拽功能
+                setupSortingDragAndDrop();
+            }
+            
+            function renderRatingTest(test) {
+                let html = '';
+                
+                test.questions.forEach((question, qIndex) => {
+                    const currentResponse = testResponses[question.id];
+                    
+                    html += `
+                        <div class="rating-question">
+                            <div class="rating-question-text">${qIndex + 1}. ${question.text}</div>
+                            <div class="rating-scale">
+                                ${question.labels.map(label => `<div class="rating-label">${label}</div>`).join('')}
+                            </div>
+                            <div class="rating-options">
+                                ${question.labels.map((label, i) => `
+                                    <div class="rating-option ${currentResponse === i ? 'selected' : ''}" 
+                                         data-question-id="${question.id}" 
+                                         data-value="${i}">
+                                        ${i + 1}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                return html;
+            }
+            
+            function renderSortingTest(test) {
+                let html = `
+                    <div class="sorting-question">
+                        <div class="sorting-question-text">请拖动选项进行排序（最重要的在最上面）</div>
+                        <div class="sorting-options" id="sorting-${test.id}">
+                `;
+                
+                // 获取当前排序或使用默认排序
+                const currentOrder = testResponses[test.id] || test.options.map(opt => opt.id);
+                
+                currentOrder.forEach((optionId, index) => {
+                    const option = test.options.find(opt => opt.id === optionId);
+                    if (option) {
+                        html += `
+                            <div class="sorting-option" data-option-id="${option.id}" draggable="true">
+                                <div class="sorting-option-number">
+                                    <i class="fas fa-grip-vertical"></i>
+                                </div>
+                                <div class="sorting-option-text">${option.text}</div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+                
+                return html;
+            }
+            
+            function renderPriorityTest(test) {
+                let html = `
+                    <div class="priority-question">
+                        <div class="priority-question-text">请选择您最可能做的${test.maxSelections}件事</div>
+                        <div class="priority-options">
+                `;
+                
+                test.options.forEach(option => {
+                    const isSelected = testResponses[test.id]?.includes(option.id) || false;
+                    html += `
+                        <div class="priority-option ${isSelected ? 'selected' : ''}" 
+                             data-test-id="${test.id}" 
+                             data-option-id="${option.id}"
+                             data-value="${option.value}">
+                            ${option.text}
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+                
+                return html;
+            }
+            
+            function setupSortingDragAndDrop() {
+                // 为每个排序题设置拖拽功能
+                subjectiveTests.forEach(test => {
+                    if (test.type === "sorting") {
+                        const container = document.getElementById(`sorting-${test.id}`);
+                        if (!container) return;
+                        
+                        // 移除之前的事件监听器（避免重复绑定）
+                        container.innerHTML = container.innerHTML;
+                        
+                        const sortableOptions = container.querySelectorAll('.sorting-option');
+                        
+                        sortableOptions.forEach(option => {
+                            // 移除之前的事件监听器
+                            option.replaceWith(option.cloneNode(true));
+                        });
+                        
+                        // 重新获取元素
+                        const newSortableOptions = container.querySelectorAll('.sorting-option');
+                        
+                        newSortableOptions.forEach(option => {
+                            option.addEventListener('dragstart', function(e) {
+                                this.classList.add('dragging');
+                                e.dataTransfer.setData('text/plain', this.dataset.optionId);
+                                e.dataTransfer.effectAllowed = 'move';
+                            });
+                            
+                            option.addEventListener('dragend', function() {
+                                this.classList.remove('dragging');
+                                // 保存排序结果
+                                saveSortingTestResponse(test.id, container);
+                            });
+                        });
+                        
+                        container.addEventListener('dragover', function(e) {
+                            e.preventDefault();
+                            const draggingOption = document.querySelector('.sorting-option.dragging');
+                            const afterElement = getDragAfterElement(container, e.clientY);
+                            
+                            if (afterElement == null) {
+                                container.appendChild(draggingOption);
+                            } else {
+                                container.insertBefore(draggingOption, afterElement);
+                            }
+                        });
+                        
+                        container.addEventListener('drop', function(e) {
+                            e.preventDefault();
+                            // 保存排序结果
+                            saveSortingTestResponse(test.id, container);
+                        });
+                    }
+                });
+            }
+            
+            function getDragAfterElement(container, y) {
+                const draggableElements = [...container.querySelectorAll('.sorting-option:not(.dragging)')];
+                
+                return draggableElements.reduce((closest, child) => {
+                    const box = child.getBoundingClientRect();
+                    const offset = y - box.top - box.height / 2;
+                    
+                    if (offset < 0 && offset > closest.offset) {
+                        return { offset: offset, element: child };
+                    } else {
+                        return closest;
+                    }
+                }, { offset: Number.NEGATIVE_INFINITY }).element;
+            }
+            
+            function saveSortingTestResponse(testId, container) {
+                const options = container.querySelectorAll('.sorting-option');
+                const order = Array.from(options).map(option => option.dataset.optionId);
+                testResponses[testId] = order;
+                saveToLocalStorage();
+            }
+            
+            function renderResults() {
+                // 生成结果摘要
+                const topValues = sortedValues.slice(0, 3).map(v => v.name);
+                const bottomValues = sortedValues.slice(-2).map(v => v.name);
+                
+                let summaryText = `经过系统分析，您的核心价值观体系已经清晰呈现。您最重视的前三项价值观是：<strong>${topValues.join('、')}</strong>。`;
+                
+                // 根据主观测试结果添加个性化分析
+                const subjectiveAnalysis = analyzeSubjectiveTests();
+                summaryText += ` ${subjectiveAnalysis.summary}`;
+                
+                // 添加人格类型分析
+                const personalityType = analyzePersonalityType();
+                summaryText += ` ${personalityType.summary}`;
+                
+                resultsSummaryText.innerHTML = summaryText;
+                
+                // 生成价值观金字塔
+                renderValuesPyramid();
+                
+                // 生成人格类型分析
+                renderPersonalityType(personalityType);
+                
+                // 生成主观测试分析
+                renderSubjectiveAnalysis();
+                
+                // 生成洞察卡片
+                renderInsights(personalityType);
+            }
+            
+            function renderValuesPyramid() {
+                valuesPyramid.innerHTML = '';
+                
+                if (sortedValues.length >= 3) {
+                    const topRow = document.createElement('div');
+                    topRow.className = 'pyramid-row';
+                    topRow.innerHTML = `
+                        <div class="pyramid-item top">${sortedValues[0].name}</div>
+                    `;
+                    valuesPyramid.appendChild(topRow);
+                    
+                    if (sortedValues.length >= 5) {
+                        const middleRow = document.createElement('div');
+                        middleRow.className = 'pyramid-row';
+                        middleRow.innerHTML = `
+                            <div class="pyramid-item middle">${sortedValues[1].name}</div>
+                            <div class="pyramid-item middle">${sortedValues[2].name}</div>
+                        `;
+                        valuesPyramid.appendChild(middleRow);
+                        
+                        const bottomRow = document.createElement('div');
+                        bottomRow.className = 'pyramid-row';
+                        bottomRow.innerHTML = `
+                            <div class="pyramid-item">${sortedValues[3].name}</div>
+                            <div class="pyramid-item">${sortedValues[4].name}</div>
+                            ${sortedValues.length > 5 ? `<div class="pyramid-item">${sortedValues[5].name}</div>` : ''}
+                        `;
+                        valuesPyramid.appendChild(bottomRow);
+                    } else {
+                        const middleRow = document.createElement('div');
+                        middleRow.className = 'pyramid-row';
+                        middleRow.innerHTML = `
+                            <div class="pyramid-item middle">${sortedValues[1].name}</div>
+                            <div class="pyramid-item middle">${sortedValues[2].name}</div>
+                        `;
+                        valuesPyramid.appendChild(middleRow);
+                    }
+                }
+            }
+            
+            function analyzeSubjectiveTests() {
+                let summary = "";
+                const analysisPoints = [];
+                
+                // 分析评分题
+                subjectiveTests.forEach(test => {
+                    if (test.type === "rating") {
+                        test.questions.forEach(question => {
+                            const response = testResponses[question.id];
+                            if (response !== undefined) {
+                                analysisPoints.push({
+                                    test: test.title,
+                                    question: question.text,
+                                    response: response,
+                                    maxValue: question.labels.length - 1
+                                });
+                            }
+                        });
+                    }
+                });
+                
+                // 计算平均满意度
+                const satisfactionScores = analysisPoints
+                    .filter(p => p.test.includes("生活满意度"))
+                    .map(p => p.response);
+                
+                const conflictScores = analysisPoints
+                    .filter(p => p.test.includes("价值观冲突"))
+                    .map(p => p.response);
+                
+                if (satisfactionScores.length > 0) {
+                    const avgSatisfaction = satisfactionScores.reduce((a, b) => a + b, 0) / satisfactionScores.length;
+                    const satisfactionLevel = avgSatisfaction / 4; // 转换为0-1之间的值
+                    
+                    if (satisfactionLevel >= 0.75) {
+                        summary += "您对当前生活状态有较高的满意度，表明您的价值观与生活现状较为一致。";
+                    } else if (satisfactionLevel >= 0.5) {
+                        summary += "您对当前生活状态有中等程度的满意度，可能在某些方面存在价值观与现实的差距。";
+                    } else {
+                        summary += "您对当前生活状态的满意度较低，这可能表明您的价值观与现状有较大差距，需要调整。";
+                    }
+                }
+                
+                // 分析优先级选择题
+                const priorityTest = subjectiveTests.find(t => t.type === "priority");
+                if (priorityTest && testResponses[priorityTest.id]) {
+                    const selectedOptions = testResponses[priorityTest.id];
+                    const selectedValues = priorityTest.options
+                        .filter(opt => selectedOptions.includes(opt.id))
+                        .map(opt => opt.value);
+                    
+                    summary += ` 在时间分配上，您优先考虑${selectedValues.join('、')}。`;
+                }
+                
+                return { summary, analysisPoints };
+            }
+            
+            function analyzePersonalityType() {
+                // 基于价值观和测试结果分析人格类型
+                const topValues = sortedValues.slice(0, 3).map(v => v.name);
+                let type = "平衡整合型";
+                let description = "您在各种价值观之间保持良好平衡，能够根据情境灵活调整优先级。";
+                let strengths = "适应性强，决策全面，人际关系和谐";
+                let development = "需要防止过度妥协，明确核心边界";
+                
+                // 分析价值观组合
+                const hasAchievement = topValues.includes("成就") || topValues.includes("权力");
+                const hasRelationship = topValues.includes("家庭") || topValues.includes("友谊");
+                const hasStability = topValues.includes("安全") || topValues.includes("平衡");
+                const hasGrowth = topValues.includes("学习") || topValues.includes("创造力");
+                const hasAdventure = topValues.includes("冒险") || topValues.includes("自由");
+                
+                if (hasAchievement && hasRelationship && !hasAdventure) {
+                    type = "责任成就型";
+                    description = "您重视成就与责任的平衡，在追求目标的同时关注人际关系。";
+                    strengths = "目标明确，责任感强，人际关系良好";
+                    development = "需要给自己更多放松空间，避免过度承担";
+                } else if (hasAdventure && hasGrowth && !hasStability) {
+                    type = "探索成长型";
+                    description = "您渴望探索与成长，重视个人发展和新体验。";
+                    strengths = "好奇心强，适应变化，持续学习";
+                    development = "需要建立稳定性，避免分散精力";
+                } else if (hasStability && hasRelationship && !hasAchievement) {
+                    type = "和谐稳定型";
+                    description = "您重视生活稳定与人际和谐，追求平静有序的生活。";
+                    strengths = "情绪稳定，关系深厚，生活有序";
+                    development = "需要适度挑战舒适区，追求个人突破";
+                } else if (hasAchievement && hasAdventure && !hasRelationship) {
+                    type = "挑战突破型";
+                    description = "您追求成就与挑战，渴望突破自我和实现目标。";
+                    strengths = "目标驱动，勇于挑战，执行力强";
+                    development = "需要关注人际关系，平衡工作与生活";
+                }
+                
+                // 检查测试结果中的冲突处理倾向
+                const conflict1 = testResponses["conflict_1"];
+                if (conflict1 !== undefined) {
+                    if (conflict1 <= 1) {
+                        type += " · 关系导向";
+                        description += " 在冲突中您倾向于优先考虑人际关系。";
+                    } else if (conflict1 >= 3) {
+                        type += " · 目标导向";
+                        description += " 在冲突中您倾向于优先考虑目标达成。";
+                    } else {
+                        type += " · 平衡导向";
+                        description += " 在冲突中您倾向于寻求平衡解决方案。";
+                    }
+                }
+                
+                return {
+                    type,
+                    description,
+                    strengths,
+                    development,
+                    summary: `基于您的价值观和测试结果，我们将其归纳为"${type}"人格类型。`
+                };
+            }
+            
+            function renderPersonalityType(personalityType) {
+                personalityTypeSection.innerHTML = `
+                    <div class="personality-type">
+                        <h3 class="personality-type-title">${personalityType.type}</h3>
+                        <div class="personality-type-description">
+                            ${personalityType.description}
+                            <br><br>
+                            <strong>您的优势：</strong> ${personalityType.strengths}
+                            <br>
+                            <strong>发展建议：</strong> ${personalityType.development}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            function renderSubjectiveAnalysis() {
+                const analysis = analyzeSubjectiveTests();
+                
+                subjectiveAnalysisSection.innerHTML = `
+                    <h3 class="subjective-analysis-title">主观测试深度分析</h3>
+                    <p style="color: #5a4a3a; margin-bottom: 25px; line-height: 1.7;">以下是对您在主观测试中表现的深度分析，揭示了您的感受模式、判断倾向和决策风格。</p>
+                `;
+                
+                // 分析生活满意度
+                const satisfactionTest = subjectiveTests.find(t => t.title.includes("生活满意度"));
+                if (satisfactionTest) {
+                    const satisfactionQuestions = satisfactionTest.questions;
+                    const satisfactionResponses = satisfactionQuestions.map(q => testResponses[q.id]);
+                    
+                    if (satisfactionResponses.every(r => r !== undefined)) {
+                        const avgScore = satisfactionResponses.reduce((a, b) => a + b, 0) / satisfactionResponses.length;
+                        const satisfactionLevel = avgScore / 4 * 100;
+                        
+                        let satisfactionAnalysis = "";
+                        if (satisfactionLevel >= 80) {
+                            satisfactionAnalysis = "这表明您的生活与价值观高度一致，处于良好的生活状态。";
+                        } else if (satisfactionLevel >= 60) {
+                            satisfactionAnalysis = "这表明您的生活与价值观基本一致，但在某些方面可能有改进空间。";
+                        } else {
+                            satisfactionAnalysis = "这表明您的生活与价值观存在明显差距，可能需要调整生活安排或重新审视价值观。";
+                        }
+                        
+                        const item = document.createElement('div');
+                        item.className = 'subjective-analysis-item';
+                        item.innerHTML = `
+                            <div class="subjective-analysis-item-title">生活满意度分析</div>
+                            <div class="subjective-analysis-item-text">
+                                您的整体生活满意度得分为 <strong>${satisfactionLevel.toFixed(1)}%</strong>。
+                                ${satisfactionAnalysis}
+                                <br><br>
+                                <strong>具体维度分析：</strong><br>
+                                ${satisfactionQuestions.map((q, i) => {
+                                    const score = satisfactionResponses[i];
+                                    const percentage = (score/4*100).toFixed(0);
+                                    let analysis = "";
+                                    if (score >= 3.5) analysis = "（表现良好）";
+                                    else if (score >= 2.5) analysis = "（中等水平）";
+                                    else analysis = "（有待提升）";
+                                    return `• ${q.text}: ${percentage}% ${analysis}<br>`;
+                                }).join('')}
+                            </div>
+                        `;
+                        subjectiveAnalysisSection.appendChild(item);
+                    }
+                }
+                
+                // 分析决策优先级
+                const decisionTest = subjectiveTests.find(t => t.title.includes("决策优先级"));
+                if (decisionTest && testResponses[decisionTest.id]) {
+                    const decisionOrder = testResponses[decisionTest.id];
+                    const topDecision = decisionTest.options.find(opt => opt.id === decisionOrder[0]);
+                    
+                    // 分析决策模式
+                    let decisionPattern = "";
+                    if (decisionOrder[0] === "decision_1" || decisionOrder[0] === "decision_3") {
+                        decisionPattern = "您倾向于<strong>目标导向型决策</strong>，优先考虑个人发展和长期目标。";
+                    } else if (decisionOrder[0] === "decision_2" || decisionOrder[0] === "decision_6") {
+                        decisionPattern = "您倾向于<strong>关系/原则导向型决策</strong>，优先考虑人际关系和道德原则。";
+                    } else if (decisionOrder[0] === "decision_4") {
+                        decisionPattern = "您倾向于<strong>安全导向型决策</strong>，优先考虑经济安全和稳定性。";
+                    } else if (decisionOrder[0] === "decision_5") {
+                        decisionPattern = "您倾向于<strong>激情导向型决策</strong>，优先考虑个人感受和激情。";
+                    }
+                    
+                    const item = document.createElement('div');
+                    item.className = 'subjective-analysis-item';
+                    item.innerHTML = `
+                        <div class="subjective-analysis-item-title">决策模式分析</div>
+                        <div class="subjective-analysis-item-text">
+                            ${decisionPattern}
+                            <br><br>
+                            <strong>您的决策因素优先级：</strong><br>
+                            ${decisionOrder.map((id, index) => {
+                                const option = decisionTest.options.find(opt => opt.id === id);
+                                const rank = index + 1;
+                                let significance = "";
+                                if (rank === 1) significance = "（首要考虑）";
+                                else if (rank <= 3) significance = "（重要考虑）";
+                                else significance = "（次要考虑）";
+                                return `${rank}. ${option.text} ${significance}<br>`;
+                            }).join('')}
+                        </div>
+                    `;
+                    subjectiveAnalysisSection.appendChild(item);
+                }
+                
+                // 分析价值观冲突
+                const conflictTest = subjectiveTests.find(t => t.title.includes("价值观冲突"));
+                if (conflictTest) {
+                    const conflictQuestions = conflictTest.questions;
+                    const conflictResponses = conflictQuestions.map(q => testResponses[q.id]);
+                    
+                    if (conflictResponses.every(r => r !== undefined)) {
+                        const item = document.createElement('div');
+                        item.className = 'subjective-analysis-item';
+                        
+                        let conflictText = "在价值观冲突情境中，您的处理倾向如下：<br><br>";
+                        conflictQuestions.forEach((q, i) => {
+                            const response = conflictResponses[i];
+                            let tendency = "";
+                            let analysis = "";
+                            
+                            if (response <= 1) {
+                                tendency = "强烈倾向于前者";
+                                analysis = "您的选择表明在这个冲突维度上，前者价值观对您更为重要。";
+                            } else if (response >= 3) {
+                                tendency = "强烈倾向于后者";
+                                analysis = "您的选择表明在这个冲突维度上，后者价值观对您更为重要。";
+                            } else {
+                                tendency = "寻求平衡";
+                                analysis = "您倾向于寻找中间道路，平衡双方价值观。";
+                            }
+                            
+                            conflictText += `• <strong>${q.text}</strong>: ${tendency}<br>`;
+                            conflictText += `&nbsp;&nbsp;&nbsp;&nbsp;${analysis}<br>`;
+                        });
+                        
+                        item.innerHTML = `
+                            <div class="subjective-analysis-item-title">价值观冲突处理模式</div>
+                            <div class="subjective-analysis-item-text">
+                                ${conflictText}
+                            </div>
+                        `;
+                        subjectiveAnalysisSection.appendChild(item);
+                    }
+                }
+            }
+            
+            function renderInsights(personalityType) {
+                insightsContainer.innerHTML = '';
+                
+                const topValues = sortedValues.slice(0, 3).map(v => v.name);
+                const priorityTest = subjectiveTests.find(t => t.type === "priority");
+                const timePriorities = priorityTest && testResponses[priorityTest.id] 
+                    ? priorityTest.options
+                        .filter(opt => testResponses[priorityTest.id].includes(opt.id))
+                        .map(opt => opt.value)
+                    : [];
+                
+                const insights = [
+                    {
+                        title: "价值观一致性检查",
+                        text: `请回顾您的生活安排：您是否将足够的时间精力投入到与"<strong>${topValues[0]}</strong>"和"<strong>${topValues[1]}</strong>"相关的活动中？如果不匹配，考虑调整日程以更好地体现核心价值。`
+                    },
+                    {
+                        title: "决策优化框架",
+                        text: `基于您的决策模式，建议采用"三步决策法"：1)检查是否符合<strong>${topValues[0]}</strong>；2)评估对<strong>${topValues[1]}</strong>的影响；3)考虑长期后果。这个框架可以帮助您在复杂决策中保持一致性。`
+                    },
+                    {
+                        title: "时间管理策略",
+                        text: `根据您的时间分配选择，建议每周至少安排${timePriorities.length > 0 ? '10-15小时' : '特定时间'}用于<strong>${timePriorities.length > 0 ? timePriorities.join('、') : '与您核心价值观相关的活动'}</strong>，确保核心价值得到充分体现。`
+                    },
+                    {
+                        title: "冲突解决指南",
+                        text: `当价值观冲突时（如"${topValues[0]}"与"${topValues[1]}"），参考您的冲突测试结果。记住：没有完美的选择，只有最符合您核心价值观的选择。接受任何选择都会带来某些代价。`
+                    },
+                    {
+                        title: "人格类型发展建议",
+                        text: `作为"${personalityType.type}"，您的优势是${personalityType.strengths.split('，')[0]}。建议关注${personalityType.development}，这将帮助您实现更全面的个人发展。`
+                    },
+                    {
+                        title: "定期校准计划",
+                        text: `价值观会随着人生阶段而变化。建议每3-6个月回顾此测试结果，观察变化趋势。您可以设置日历提醒，在重要人生节点（如生日、新年）前重新校准，确保人生罗盘始终指向正确的方向。`
+                    }
+                ];
+                
+                insights.forEach(insight => {
+                    const insightCard = document.createElement('div');
+                    insightCard.className = 'insight-card';
+                    insightCard.innerHTML = `
+                        <div class="insight-title">${insight.title}</div>
+                        <div class="insight-text">${insight.text}</div>
+                    `;
+                    insightsContainer.appendChild(insightCard);
+                });
+            }
+            
+            function setupEventListeners() {
+                // 步骤指示器点击事件
+                stepIndicators.forEach(indicator => {
+                    indicator.addEventListener('click', function() {
+                        const step = parseInt(this.dataset.step);
+                        goToStep(step);
+                    });
+                });
+                
+                // 价值观卡片选择事件
+                valuesGrid.addEventListener('click', function(e) {
+                    const valueCard = e.target.closest('.value-card');
+                    if (!valueCard) return;
+                    
+                    const valueId = parseInt(valueCard.dataset.id);
+                    const isCustom = valueCard.dataset.custom === 'true';
+                    
+                    if (isCustom) {
+                        toggleCustomValueSelection(valueId);
+                    } else {
+                        toggleValueSelection(valueId);
+                    }
+                    
+                    renderValuesGrid();
+                });
+                
+                // 添加自定义价值观
+                addCustomValueBtn.addEventListener('click', function() {
+                    const valueName = customValueInput.value.trim();
+                    if (!valueName) {
+                        alert('请输入价值观名称');
+                        return;
+                    }
+                    
+                    // 检查是否已存在
+                    if (customValues.some(v => v.name.toLowerCase() === valueName.toLowerCase())) {
+                        alert('该价值观已存在');
+                        return;
+                    }
+                    
+                    const newValue = {
+                        id: Date.now(), // 使用时间戳作为ID
+                        name: valueName,
+                        description: '自定义价值观',
+                        custom: true
+                    };
+                    
+                    customValues.push(newValue);
+                    customValueInput.value = '';
+                    
+                    renderValuesGrid();
+                    saveToLocalStorage();
+                });
+                
+                customValueInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        addCustomValueBtn.click();
+                    }
+                });
+                
+                // 排序列表事件委托
+                sortableList.addEventListener('click', function(e) {
+                    const moveUpBtn = e.target.closest('.move-up');
+                    const moveDownBtn = e.target.closest('.move-down');
+                    
+                    if (moveUpBtn) {
+                        const item = moveUpBtn.closest('.sortable-item');
+                        moveItemUp(item);
+                    } else if (moveDownBtn) {
+                        const item = moveDownBtn.closest('.sortable-item');
+                        moveItemDown(item);
+                    }
+                });
+                
+                // 评分题选择事件
+                subjectiveTestContainer.addEventListener('click', function(e) {
+                    const ratingOption = e.target.closest('.rating-option');
+                    if (ratingOption) {
+                        const questionId = ratingOption.dataset.questionId;
+                        const value = parseInt(ratingOption.dataset.value);
+                        
+                        // 更新响应
+                        testResponses[questionId] = value;
+                        
+                        // 更新UI
+                        const parent = ratingOption.parentElement;
+                        const allOptions = parent.querySelectorAll('.rating-option');
+                        allOptions.forEach(opt => opt.classList.remove('selected'));
+                        ratingOption.classList.add('selected');
+                        
+                        saveToLocalStorage();
+                        return;
+                    }
+                    
+                    // 优先级选择题选择事件
+                    const priorityOption = e.target.closest('.priority-option');
+                    if (priorityOption) {
+                        const testId = priorityOption.dataset.testId;
+                        const optionId = priorityOption.dataset.optionId;
+                        
+                        const test = subjectiveTests.find(t => t.id.toString() === testId);
+                        if (!test) return;
+                        
+                        // 初始化响应数组
+                        if (!testResponses[testId]) {
+                            testResponses[testId] = [];
+                        }
+                        
+                        const currentSelections = testResponses[testId];
+                        const maxSelections = test.maxSelections || 3;
+                        
+                        // 检查是否已选中
+                        const index = currentSelections.indexOf(optionId);
+                        if (index > -1) {
+                            // 如果已选中，取消选择
+                            currentSelections.splice(index, 1);
+                            priorityOption.classList.remove('selected');
+                        } else {
+                            // 如果未选中且未达到最大选择数，添加选择
+                            if (currentSelections.length < maxSelections) {
+                                currentSelections.push(optionId);
+                                priorityOption.classList.add('selected');
+                            } else {
+                                alert(`最多只能选择${maxSelections}项`);
+                            }
+                        }
+                        
+                        saveToLocalStorage();
+                    }
+                });
+                
+                // 步骤导航按钮
+                document.getElementById('step1Next').addEventListener('click', function() {
+                    if (selectedValues.length < 3) {
+                        alert('请至少选择3个价值观');
+                        return;
+                    }
+                    
+                    goToStep(2);
+                });
+                
+                document.getElementById('step2Prev').addEventListener('click', function() {
+                    goToStep(1);
+                });
+                
+                document.getElementById('step2Next').addEventListener('click', function() {
+                    goToStep(3);
+                });
+                
+                document.getElementById('step3Prev').addEventListener('click', function() {
+                    goToStep(2);
+                });
+                
+                document.getElementById('step3Next').addEventListener('click', function() {
+                    // 检查是否完成了足够的主观测试
+                    const completedTests = Object.keys(testResponses).length;
+                    const totalQuestions = subjectiveTests.reduce((acc, test) => {
+                        if (test.type === "rating") return acc + test.questions.length;
+                        if (test.type === "sorting" || test.type === "priority") return acc + 1;
+                        return acc;
+                    }, 0);
+                    
+                    if (completedTests < totalQuestions * 0.7) {
+                        alert('请至少完成70%的主观测试题目');
+                        return;
+                    }
+                    
+                    goToStep(4);
+                    renderResults();
+                });
+                
+                // 结果页面按钮
+                document.getElementById('resetTool').addEventListener('click', function() {
+                    if (confirm('确定要重新开始吗？当前进度将丢失。')) {
+                        resetTool();
+                    }
+                });
+                
+                document.getElementById('completeTool').addEventListener('click', function() {
+                    alert('恭喜您完成人生罗盘深度校准！您的价值观体系已清晰呈现，请保存结果以供日后参考。');
+                });
+                
+                document.getElementById('saveResults').addEventListener('click', function() {
+                    saveToLocalStorage();
+                    showNotification('结果已保存到本地存储！');
+                });
+                
+                document.getElementById('shareResults').addEventListener('click', function() {
+                    shareResults();
+                });
+                
+                document.getElementById('printResults').addEventListener('click', function() {
+                    window.print();
+                });
+            }
+            
+            function setupDragAndDrop() {
+                const sortableItems = document.querySelectorAll('.sortable-item');
+                
+                sortableItems.forEach(item => {
+                    item.addEventListener('dragstart', function(e) {
+                        this.classList.add('dragging');
+                        e.dataTransfer.setData('text/plain', this.dataset.id);
+                        e.dataTransfer.effectAllowed = 'move';
+                    });
+                    
+                    item.addEventListener('dragend', function() {
+                        this.classList.remove('dragging');
+                        updateSortedValuesFromDOM();
+                    });
+                });
+                
+                sortableList.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    const draggingItem = document.querySelector('.dragging');
+                    const afterElement = getDragAfterElement(sortableList, e.clientY);
+                    
+                    if (afterElement == null) {
+                        sortableList.appendChild(draggingItem);
+                    } else {
+                        sortableList.insertBefore(draggingItem, afterElement);
+                    }
+                });
+                
+                sortableList.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    updateSortedValuesFromDOM();
+                });
+            }
+            
+            function toggleValueSelection(valueId) {
+                const value = predefinedValues.find(v => v.id === valueId);
+                if (!value) return;
+                
+                const index = selectedValues.findIndex(v => v.id === valueId && !v.custom);
+                
+                if (index === -1) {
+                    // 添加选中
+                    selectedValues.push({
+                        id: value.id,
+                        name: value.name,
+                        description: value.description,
+                        icon: value.icon
+                    });
+                } else {
+                    // 移除选中
+                    selectedValues.splice(index, 1);
+                }
+                
+                saveToLocalStorage();
+            }
+            
+            function toggleCustomValueSelection(valueId) {
+                const value = customValues.find(v => v.id === valueId);
+                if (!value) return;
+                
+                const index = selectedValues.findIndex(v => v.id === valueId && v.custom);
+                
+                if (index === -1) {
+                    // 添加选中
+                    selectedValues.push({
+                        id: value.id,
+                        name: value.name,
+                        description: value.description || '自定义价值观',
+                        custom: true
+                    });
+                } else {
+                    // 移除选中
+                    selectedValues.splice(index, 1);
+                }
+                
+                saveToLocalStorage();
+            }
+            
+            function moveItemUp(item) {
+                const prevItem = item.previousElementSibling;
+                if (prevItem) {
+                    sortableList.insertBefore(item, prevItem);
+                    updateSortedValuesFromDOM();
+                }
+            }
+            
+            function moveItemDown(item) {
+                const nextItem = item.nextElementSibling;
+                if (nextItem) {
+                    sortableList.insertBefore(nextItem, item);
+                    updateSortedValuesFromDOM();
+                }
+            }
+            
+            function updateSortedValuesFromDOM() {
+                const items = sortableList.querySelectorAll('.sortable-item');
+                sortedValues = [];
+                
+                items.forEach(item => {
+                    const valueId = parseInt(item.dataset.id);
+                    const isCustom = item.dataset.custom === 'true';
+                    
+                    if (isCustom) {
+                        const customValue = customValues.find(v => v.id === valueId);
+                        if (customValue) {
+                            sortedValues.push({
+                                id: customValue.id,
+                                name: customValue.name,
+                                description: customValue.description || '自定义价值观',
+                                custom: true
+                            });
+                        }
+                    } else {
+                        const predefinedValue = predefinedValues.find(v => v.id === valueId);
+                        if (predefinedValue) {
+                            sortedValues.push({
+                                id: predefinedValue.id,
+                                name: predefinedValue.name,
+                                description: predefinedValue.description,
+                                icon: predefinedValue.icon
+                            });
+                        }
+                    }
+                });
+                
+                saveToLocalStorage();
+            }
+            
+            function goToStep(step) {
+                // 验证步骤转换
+                if (step === 2 && selectedValues.length < 3) {
+                    alert('请至少选择3个价值观');
+                    return;
+                }
+                
+                if (step === 3 && sortedValues.length < 3) {
+                    // 如果还没有排序，使用选中的值
+                    sortedValues = [...selectedValues];
+                }
+                
+                // 更新当前步骤
+                currentStep = step;
+                
+                // 更新步骤指示器
+                updateStepIndicator();
+                
+                // 更新步骤内容
+                stepContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`step${step}`).classList.add('active');
+                
+                // 更新进度条
+                updateProgressBar();
+                
+                // 如果转到步骤2，渲染排序列表
+                if (step === 2) {
+                    renderSortableList();
+                }
+                
+                // 如果转到步骤3，重新绑定排序题的拖拽事件
+                if (step === 3) {
+                    setupSortingDragAndDrop();
+                }
+                
+                // 如果转到步骤4，渲染结果
+                if (step === 4) {
+                    renderResults();
+                }
+                
+                // 滚动到顶部
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            function updateStepIndicator() {
+                stepIndicators.forEach(indicator => {
+                    const step = parseInt(indicator.dataset.step);
+                    indicator.classList.toggle('active', step === currentStep);
+                });
+            }
+            
+            function updateProgressBar() {
+                const progress = (currentStep / 4) * 100;
+                progressFill.style.width = `${progress}%`;
+            }
+            
+            function resetTool() {
+                // 重置状态
+                selectedValues = [];
+                sortedValues = [];
+                testResponses = {};
+                customValues = [];
+                currentStep = 1;
+                
+                // 清空本地存储
+                localStorage.removeItem('lifeCompassData');
+                
+                // 重新渲染
+                renderValuesGrid();
+                renderSubjectiveTests();
+                updateStepIndicator();
+                updateProgressBar();
+                
+                // 转到第一步
+                goToStep(1);
+                
+                showNotification('工具已重置，请重新开始校准');
+            }
+            
+            function shareResults() {
+                const topValues = sortedValues.slice(0, 3).map(v => v.name).join(', ');
+                const shareText = `我刚刚完成了人生罗盘主观测试！我的核心价值观是：${topValues}。我的人格类型是"${analyzePersonalityType().type}"。使用人生罗盘校准仪，探索您的主观价值观体系！`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: '我的人生罗盘校准结果',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    // 复制到剪贴板
+                    navigator.clipboard.writeText(shareText + ' ' + window.location.href).then(() => {
+                        alert('分享文本已复制到剪贴板！');
+                    });
+                }
+            }
+            
+            function showNotification(message) {
+                // 创建临时通知元素
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background-color: #8B7355;
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 8px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                    z-index: 1000;
+                    font-family: 'Noto Serif SC', serif;
+                    animation: fadeInOut 3s ease;
+                `;
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // 3秒后移除
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.5s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 2500);
+                
+                // 添加CSS动画
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fadeInOut {
+                        0% { opacity: 0; transform: translateY(-20px); }
+                        15% { opacity: 1; transform: translateY(0); }
+                        85% { opacity: 1; transform: translateY(0); }
+                        100% { opacity: 0; transform: translateY(-20px); }
+                    }
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            function saveToLocalStorage() {
+                const data = {
+                    selectedValues,
+                    sortedValues,
+                    testResponses,
+                    customValues,
+                    currentStep
+                };
+                
+                localStorage.setItem('lifeCompassData', JSON.stringify(data));
+            }
+            
+            function loadFromLocalStorage() {
+                const savedData = localStorage.getItem('lifeCompassData');
+                
+                if (savedData) {
+                    try {
+                        const data = JSON.parse(savedData);
+                        
+                        selectedValues = data.selectedValues || [];
+                        sortedValues = data.sortedValues || [];
+                        testResponses = data.testResponses || {};
+                        customValues = data.customValues || [];
+                        currentStep = data.currentStep || 1;
+                        
+                    } catch (e) {
+                        console.error('加载保存的数据时出错:', e);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

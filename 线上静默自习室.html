@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>静默自习室 | 线上共同奋斗空间</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --online: #2ecc71;
+            --away: #f1c40f;
+            --busy: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* 左侧边栏 */
+        .sidebar {
+            width: 280px;
+            background-color: var(--primary);
+            color: white;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--light);
+            letter-spacing: 1px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .user-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--online);
+        }
+        
+        .status-dot.away { background-color: var(--away); }
+        .status-dot.busy { background-color: var(--busy); }
+        
+        /* 侧边栏导航 */
+        .nav-section {
+            margin-bottom: 30px;
+        }
+        
+        .nav-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: var(--accent);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* 统计信息 */
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 顶部栏 */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .time-display {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        /* 专注计时器 */
+        .focus-timer {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .timer-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .timer-display {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 20px 0;
+            font-family: 'Inter', monospace;
+        }
+        
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .timer-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timer-btn.start {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .timer-btn.pause {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .timer-btn.reset {
+            background-color: #e0e0e0;
+            color: var(--dark);
+        }
+        
+        .timer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 陪伴者区域 */
+        .companions-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .online-count {
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .companions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .companion-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 15px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .companion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .companion-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .companion-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .companion-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .companion-focus {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+            padding: 8px 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            width: 100%;
+        }
+        
+        /* 状态指示器 */
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .status-online { background-color: var(--online); }
+        .status-away { background-color: var(--away); }
+        .status-busy { background-color: var(--busy); }
+        
+        /* 颜色主题 */
+        .color-1 { background-color: #3498db; }
+        .color-2 { background-color: #e74c3c; }
+        .color-3 { background-color: #2ecc71; }
+        .color-4 { background-color: #f39c12; }
+        .color-5 { background-color: #9b59b6; }
+        .color-6 { background-color: #1abc9c; }
+        .color-7 { background-color: #d35400; }
+        .color-8 { background-color: #34495e; }
+        
+        /* 底部状态栏 */
+        .status-bar {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 专注语录 */
+        .focus-quote {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            text-align: center;
+            color: #555;
+            border-left: 4px solid var(--accent);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .companions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .stats {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            
+            .companions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .timer-display {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .timer-display {
+                font-size: 2.8rem;
+            }
+            
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timer-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .companions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧边栏 -->
+        <div class="sidebar">
+            <div class="logo">静默自习室</div>
+            
+            <div class="user-profile">
+                <div class="avatar color-1" id="userAvatar">你</div>
+                <div class="user-info">
+                    <h3 id="userName">学习者</h3>
+                    <div class="user-status">
+                        <div class="status-dot online" id="userStatusDot"></div>
+                        <span id="userStatusText">在线 · 专注中</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">导航</div>
+                <div class="nav-item active">
+                    <i class="fas fa-users"></i>
+                    <span>自习大厅</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>学习统计</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>设置</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">专注模式</div>
+                <div class="nav-item">
+                    <i class="fas fa-clock"></i>
+                    <span>番茄钟 (25分钟)</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>深度专注 (50分钟)</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-infinity"></i>
+                    <span>自定义时间</span>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span>今日专注</span>
+                    <span class="stat-value" id="todayFocus">2小时15分</span>
+                </div>
+                <div class="stat-item">
+                    <span>连续天数</span>
+                    <span class="stat-value" id="streakDays">7天</span>
+                </div>
+                <div class="stat-item">
+                    <span>总专注时长</span>
+                    <span class="stat-value" id="totalFocus">68小时</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 顶部栏 -->
+            <div class="top-bar">
+                <h1 class="page-title">自习大厅</h1>
+                <div class="time-display" id="currentTime">--:--</div>
+            </div>
+            
+            <!-- 专注计时器 -->
+            <div class="focus-timer">
+                <h2 class="timer-title">
+                    <i class="fas fa-hourglass-half"></i>
+                    专注计时器
+                </h2>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <div class="timer-controls">
+                    <button class="timer-btn start" id="startTimer">
+                        <i class="fas fa-play"></i>
+                        开始专注
+                    </button>
+                    <button class="timer-btn pause" id="pauseTimer" disabled>
+                        <i class="fas fa-pause"></i>
+                        暂停
+                    </button>
+                    <button class="timer-btn reset" id="resetTimer">
+                        <i class="fas fa-redo"></i>
+                        重置
+                    </button>
+                </div>
+                
+                <div class="focus-quote" id="focusQuote">
+                    "专注是成功的关键。一次只做一件事，做到极致。"
+                </div>
+            </div>
+            
+            <!-- 陪伴者区域 -->
+            <div class="companions-section">
+                <div class="section-header">
+                    <h2 class="section-title">共同奋斗的伙伴</h2>
+                    <div class="online-count">
+                        <i class="fas fa-user-friends"></i>
+                        <span id="onlineCount">12</span> 人在线
+                    </div>
+                </div>
+                
+                <div class="companions-grid" id="companionsGrid">
+                    <!-- 虚拟陪伴者将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="status-bar">
+                    <div>
+                        <i class="fas fa-info-circle"></i>
+                        这是一个静默空间，请保持专注，共同创造高效的学习/工作环境
+                    </div>
+                    <div id="lastUpdate">最近更新: 刚刚</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 用户数据
+        const user = {
+            name: "学习者",
+            avatarColor: 1,
+            status: "online",
+            focusTime: 0
+        };
+        
+        // 虚拟陪伴者数据
+        const companions = [
+            { id: 1, name: "张明", color: 2, status: "online", focus: "复习数学", emoji: "📚" },
+            { id: 2, name: "李华", color: 3, status: "online", focus: "准备论文", emoji: "✍️" },
+            { id: 3, name: "王芳", color: 4, status: "away", focus: "午休中", emoji: "☕" },
+            { id: 4, name: "刘伟", color: 5, status: "online", focus: "学习编程", emoji: "💻" },
+            { id: 5, name: "陈静", color: 6, status: "busy", focus: "深度工作中", emoji: "🎯" },
+            { id: 6, name: "赵强", color: 7, status: "online", focus: "准备考试", emoji: "📝" },
+            { id: 7, name: "周琳", color: 8, status: "online", focus: "阅读文献", emoji: "📖" },
+            { id: 8, name: "吴磊", color: 1, status: "online", focus: "学习英语", emoji: "🔤" },
+            { id: 9, name: "郑娜", color: 2, status: "away", focus: "短暂离开", emoji: "🚶" },
+            { id: 10, name: "孙阳", color: 3, status: "online", focus: "完成项目", emoji: "📊" },
+            { id: 11, name: "朱婷", color: 4, status: "busy", focus: "会议中", emoji: "📞" },
+            { id: 12, name: "马超", color: 5, status: "online", focus: "学习设计", emoji: "🎨" }
+        ];
+        
+        // 专注语录
+        const focusQuotes = [
+            "专注是成功的关键。一次只做一件事，做到极致。",
+            "最困难的时候，也就是我们离成功不远的时候。",
+            "今天不走，明天要跑。坚持每天进步一点点。",
+            "学习不是填充容器，而是点燃火焰。",
+            "成功不是将来才有的，而是从决定去做的那一刻起，持续累积而成。",
+            "伟大的作品不是靠力量，而是靠坚持来完成的。",
+            "专注当下，未来自会来临。",
+            "每一个不曾起舞的日子，都是对生命的辜负。",
+            "自律给我自由。",
+            "不要等待机会，而要创造机会。"
+        ];
+        
+        // 计时器变量
+        let timerInterval = null;
+        let timerRunning = false;
+        let timerSeconds = 25 * 60; // 25分钟
+        const originalTime = 25 * 60;
+        
+        // DOM元素
+        const currentTimeElement = document.getElementById('currentTime');
+        const timerDisplayElement = document.getElementById('timerDisplay');
+        const startTimerButton = document.getElementById('startTimer');
+        const pauseTimerButton = document.getElementById('pauseTimer');
+        const resetTimerButton = document.getElementById('resetTimer');
+        const focusQuoteElement = document.getElementById('focusQuote');
+        const companionsGridElement = document.getElementById('companionsGrid');
+        const onlineCountElement = document.getElementById('onlineCount');
+        const userStatusDotElement = document.getElementById('userStatusDot');
+        const userStatusTextElement = document.getElementById('userStatusText');
+        const lastUpdateElement = document.getElementById('lastUpdate');
+        
+        // 更新当前时间
+        function updateCurrentTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            currentTimeElement.textContent = `${hours}:${minutes}`;
+        }
+        
+        // 更新计时器显示
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const seconds = (timerSeconds % 60).toString().padStart(2, '0');
+            timerDisplayElement.textContent = `${minutes}:${seconds}`;
+            
+            // 更新用户状态
+            if (timerRunning) {
+                userStatusTextElement.textContent = "在线 · 专注中";
+                userStatusDotElement.className = "status-dot online";
+            }
+        }
+        
+        // 开始计时器
+        function startTimer() {
+            if (timerRunning) return;
+            
+            timerRunning = true;
+            startTimerButton.disabled = true;
+            pauseTimerButton.disabled = false;
+            
+            // 更新用户状态
+            userStatusTextElement.textContent = "在线 · 专注中";
+            userStatusDotElement.className = "status-dot online";
+            
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                updateTimerDisplay();
+                
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    startTimerButton.disabled = false;
+                    pauseTimerButton.disabled = true;
+                    
+                    // 显示完成消息
+                    focusQuoteElement.textContent = "🎉 专注时间结束！休息一下吧。";
+                    
+                    // 更新用户状态
+                    userStatusTextElement.textContent = "在线 · 休息中";
+                    userStatusDotElement.className = "status-dot away";
+                    
+                    // 自动重置计时器
+                    setTimeout(() => {
+                        timerSeconds = 5 * 60; // 5分钟休息时间
+                        updateTimerDisplay();
+                        focusQuoteElement.textContent = "休息时间，5分钟后开始下一轮专注。";
+                    }, 1000);
+                }
+            }, 1000);
+        }
+        
+        // 暂停计时器
+        function pauseTimer() {
+            if (!timerRunning) return;
+            
+            clearInterval(timerInterval);
+            timerRunning = false;
+            startTimerButton.disabled = false;
+            pauseTimerButton.disabled = true;
+            
+            // 更新用户状态
+            userStatusTextElement.textContent = "在线 · 已暂停";
+            userStatusDotElement.className = "status-dot away";
+        }
+        
+        // 重置计时器
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = originalTime;
+            updateTimerDisplay();
+            startTimerButton.disabled = false;
+            pauseTimerButton.disabled = true;
+            
+            // 更新用户状态
+            userStatusTextElement.textContent = "在线 · 准备中";
+            userStatusDotElement.className = "status-dot online";
+            
+            // 随机选择新的专注语录
+            const randomQuote = focusQuotes[Math.floor(Math.random() * focusQuotes.length)];
+            focusQuoteElement.textContent = `"${randomQuote}"`;
+        }
+        
+        // 生成虚拟陪伴者卡片
+        function generateCompanionCards() {
+            companionsGridElement.innerHTML = '';
+            
+            // 计算在线人数
+            const onlineCompanions = companions.filter(c => c.status === "online").length;
+            onlineCountElement.textContent = onlineCompanions + 1; // 加上用户自己
+            
+            // 为每个陪伴者创建卡片
+            companions.forEach(companion => {
+                const card = document.createElement('div');
+                card.className = 'companion-card';
+                
+                // 状态映射
+                const statusMap = {
+                    "online": { text: "在线", class: "status-online" },
+                    "away": { text: "离开", class: "status-away" },
+                    "busy": { text: "忙碌", class: "status-busy" }
+                };
+                
+                const statusInfo = statusMap[companion.status];
+                
+                card.innerHTML = `
+                    <div class="companion-avatar color-${companion.color}">
+                        ${companion.emoji}
+                    </div>
+                    <h3 class="companion-name">${companion.name}</h3>
+                    <div class="companion-status">
+                        <div class="status-indicator ${statusInfo.class}"></div>
+                        <span>${statusInfo.text}</span>
+                    </div>
+                    <div class="companion-focus">
+                        <i class="fas fa-bullseye"></i> ${companion.focus}
+                    </div>
+                `;
+                
+                companionsGridElement.appendChild(card);
+            });
+        }
+        
+        // 模拟陪伴者状态变化
+        function simulateCompanionActivity() {
+            // 随机改变一个陪伴者的状态
+            const randomIndex = Math.floor(Math.random() * companions.length);
+            const companion = companions[randomIndex];
+            
+            // 状态变化概率
+            const changeProbability = Math.random();
+            
+            if (changeProbability < 0.3) { // 30%概率改变状态
+                const statuses = ["online", "away", "busy"];
+                const currentStatusIndex = statuses.indexOf(companion.status);
+                const newStatusIndex = (currentStatusIndex + 1) % statuses.length;
+                companion.status = statuses[newStatusIndex];
+                
+                // 根据状态更新专注内容
+                if (companion.status === "online") {
+                    const focusActivities = ["复习数学", "准备论文", "学习编程", "阅读文献", "完成项目", "学习英语", "准备考试", "学习设计"];
+                    companion.focus = focusActivities[Math.floor(Math.random() * focusActivities.length)];
+                } else if (companion.status === "away") {
+                    companion.focus = "短暂离开";
+                } else if (companion.status === "busy") {
+                    companion.focus = "深度工作中";
+                }
+                
+                // 重新生成卡片
+                generateCompanionCards();
+                
+                // 更新最后更新时间
+                const now = new Date();
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                lastUpdateElement.textContent = `最近更新: ${now.getHours()}:${minutes}`;
+            }
+        }
+        
+        // 随机改变专注语录
+        function changeFocusQuote() {
+            const randomQuote = focusQuotes[Math.floor(Math.random() * focusQuotes.length)];
+            focusQuoteElement.textContent = `"${randomQuote}"`;
+        }
+        
+        // 初始化页面
+        function initPage() {
+            // 设置初始时间
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 60000); // 每分钟更新一次
+            
+            // 初始化计时器
+            updateTimerDisplay();
+            
+            // 初始化陪伴者
+            generateCompanionCards();
+            
+            // 设置陪伴者状态变化模拟
+            setInterval(simulateCompanionActivity, 10000); // 每10秒模拟一次活动
+            
+            // 设置专注语录变化
+            setInterval(changeFocusQuote, 30000); // 每30秒更换一次语录
+            
+            // 添加按钮事件监听器
+            startTimerButton.addEventListener('click', startTimer);
+            pauseTimerButton.addEventListener('click', pauseTimer);
+            resetTimerButton.addEventListener('click', resetTimer);
+            
+            // 添加导航项点击事件
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 初始随机语录
+            changeFocusQuote();
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

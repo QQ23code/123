@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微小成就认证所</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff9a76;
+            --secondary-color: #6a5af9;
+            --accent-color: #4cd964;
+            --danger-color: #ff6b6b;
+            --light-color: #fff9f5;
+            --dark-color: #333333;
+            --card-bg: #fffdf9;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #fff9f5 0%, #fef0e6 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .card-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(255, 154, 118, 0.3);
+        }
+        
+        .button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(106, 90, 249, 0.3);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .generate-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .achievement-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 154, 118, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .achievement-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .achievement-title {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .achievement-date {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        .achievement-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #ddd;
+        }
+        
+        .achievement-type {
+            background-color: rgba(106, 90, 249, 0.1);
+            color: var(--secondary-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .delete-card-btn {
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 2px solid var(--danger-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .delete-card-btn:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .card-stamp {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            opacity: 0.8;
+            transform: rotate(15deg);
+        }
+        
+        .cards-container {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #aaa;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #eee;
+        }
+        
+        .achievement-count {
+            text-align: center;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .count-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .count-text {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .clear-all-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .clear-all-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+        }
+        
+        .export-btn {
+            background-color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .achievement-card {
+                padding: 1.5rem;
+            }
+            
+            .card-stamp {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .delete-card-btn {
+                width: 100%;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        .cards-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .cards-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .cards-container::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .cards-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .certificate-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed rgba(255, 154, 118, 0.3);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        
+        .motivation-quote {
+            text-align: center;
+            font-style: italic;
+            color: var(--primary-color);
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .delete-hint {
+            font-size: 0.9rem;
+            color: #888;
+            background-color: rgba(255, 107, 107, 0.1);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--danger-color);
+        }
+        
+        .delete-hint i {
+            margin-right: 5px;
+            color: var(--danger-color);
+        }
+        
+        /* 确认删除对话框 */
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .dialog-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .dialog-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        
+        .dialog-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .confirm-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .cancel-btn {
+            background-color: #eee;
+            color: #333;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-award"></i> 微小成就认证所</h1>
+            <div class="subtitle">记录生活中的每个小成就，证明「我在努力生活」</div>
+            <div class="intro-text">
+                每一天的小小进步都值得被记录和庆祝！无论是早睡一次、做了一顿饭，还是完成了一项小任务，都可以在这里为自己颁发一张成就认证卡片。长期积累这些微小成就，对抗自我否定，看见自己的成长轨迹。
+            </div>
+        </header>
+        
+        <div class="achievement-count fade-in">
+            <div class="count-number" id="total-count">0</div>
+            <div class="count-text">已记录的微小成就</div>
+        </div>
+        
+        <div class="app-container">
+            <section class="form-section">
+                <h2><i class="fas fa-certificate"></i> 创建成就认证</h2>
+                <form id="achievement-form">
+                    <div class="form-group">
+                        <label for="achievement-title">成就标题</label>
+                        <input type="text" id="achievement-title" placeholder="例如：今天早睡了1小时" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="achievement-date">成就日期</label>
+                        <input type="date" id="achievement-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="achievement-type">成就类型</label>
+                        <select id="achievement-type">
+                            <option value="健康生活">健康生活</option>
+                            <option value="学习成长">学习成长</option>
+                            <option value="工作事业">工作事业</option>
+                            <option value="人际关系">人际关系</option>
+                            <option value="自我照顾">自我照顾</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="achievement-description">成就描述（可选）</label>
+                        <textarea id="achievement-description" placeholder="描述一下这个成就的细节、感受或意义..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="button generate-btn">
+                        <i class="fas fa-certificate"></i> 生成成就认证卡片
+                    </button>
+                </form>
+                
+                <div class="action-buttons">
+                    <button class="button export-btn" id="export-btn">
+                        <i class="fas fa-download"></i> 导出成就记录
+                    </button>
+                    <button class="clear-all-btn" id="clear-all-btn">
+                        <i class="fas fa-trash-alt"></i> 清空所有记录
+                    </button>
+                </div>
+                
+                <div class="motivation-quote" id="motivation-quote">
+                    每个伟大的成就都始于微小的开始。
+                </div>
+            </section>
+            
+            <section class="card-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> 我的成就认证墙</h2>
+                    <div class="delete-hint">
+                        <i class="fas fa-info-circle"></i> 点击卡片上的删除按钮可删除单个成就
+                    </div>
+                </div>
+                <div class="cards-container" id="cards-container">
+                    <div class="empty-state" id="empty-state">
+                        <i class="far fa-gem"></i>
+                        <h3>还没有成就记录</h3>
+                        <p>创建你的第一个成就认证卡片，开始记录生活中的小胜利吧！</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 确认删除对话框 -->
+    <div class="confirmation-dialog" id="confirmation-dialog">
+        <div class="dialog-content">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ff6b6b; margin-bottom: 1rem;"></i>
+            <h3 id="dialog-title">确认删除</h3>
+            <p id="dialog-message">确定要删除这个成就记录吗？此操作无法撤销。</p>
+            <div class="dialog-buttons">
+                <button class="dialog-btn cancel-btn" id="cancel-delete">取消</button>
+                <button class="dialog-btn confirm-btn" id="confirm-delete">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化变量
+        let achievements = [];
+        let deleteCallback = null;
+        let deleteAchievementId = null;
+        const motivationQuotes = [
+            "每个伟大的成就都始于微小的开始。",
+            "不必与他人比较，只需比昨天的自己更好。",
+            "生活不是要等待风暴过去，而是要学会在雨中跳舞。",
+            "每一天的小进步，终将汇集成改变人生的力量。",
+            "你比自己想象的更强大，更有韧性。",
+            "庆祝小胜利，它们会引导你走向大成功。",
+            "自我肯定的力量，源于对微小成就的珍视。"
+        ];
+        
+        // DOM元素
+        const achievementForm = document.getElementById('achievement-form');
+        const cardsContainer = document.getElementById('cards-container');
+        const emptyState = document.getElementById('empty-state');
+        const totalCountElement = document.getElementById('total-count');
+        const exportBtn = document.getElementById('export-btn');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+        const motivationQuoteElement = document.getElementById('motivation-quote');
+        const confirmationDialog = document.getElementById('confirmation-dialog');
+        const dialogTitle = document.getElementById('dialog-title');
+        const dialogMessage = document.getElementById('dialog-message');
+        const cancelDeleteBtn = document.getElementById('cancel-delete');
+        const confirmDeleteBtn = document.getElementById('confirm-delete');
+        
+        // 设置默认日期为今天
+        document.getElementById('achievement-date').valueAsDate = new Date();
+        
+        // 随机选择一句励志名言
+        motivationQuoteElement.textContent = motivationQuotes[Math.floor(Math.random() * motivationQuotes.length)];
+        
+        // 页面加载时从本地存储加载成就
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAchievements();
+            updateUI();
+        });
+        
+        // 表单提交事件
+        achievementForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('achievement-title').value;
+            const date = document.getElementById('achievement-date').value;
+            const type = document.getElementById('achievement-type').value;
+            const description = document.getElementById('achievement-description').value;
+            
+            // 创建成就对象
+            const achievement = {
+                id: Date.now(),
+                title,
+                date,
+                type,
+                description,
+                createdAt: new Date().toISOString()
+            };
+            
+            // 添加到成就数组
+            achievements.unshift(achievement);
+            
+            // 保存到本地存储
+            saveAchievements();
+            
+            // 更新UI
+            updateUI();
+            
+            // 重置表单
+            achievementForm.reset();
+            document.getElementById('achievement-date').valueAsDate = new Date();
+            
+            // 显示成功消息
+            showNotification('成就认证卡片已生成！', 'success');
+        });
+        
+        // 导出成就记录
+        exportBtn.addEventListener('click', () => {
+            if (achievements.length === 0) {
+                showNotification('还没有成就记录可以导出', 'warning');
+                return;
+            }
+            
+            // 创建导出数据
+            const exportData = {
+                exportedAt: new Date().toISOString(),
+                totalAchievements: achievements.length,
+                achievements: achievements
+            };
+            
+            // 转换为JSON并下载
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportFileDefaultName = `微小成就记录_${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('成就记录已导出', 'success');
+        });
+        
+        // 清空所有记录
+        clearAllBtn.addEventListener('click', () => {
+            if (achievements.length === 0) {
+                showNotification('还没有成就记录', 'warning');
+                return;
+            }
+            
+            showConfirmationDialog(
+                '清空所有成就记录',
+                `确定要清空所有 ${achievements.length} 个成就记录吗？此操作无法撤销。`,
+                () => {
+                    achievements = [];
+                    saveAchievements();
+                    updateUI();
+                    showNotification('所有成就记录已清空', 'info');
+                }
+            );
+        });
+        
+        // 从本地存储加载成就
+        function loadAchievements() {
+            const saved = localStorage.getItem('achievements');
+            if (saved) {
+                achievements = JSON.parse(saved);
+            }
+        }
+        
+        // 保存成就到本地存储
+        function saveAchievements() {
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+        }
+        
+        // 更新UI
+        function updateUI() {
+            // 更新总数
+            totalCountElement.textContent = achievements.length;
+            
+            // 清空卡片容器
+            cardsContainer.innerHTML = '';
+            
+            // 如果没有成就，显示空状态
+            if (achievements.length === 0) {
+                cardsContainer.appendChild(emptyState);
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // 创建并添加成就卡片
+            achievements.forEach((achievement, index) => {
+                const card = createAchievementCard(achievement, index);
+                cardsContainer.appendChild(card);
+            });
+        }
+        
+        // 创建成就卡片元素
+        function createAchievementCard(achievement, index) {
+            const card = document.createElement('div');
+            card.className = 'achievement-card fade-in';
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.dataset.id = achievement.id;
+            
+            // 格式化日期
+            const formattedDate = new Date(achievement.date).toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // 根据成就类型选择图标
+            const typeIcons = {
+                '健康生活': 'fas fa-heartbeat',
+                '学习成长': 'fas fa-graduation-cap',
+                '工作事业': 'fas fa-briefcase',
+                '人际关系': 'fas fa-users',
+                '自我照顾': 'fas fa-spa',
+                '其他': 'fas fa-star'
+            };
+            
+            const iconClass = typeIcons[achievement.type] || 'fas fa-star';
+            
+            card.innerHTML = `
+                <div class="certificate-border"></div>
+                <div class="card-header">
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-date">${formattedDate}</div>
+                </div>
+                <div class="achievement-description">${achievement.description || '这个小成就让我离更好的自己又近了一步。'}</div>
+                <div class="card-footer">
+                    <div class="achievement-type"><i class="${iconClass}"></i> ${achievement.type}</div>
+                    <div class="card-actions">
+                        <button class="delete-card-btn" data-id="${achievement.id}">
+                            <i class="fas fa-trash-alt"></i> 删除
+                        </button>
+                    </div>
+                </div>
+                <div class="card-stamp">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            `;
+            
+            // 添加删除按钮事件
+            const deleteBtn = card.querySelector('.delete-card-btn');
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showConfirmationDialog(
+                    '删除成就记录',
+                    `确定要删除「${achievement.title}」这个成就记录吗？`,
+                    () => deleteAchievement(achievement.id)
+                );
+            });
+            
+            return card;
+        }
+        
+        // 删除成就
+        function deleteAchievement(id) {
+            achievements = achievements.filter(achievement => achievement.id !== id);
+            saveAchievements();
+            updateUI();
+            showNotification('成就记录已删除', 'info');
+        }
+        
+        // 显示确认对话框
+        function showConfirmationDialog(title, message, callback) {
+            dialogTitle.textContent = title;
+            dialogMessage.textContent = message;
+            deleteCallback = callback;
+            confirmationDialog.style.display = 'flex';
+        }
+        
+        // 隐藏确认对话框
+        function hideConfirmationDialog() {
+            confirmationDialog.style.display = 'none';
+            deleteCallback = null;
+        }
+        
+        // 确认删除按钮事件
+        confirmDeleteBtn.addEventListener('click', () => {
+            if (deleteCallback) {
+                deleteCallback();
+            }
+            hideConfirmationDialog();
+        });
+        
+        // 取消删除按钮事件
+        cancelDeleteBtn.addEventListener('click', hideConfirmationDialog);
+        
+        // 点击对话框外部关闭
+        confirmationDialog.addEventListener('click', (e) => {
+            if (e.target === confirmationDialog) {
+                hideConfirmationDialog();
+            }
+        });
+        
+        // 显示通知
+        function showNotification(message, type) {
+            // 创建通知元素
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            // 添加样式
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: ${type === 'success' ? '#4cd964' : type === 'warning' ? '#ff9500' : '#007aff'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: fadeIn 0.3s ease-out;
+            `;
+            
+            // 添加到页面
+            document.body.appendChild(notification);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // 添加淡出动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(-10px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 添加一些示例成就（首次使用）
+        if (achievements.length === 0 && !localStorage.getItem('hasExamples')) {
+            const examples = [
+                {
+                    id: 1,
+                    title: "今天早睡了1小时",
+                    date: new Date().toISOString().split('T')[0],
+                    type: "健康生活",
+                    description: "昨晚10点半就上床睡觉，比平时早睡了1小时，早上感觉精力充沛。"
+                },
+                {
+                    id: 2,
+                    title: "为自己做了一顿健康早餐",
+                    date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+                    type: "自我照顾",
+                    description: "煎了鸡蛋，准备了水果沙拉和全麦面包，没有点外卖。"
+                },
+                {
+                    id: 3,
+                    title: "完成了30分钟的运动",
+                    date: new Date(Date.now() - 2*86400000).toISOString().split('T')[0],
+                    type: "健康生活",
+                    description: "跟着健身视频完成了30分钟的有氧运动，流了很多汗但感觉很舒畅。"
+                }
+            ];
+            
+            achievements.push(...examples);
+            saveAchievements();
+            localStorage.setItem('hasExamples', 'true');
+            updateUI();
+        }
+    </script>
+</body>
+</html>

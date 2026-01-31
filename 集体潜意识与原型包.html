@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>集体潜意识与原型探索平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #5a4e8c;
+            --secondary: #9c89b8;
+            --accent: #e0b1cb;
+            --light: #f8f5f9;
+            --dark: #2d283e;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f5f9 0%, #e6e1f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(550px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .module-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .module-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .module-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .module-description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .module-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .records-container {
+            background-color: #f9f7fc;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .record-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .record-content {
+            flex-grow: 1;
+        }
+        
+        .record-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .record-details {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .record-detail-item {
+            margin-bottom: 5px;
+        }
+        
+        .record-meta {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .record-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .record-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 5px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+        
+        .edit-btn {
+            color: var(--info);
+            background-color: rgba(33, 150, 243, 0.1);
+        }
+        
+        .edit-btn:hover {
+            background-color: rgba(33, 150, 243, 0.2);
+        }
+        
+        .delete-btn {
+            color: var(--danger);
+            background-color: rgba(244, 67, 54, 0.1);
+        }
+        
+        .delete-btn:hover {
+            background-color: rgba(244, 67, 54, 0.2);
+        }
+        
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-input, .form-textarea {
+            padding: 15px;
+            border: 2px solid #e0d6f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(156, 137, 184, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(90, 78, 140, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #6c757d, #868e96);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #5cb85c);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            background-color: #f0ecf7;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .tab-button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .dream-symbols-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .symbol-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .symbol-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .symbol-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .archetype-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .archetype-card {
+            background: linear-gradient(135deg, #f8f5f9 0%, #e6e1f0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .archetype-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .archetype-name {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .archetype-desc {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .archetype-count {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .modal-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+        
+        .modal-content {
+            padding: 25px;
+        }
+        
+        .archetype-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .detail-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-content {
+            padding-left: 25px;
+        }
+        
+        .example-item {
+            background: #f9f7fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .example-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .modal-actions .btn {
+            flex: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .intro-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-container {
+                flex-direction: column;
+            }
+            
+            .dream-symbols-grid, .archetype-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal {
+                width: 95%;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+                margin-bottom: 0;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-saved {
+            background-color: var(--success);
+        }
+        
+        .status-unsaved {
+            background-color: var(--warning);
+        }
+        
+        .record-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        
+        .tag {
+            background-color: rgba(90, 78, 140, 0.1);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>集体潜意识与原型探索平台</h1>
+            <p class="subtitle">探索内在原型，整合自我认知。通过荣格心理学概念，深入理解你的内在角色、梦境符号、神话原型和个人象征。</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="intro-text">
+            <p>欢迎来到集体潜意识探索之旅。本平台基于荣格心理学理论，提供四个核心工具帮助你识别内在原型、解读梦境符号、连接神话原型并创造个人象征物。</p>
+            <p>每个模块的记录都会自动保存到你的浏览器中，你可以随时添加、查看、编辑或删除这些记录。</p>
+        </div>
+        
+        <div class="modules-grid">
+            <!-- 模块1：内在角色议会入场券 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="module-title">内在角色议会入场券</h2>
+                    <p class="module-description">识别内在的多个"子人格"，召开虚拟"议会"，听取各方声音，实现内在整合。</p>
+                </div>
+                <div class="module-content">
+                    <div class="records-container" id="inner-council-records">
+                        <!-- 记录将在这里动态生成 -->
+                        <div class="empty-state">暂无内在角色记录。添加你的第一个内在角色吧！</div>
+                    </div>
+                    
+                    <div class="form-container">
+                        <input type="text" class="form-input" id="inner-council-input" placeholder="例如：我的内在小孩 - 渴望被关注和理解">
+                        <button class="btn" id="inner-council-add">
+                            <i class="fas fa-plus"></i> 添加角色
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 模块2：梦境符号初步词典 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-dream-catcher"></i>
+                    </div>
+                    <h2 class="module-title">梦境符号初步词典</h2>
+                    <p class="module-description">探索常见梦境意象在不同文化中的象征意义，激发自我联想与解读。</p>
+                </div>
+                <div class="module-content">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="dream-symbols">梦境符号库</button>
+                        <button class="tab-button" data-tab="my-dreams">我的梦境记录</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="dream-symbols">
+                        <div class="dream-symbols-grid">
+                            <div class="symbol-card">
+                                <div class="symbol-title">坠落</div>
+                                <p>可能象征失控感、失去支持、放弃控制，或对失败的恐惧。</p>
+                            </div>
+                            <div class="symbol-card">
+                                <div class="symbol-title">追逐</div>
+                                <p>可能象征逃避问题、感到被威胁，或追求未实现的目标。</p>
+                            </div>
+                            <div class="symbol-card">
+                                <div class="symbol-title">房屋</div>
+                                <p>可能象征自我、不同房间代表人格的不同方面。</p>
+                            </div>
+                            <div class="symbol-card">
+                                <div class="symbol-title">水</div>
+                                <p>可能象征情感、潜意识、生命源泉或情绪的流动。</p>
+                            </div>
+                            <div class="symbol-card">
+                                <div class="symbol-title">牙齿脱落</div>
+                                <p>可能象征无力感、衰老焦虑，或重要的生命变化。</p>
+                            </div>
+                            <div class="symbol-card">
+                                <div class="symbol-title">飞行</div>
+                                <p>可能象征自由、逃避现实，或超越限制的渴望。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-container">
+                            <input type="text" class="form-input" id="dream-symbol-input" placeholder="例如：我梦见了蛇，我认为它象征着我生活中的转变">
+                            <button class="btn" id="dream-symbol-add">
+                                <i class="fas fa-plus"></i> 添加记录
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="my-dreams">
+                        <div class="records-container" id="dream-records">
+                            <!-- 记录将在这里动态生成 -->
+                            <div class="empty-state">暂无梦境记录。开始记录你的梦境吧！</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 模块3：神话原型能量指南 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h2 class="module-title">神话原型能量指南</h2>
+                    <p class="module-description">探索常见神话原型，自定义每个原型的表达方式、积极和消极影响，并保存你的个人解读。</p>
+                </div>
+                <div class="module-content">
+                    <div class="archetype-grid">
+                        <div class="archetype-card" data-archetype="hero">
+                            <div class="archetype-name">英雄之旅</div>
+                            <p class="archetype-desc">面对挑战，克服障碍，完成使命并回归的历程。</p>
+                            <div class="archetype-count" id="hero-count">0</div>
+                        </div>
+                        <div class="archetype-card" data-archetype="wise">
+                            <div class="archetype-name">智者</div>
+                            <p class="archetype-desc">寻求真理和智慧，提供指导和洞察。</p>
+                            <div class="archetype-count" id="wise-count">0</div>
+                        </div>
+                        <div class="archetype-card" data-archetype="caregiver">
+                            <div class="archetype-name">养育者</div>
+                            <p class="archetype-desc">关心他人，提供支持和照顾。</p>
+                            <div class="archetype-count" id="caregiver-count">0</div>
+                        </div>
+                        <div class="archetype-card" data-archetype="explorer">
+                            <div class="archetype-name">探索者</div>
+                            <p class="archetype-desc">渴望自由、冒险和发现新领域。</p>
+                            <div class="archetype-count" id="explorer-count">0</div>
+                        </div>
+                        <div class="archetype-card" data-archetype="creator">
+                            <div class="archetype-name">创造者</div>
+                            <p class="archetype-desc">想象力丰富，渴望创造新事物。</p>
+                            <div class="archetype-count" id="creator-count">0</div>
+                        </div>
+                        <div class="archetype-card" data-archetype="jester">
+                            <div class="archetype-name">愚者</div>
+                            <p class="archetype-desc">享受当下，用幽默和玩乐带来欢乐。</p>
+                            <div class="archetype-count" id="jester-count">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="records-container" id="archetype-records">
+                        <!-- 记录将在这里动态生成 -->
+                        <div class="empty-state">暂无原型记录。点击上方的原型卡片开始创建你的第一个原型解读吧！</div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="add-archetype-btn">
+                        <i class="fas fa-plus-circle"></i> 创建新原型记录
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 模块4：个人象征物创造坊 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h2 class="module-title">个人象征物创造坊</h2>
+                    <p class="module-description">为你当前的生命阶段选择一个"象征物"，赋予其私人意义，作为内在状态的锚点。</p>
+                </div>
+                <div class="module-content">
+                    <div class="records-container" id="symbolism-records">
+                        <!-- 记录将在这里动态生成 -->
+                        <div class="empty-state">暂无个人象征物记录。创建你的第一个象征物吧！</div>
+                    </div>
+                    
+                    <div class="form-container">
+                        <input type="text" class="form-input" id="symbolism-input" placeholder="例如：凤凰 - 象征重生和转变，从灰烬中崛起">
+                        <button class="btn" id="symbolism-add">
+                            <i class="fas fa-plus"></i> 添加象征物
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 原型记录模态框 -->
+    <div class="modal-overlay" id="archetype-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-archetype-name">创建原型记录</h3>
+                <p class="modal-subtitle" id="modal-archetype-desc">自定义原型的表达方式、积极和消极影响</p>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <form id="archetype-form">
+                    <input type="hidden" id="edit-record-id" value="">
+                    
+                    <div class="form-group">
+                        <label for="archetype-select" class="form-label">选择原型：</label>
+                        <select class="form-input" id="archetype-select">
+                            <option value="hero">英雄之旅</option>
+                            <option value="wise">智者</option>
+                            <option value="caregiver">养育者</option>
+                            <option value="explorer">探索者</option>
+                            <option value="creator">创造者</option>
+                            <option value="jester">愚者</option>
+                            <option value="other">其他原型</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="custom-archetype-group" style="display: none;">
+                        <label for="custom-archetype" class="form-label">自定义原型名称：</label>
+                        <input type="text" class="form-input" id="custom-archetype" placeholder="例如：叛逆者、恋人、魔法师等">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expression" class="form-label">如何表达这个原型？</label>
+                        <textarea class="form-textarea" id="expression" placeholder="描述这个原型如何在你生活中表达，具体行动或表现方式..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="positive" class="form-label">积极影响</label>
+                            <textarea class="form-textarea" id="positive" placeholder="这个原型带来的积极影响和好处..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="negative" class="form-label">消极影响</label>
+                            <textarea class="form-textarea" id="negative" placeholder="这个原型可能带来的消极影响或过度表达的问题..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="personal-example" class="form-label">个人例子或情境</label>
+                        <textarea class="form-textarea" id="personal-example" placeholder="描述你在生活中体现这个原型的具体例子或情境..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tags" class="form-label">标签（用逗号分隔）</label>
+                        <input type="text" class="form-input" id="tags" placeholder="例如：工作场景,人际关系,个人成长">
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="modal-cancel">
+                            取消
+                        </button>
+                        <button type="submit" class="btn" id="modal-save">
+                            <i class="fas fa-save"></i> 保存记录
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>集体潜意识与原型探索平台 | 基于荣格心理学理论 | 探索内在自我，整合人格原型</p>
+            <p>所有记录均保存在您的浏览器本地存储中，请勿在公共设备上保存敏感信息</p>
+        </div>
+    </footer>
+
+    <script>
+        // 原型基础数据
+        const archetypeBaseData = {
+            hero: {
+                name: "英雄之旅",
+                description: "面对挑战，克服障碍，完成使命并回归的历程。"
+            },
+            wise: {
+                name: "智者",
+                description: "寻求真理和智慧，提供指导和洞察。"
+            },
+            caregiver: {
+                name: "养育者",
+                description: "关心他人，提供支持和照顾。"
+            },
+            explorer: {
+                name: "探索者",
+                description: "渴望自由、冒险和发现新领域。"
+            },
+            creator: {
+                name: "创造者",
+                description: "想象力丰富，渴望创造新事物。"
+            },
+            jester: {
+                name: "愚者",
+                description: "享受当下，用幽默和玩乐带来欢乐。"
+            },
+            other: {
+                name: "自定义原型",
+                description: "您自定义的原型类型。"
+            }
+        };
+
+        // 初始化数据存储
+        const storageKeys = {
+            innerCouncil: 'collective_unconscious_inner_council',
+            dreamRecords: 'collective_unconscious_dream_records',
+            archetypeRecords: 'collective_unconscious_archetype_records',
+            symbolismRecords: 'collective_unconscious_symbolism_records'
+        };
+        
+        // 初始化数据
+        let records = {
+            innerCouncil: JSON.parse(localStorage.getItem(storageKeys.innerCouncil)) || [],
+            dreamRecords: JSON.parse(localStorage.getItem(storageKeys.dreamRecords)) || [],
+            archetypeRecords: JSON.parse(localStorage.getItem(storageKeys.archetypeRecords)) || [],
+            symbolismRecords: JSON.parse(localStorage.getItem(storageKeys.symbolismRecords)) || []
+        };
+        
+        // DOM元素
+        const elements = {
+            innerCouncil: {
+                container: document.getElementById('inner-council-records'),
+                input: document.getElementById('inner-council-input'),
+                addBtn: document.getElementById('inner-council-add')
+            },
+            dreamRecords: {
+                container: document.getElementById('dream-records'),
+                input: document.getElementById('dream-symbol-input'),
+                addBtn: document.getElementById('dream-symbol-add')
+            },
+            archetypeRecords: {
+                container: document.getElementById('archetype-records'),
+                addBtn: document.getElementById('add-archetype-btn')
+            },
+            symbolismRecords: {
+                container: document.getElementById('symbolism-records'),
+                input: document.getElementById('symbolism-input'),
+                addBtn: document.getElementById('symbolism-add')
+            },
+            modal: {
+                overlay: document.getElementById('archetype-modal'),
+                closeBtn: document.getElementById('modal-close'),
+                cancelBtn: document.getElementById('modal-cancel'),
+                saveBtn: document.getElementById('modal-save'),
+                form: document.getElementById('archetype-form'),
+                archetypeName: document.getElementById('modal-archetype-name'),
+                archetypeDesc: document.getElementById('modal-archetype-desc'),
+                archetypeSelect: document.getElementById('archetype-select'),
+                customArchetypeGroup: document.getElementById('custom-archetype-group'),
+                customArchetypeInput: document.getElementById('custom-archetype'),
+                expressionInput: document.getElementById('expression'),
+                positiveInput: document.getElementById('positive'),
+                negativeInput: document.getElementById('negative'),
+                exampleInput: document.getElementById('personal-example'),
+                tagsInput: document.getElementById('tags'),
+                editRecordId: document.getElementById('edit-record-id')
+            }
+        };
+        
+        // 当前编辑状态
+        let isEditing = false;
+        let currentEditId = null;
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 渲染所有记录
+            renderAllRecords();
+            
+            // 更新原型计数
+            updateArchetypeCounts();
+            
+            // 设置标签切换功能
+            setupTabSwitching();
+            
+            // 设置添加记录功能
+            setupAddRecordButtons();
+            
+            // 设置原型卡片点击事件
+            setupArchetypeCards();
+            
+            // 设置模态框功能
+            setupModal();
+            
+            // 设置示例数据（首次使用时）
+            setupExampleData();
+        });
+        
+        // 渲染所有记录
+        function renderAllRecords() {
+            renderRecords('innerCouncil');
+            renderRecords('dreamRecords');
+            renderRecords('archetypeRecords');
+            renderRecords('symbolismRecords');
+        }
+        
+        // 渲染特定类型的记录
+        function renderRecords(type) {
+            const container = elements[type].container;
+            const recordsList = records[type];
+            
+            // 清空容器
+            container.innerHTML = '';
+            
+            // 如果没有记录，显示空状态
+            if (recordsList.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.textContent = getEmptyStateMessage(type);
+                container.appendChild(emptyState);
+                return;
+            }
+            
+            // 对于原型记录，按时间倒序排列
+            if (type === 'archetypeRecords') {
+                recordsList.sort((a, b) => new Date(b.date) - new Date(a.date));
+            }
+            
+            // 渲染每条记录
+            recordsList.forEach((record, index) => {
+                const recordElement = createRecordElement(record, type, index);
+                container.appendChild(recordElement);
+            });
+        }
+        
+        // 获取空状态消息
+        function getEmptyStateMessage(type) {
+            const messages = {
+                innerCouncil: '暂无内在角色记录。添加你的第一个内在角色吧！',
+                dreamRecords: '暂无梦境记录。开始记录你的梦境吧！',
+                archetypeRecords: '暂无原型记录。点击上方的原型卡片开始创建你的第一个原型解读吧！',
+                symbolismRecords: '暂无个人象征物记录。创建你的第一个象征物吧！'
+            };
+            return messages[type];
+        }
+        
+        // 创建记录元素
+        function createRecordElement(record, type, index) {
+            const recordElement = document.createElement('div');
+            recordElement.className = 'record-item';
+            recordElement.dataset.index = index;
+            recordElement.dataset.type = type;
+            
+            const contentElement = document.createElement('div');
+            contentElement.className = 'record-content';
+            
+            // 根据记录类型显示不同内容
+            if (type === 'archetypeRecords') {
+                // 原型记录是对象，包含更多信息
+                const archetypeName = record.archetypeKey === 'other' ? record.customName : archetypeBaseData[record.archetypeKey].name;
+                
+                contentElement.innerHTML = `
+                    <div class="record-title">
+                        <i class="fas fa-crown"></i> ${archetypeName}
+                    </div>
+                    <div class="record-details">
+                        <div class="record-detail-item"><strong>如何表达：</strong>${record.expression}</div>
+                        <div class="record-detail-item"><strong>积极影响：</strong>${record.positive}</div>
+                        <div class="record-detail-item"><strong>消极影响：</strong>${record.negative}</div>
+                        ${record.example ? `<div class="record-detail-item"><strong>个人例子：</strong>${record.example}</div>` : ''}
+                    </div>
+                    ${record.tags && record.tags.length > 0 ? 
+                        `<div class="record-tags">${record.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>` : ''}
+                    <div class="record-meta">记录时间：${record.date || '未知'}</div>
+                `;
+            } else {
+                // 其他记录是简单字符串
+                contentElement.innerHTML = `
+                    <div>${record}</div>
+                    <div class="record-meta">记录时间：${new Date().toLocaleDateString()}</div>
+                `;
+            }
+            
+            const actionsElement = document.createElement('div');
+            actionsElement.className = 'record-actions';
+            
+            // 只有原型记录有编辑功能
+            if (type === 'archetypeRecords') {
+                const editButton = document.createElement('button');
+                editButton.className = 'record-btn edit-btn';
+                editButton.innerHTML = '<i class="fas fa-edit"></i>';
+                editButton.title = '编辑记录';
+                editButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    editArchetypeRecord(index);
+                });
+                
+                actionsElement.appendChild(editButton);
+            }
+            
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'record-btn delete-btn';
+            deleteButton.innerHTML = '<i class="fas fa-trash"></i>';
+            deleteButton.title = '删除记录';
+            deleteButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                deleteRecord(type, index);
+            });
+            
+            actionsElement.appendChild(deleteButton);
+            
+            recordElement.appendChild(contentElement);
+            recordElement.appendChild(actionsElement);
+            
+            return recordElement;
+        }
+        
+        // 设置标签切换功能
+        function setupTabSwitching() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // 更新激活的标签按钮
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 显示对应的标签内容
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+        
+        // 设置添加记录功能
+        function setupAddRecordButtons() {
+            // 内在角色议会
+            elements.innerCouncil.addBtn.addEventListener('click', function() {
+                addSimpleRecord('innerCouncil');
+            });
+            
+            elements.innerCouncil.input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addSimpleRecord('innerCouncil');
+                }
+            });
+            
+            // 梦境记录
+            elements.dreamRecords.addBtn.addEventListener('click', function() {
+                addSimpleRecord('dreamRecords');
+            });
+            
+            elements.dreamRecords.input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addSimpleRecord('dreamRecords');
+                }
+            });
+            
+            // 象征物记录
+            elements.symbolismRecords.addBtn.addEventListener('click', function() {
+                addSimpleRecord('symbolismRecords');
+            });
+            
+            elements.symbolismRecords.input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addSimpleRecord('symbolismRecords');
+                }
+            });
+            
+            // 添加原型记录按钮
+            elements.archetypeRecords.addBtn.addEventListener('click', function() {
+                openArchetypeModal();
+            });
+        }
+        
+        // 添加简单记录（字符串类型）
+        function addSimpleRecord(type) {
+            const input = elements[type].input;
+            const value = input.value.trim();
+            
+            if (value === '') {
+                alert('请输入内容后再添加！');
+                return;
+            }
+            
+            // 添加到记录数组
+            records[type].push(value);
+            
+            // 保存到本地存储
+            localStorage.setItem(storageKeys[type], JSON.stringify(records[type]));
+            
+            // 重新渲染记录
+            renderRecords(type);
+            
+            // 清空输入框
+            input.value = '';
+            
+            // 显示成功消息
+            showSuccessMessage(type);
+        }
+        
+        // 设置原型卡片点击事件
+        function setupArchetypeCards() {
+            const archetypeCards = document.querySelectorAll('.archetype-card');
+            archetypeCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const archetypeKey = this.dataset.archetype;
+                    openArchetypeModal(archetypeKey);
+                });
+            });
+        }
+        
+        // 设置模态框功能
+        function setupModal() {
+            // 关闭模态框
+            elements.modal.closeBtn.addEventListener('click', closeModal);
+            elements.modal.cancelBtn.addEventListener('click', closeModal);
+            elements.modal.overlay.addEventListener('click', function(e) {
+                if (e.target === elements.modal.overlay) {
+                    closeModal();
+                }
+            });
+            
+            // ESC键关闭模态框
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && elements.modal.overlay.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+            
+            // 原型选择变化
+            elements.modal.archetypeSelect.addEventListener('change', function() {
+                if (this.value === 'other') {
+                    elements.modal.customArchetypeGroup.style.display = 'block';
+                    elements.modal.archetypeName.textContent = '创建自定义原型';
+                    elements.modal.archetypeDesc.textContent = '定义你自己的原型类型';
+                } else {
+                    elements.modal.customArchetypeGroup.style.display = 'none';
+                    const archetype = archetypeBaseData[this.value];
+                    elements.modal.archetypeName.textContent = `创建${archetype.name}记录`;
+                    elements.modal.archetypeDesc.textContent = archetype.description;
+                }
+            });
+            
+            // 表单提交
+            elements.modal.form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveArchetypeRecord();
+            });
+        }
+        
+        // 打开原型模态框
+        function openArchetypeModal(archetypeKey = null) {
+            // 重置表单
+            elements.modal.form.reset();
+            elements.modal.customArchetypeGroup.style.display = 'none';
+            
+            // 设置原型选择
+            if (archetypeKey) {
+                elements.modal.archetypeSelect.value = archetypeKey;
+                const archetype = archetypeBaseData[archetypeKey];
+                elements.modal.archetypeName.textContent = `创建${archetype.name}记录`;
+                elements.modal.archetypeDesc.textContent = archetype.description;
+            } else {
+                elements.modal.archetypeSelect.value = 'hero';
+                elements.modal.archetypeName.textContent = '创建原型记录';
+                elements.modal.archetypeDesc.textContent = '自定义原型的表达方式、积极和消极影响';
+            }
+            
+            // 重置编辑状态
+            isEditing = false;
+            currentEditId = null;
+            elements.modal.editRecordId.value = '';
+            elements.modal.saveBtn.innerHTML = '<i class="fas fa-save"></i> 保存记录';
+            
+            // 显示模态框
+            elements.modal.overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // 聚焦到第一个输入框
+            setTimeout(() => {
+                elements.modal.expressionInput.focus();
+            }, 300);
+        }
+        
+        // 编辑原型记录
+        function editArchetypeRecord(index) {
+            const record = records.archetypeRecords[index];
+            
+            // 填充表单
+            elements.modal.archetypeSelect.value = record.archetypeKey;
+            
+            if (record.archetypeKey === 'other') {
+                elements.modal.customArchetypeGroup.style.display = 'block';
+                elements.modal.customArchetypeInput.value = record.customName || '';
+                elements.modal.archetypeName.textContent = '编辑自定义原型';
+                elements.modal.archetypeDesc.textContent = '修改你的自定义原型';
+            } else {
+                elements.modal.customArchetypeGroup.style.display = 'none';
+                const archetype = archetypeBaseData[record.archetypeKey];
+                elements.modal.archetypeName.textContent = `编辑${archetype.name}记录`;
+                elements.modal.archetypeDesc.textContent = archetype.description;
+            }
+            
+            elements.modal.expressionInput.value = record.expression;
+            elements.modal.positiveInput.value = record.positive;
+            elements.modal.negativeInput.value = record.negative;
+            elements.modal.exampleInput.value = record.example || '';
+            elements.modal.tagsInput.value = record.tags ? record.tags.join(', ') : '';
+            
+            // 设置编辑状态
+            isEditing = true;
+            currentEditId = index;
+            elements.modal.editRecordId.value = index;
+            elements.modal.saveBtn.innerHTML = '<i class="fas fa-save"></i> 更新记录';
+            
+            // 显示模态框
+            elements.modal.overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 保存原型记录
+        function saveArchetypeRecord() {
+            // 获取表单数据
+            const archetypeKey = elements.modal.archetypeSelect.value;
+            const customName = elements.modal.customArchetypeInput.value.trim();
+            const expression = elements.modal.expressionInput.value.trim();
+            const positive = elements.modal.positiveInput.value.trim();
+            const negative = elements.modal.negativeInput.value.trim();
+            const example = elements.modal.exampleInput.value.trim();
+            const tags = elements.modal.tagsInput.value.split(',').map(tag => tag.trim()).filter(tag => tag);
+            
+            // 验证必填字段
+            if (!expression) {
+                alert('请填写"如何表达这个原型"！');
+                elements.modal.expressionInput.focus();
+                return;
+            }
+            
+            if (!positive) {
+                alert('请填写"积极影响"！');
+                elements.modal.positiveInput.focus();
+                return;
+            }
+            
+            if (!negative) {
+                alert('请填写"消极影响"！');
+                elements.modal.negativeInput.focus();
+                return;
+            }
+            
+            // 如果是自定义原型，需要名称
+            if (archetypeKey === 'other' && !customName) {
+                alert('请填写自定义原型名称！');
+                elements.modal.customArchetypeInput.focus();
+                return;
+            }
+            
+            // 创建记录对象
+            const record = {
+                archetypeKey: archetypeKey,
+                expression: expression,
+                positive: positive,
+                negative: negative,
+                example: example || null,
+                tags: tags.length > 0 ? tags : null,
+                date: new Date().toLocaleString()
+            };
+            
+            // 如果是自定义原型，添加自定义名称
+            if (archetypeKey === 'other') {
+                record.customName = customName;
+            }
+            
+            // 保存记录
+            if (isEditing && currentEditId !== null) {
+                // 更新现有记录
+                records.archetypeRecords[currentEditId] = record;
+            } else {
+                // 添加新记录
+                records.archetypeRecords.push(record);
+            }
+            
+            // 保存到本地存储
+            localStorage.setItem(storageKeys.archetypeRecords, JSON.stringify(records.archetypeRecords));
+            
+            // 重新渲染记录
+            renderRecords('archetypeRecords');
+            
+            // 更新原型计数
+            updateArchetypeCounts();
+            
+            // 关闭模态框
+            closeModal();
+            
+            // 显示成功消息
+            showSuccessMessage('archetypeRecords', isEditing ? '更新' : '添加');
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            elements.modal.overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 删除记录
+        function deleteRecord(type, index) {
+            if (confirm('确定要删除这条记录吗？此操作无法撤销。')) {
+                // 从数组中删除记录
+                records[type].splice(index, 1);
+                
+                // 保存到本地存储
+                localStorage.setItem(storageKeys[type], JSON.stringify(records[type]));
+                
+                // 重新渲染记录
+                renderRecords(type);
+                
+                // 如果是原型记录，更新计数
+                if (type === 'archetypeRecords') {
+                    updateArchetypeCounts();
+                }
+                
+                // 显示删除成功消息
+                showDeleteMessage();
+            }
+        }
+        
+        // 更新原型计数
+        function updateArchetypeCounts() {
+            // 重置所有计数
+            document.querySelectorAll('.archetype-count').forEach(el => {
+                el.textContent = '0';
+            });
+            
+            // 计算每个原型的记录数
+            records.archetypeRecords.forEach(record => {
+                const archetypeKey = record.archetypeKey;
+                const countEl = document.getElementById(`${archetypeKey}-count`);
+                if (countEl) {
+                    const currentCount = parseInt(countEl.textContent);
+                    countEl.textContent = currentCount + 1;
+                }
+            });
+        }
+        
+        // 设置示例数据（首次使用时）
+        function setupExampleData() {
+            if (!localStorage.getItem('collective_unconscious_initialized')) {
+                // 添加示例内在角色
+                records.innerCouncil.push('内在小孩 - 渴望无条件的爱和安全感');
+                records.innerCouncil.push('批评者 - 总是提醒我做得不够好');
+                records.innerCouncil.push('智者 - 在困难时提供智慧和洞察');
+                records.innerCouncil.push('勇士 - 帮助我面对挑战和困难');
+                
+                // 添加示例梦境记录
+                records.dreamRecords.push('梦见飞越城市 - 感觉自由，可能象征渴望脱离日常压力');
+                records.dreamRecords.push('梦见迷路在森林中 - 可能反映生活中的方向困惑');
+                
+                // 添加示例原型记录
+                records.archetypeRecords.push({
+                    archetypeKey: 'hero',
+                    expression: '主动承担具有挑战性的项目，制定计划并坚持执行，从失败中学习并不断改进。',
+                    positive: '增强自信心，获得成就感，发展解决问题的能力，赢得他人的尊重。',
+                    negative: '可能变得过于固执，忽视团队合作，承担过多压力导致 burnout。',
+                    example: '最近主动接手了一个困难的项目，虽然面临很多挑战，但我制定了详细的计划并坚持执行，最终成功完成。',
+                    tags: ['工作', '挑战', '成就感'],
+                    date: new Date().toLocaleString()
+                });
+                
+                records.archetypeRecords.push({
+                    archetypeKey: 'caregiver',
+                    expression: '主动关心朋友和家人的情绪状态，提供情感支持，帮助他人解决问题。',
+                    positive: '建立深厚的人际关系，获得情感满足，创造支持性的社交环境。',
+                    negative: '可能忽视自己的需求，过度付出导致精疲力尽，边界模糊。',
+                    example: '最近朋友遇到情感问题，我每周都花时间倾听她的感受，并提供建议和支持。',
+                    tags: ['人际关系', '情感支持', '同理心'],
+                    date: new Date(Date.now() - 86400000).toLocaleString() // 一天前
+                });
+                
+                records.archetypeRecords.push({
+                    archetypeKey: 'other',
+                    customName: '叛逆者',
+                    expression: '挑战不合理的规则和传统，坚持自己的价值观，不盲目跟随主流。',
+                    positive: '保持独立思考，促进创新和变革，坚持真实自我。',
+                    negative: '可能变得过于叛逆，难以合作，与社会脱节。',
+                    example: '在团队会议上，我挑战了一个我认为不合理的传统做法，并提出更有效的新方法。',
+                    tags: ['创新', '独立思考', '变革'],
+                    date: new Date(Date.now() - 172800000).toLocaleString() // 两天前
+                });
+                
+                // 添加示例象征物
+                records.symbolismRecords.push('橡树 - 象征力量、稳定和成长，提醒我扎根于自己的价值观');
+                records.symbolismRecords.push('河流 - 象征生命的流动和变化，提醒我顺其自然');
+                
+                // 保存所有数据
+                localStorage.setItem(storageKeys.innerCouncil, JSON.stringify(records.innerCouncil));
+                localStorage.setItem(storageKeys.dreamRecords, JSON.stringify(records.dreamRecords));
+                localStorage.setItem(storageKeys.archetypeRecords, JSON.stringify(records.archetypeRecords));
+                localStorage.setItem(storageKeys.symbolismRecords, JSON.stringify(records.symbolismRecords));
+                
+                // 标记为已初始化
+                localStorage.setItem('collective_unconscious_initialized', 'true');
+                
+                // 重新渲染
+                renderAllRecords();
+                updateArchetypeCounts();
+            }
+        }
+        
+        // 显示成功消息
+        function showSuccessMessage(type, action = '添加') {
+            const messages = {
+                innerCouncil: '内在角色已添加到议会！',
+                dreamRecords: '梦境记录已保存！',
+                archetypeRecords: `${action}成功！`,
+                symbolismRecords: '个人象征物已创建！'
+            };
+            
+            // 创建临时提示
+            const message = messages[type];
+            showNotification(message, 'success');
+        }
+        
+        // 显示删除成功消息
+        function showDeleteMessage() {
+            showNotification('记录已删除！', 'warning');
+        }
+        
+        // 显示通知
+        function showNotification(message, type) {
+            // 创建临时提示
+            const alert = document.createElement('div');
+            alert.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success)' : 'var(--warning)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                z-index: 1000;
+                animation: fadeInOut 3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // 3秒后移除提示
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+        
+        // 添加CSS动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; transform: translateY(-20px); }
+                15% { opacity: 1; transform: translateY(0); }
+                85% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

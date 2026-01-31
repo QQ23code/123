@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非物质遗产模拟器 | 构建你的精神遗产</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8b5a2b;
+            --secondary-color: #d4a76a;
+            --accent-color: #e8d0b3;
+            --light-color: #f8f1e5;
+            --dark-color: #3c2f2f;
+            --text-color: #5d4037;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            background: linear-gradient(135deg, var(--light-color) 0%, #f5ebdc 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--secondary-color), transparent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+        }
+
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .steps-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .steps-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+        }
+
+        .step-description {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        textarea, select, input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        textarea:focus, select:focus, input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(212, 167, 106, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option, .checkbox-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option input, .checkbox-option input {
+            display: none;
+        }
+
+        .radio-option label, .checkbox-option label {
+            display: block;
+            padding: 12px 15px;
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: normal;
+        }
+
+        .radio-option input:checked + label,
+        .checkbox-option input:checked + label {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-prev {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+
+        .btn-next, .btn-generate {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-prev:hover {
+            background-color: #d8c1a0;
+        }
+
+        .btn-next:hover, .btn-generate:hover {
+            background-color: #6b4620;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .preview-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 450px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .heritage-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--accent-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .motto {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+            background-color: rgba(248, 241, 229, 0.5);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .symbol-image {
+            width: 150px;
+            height: 150px;
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            border: 5px solid var(--accent-color);
+            font-size: 3.5rem;
+            color: var(--primary-color);
+        }
+
+        .heritage-description {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--accent-color);
+            font-size: 1rem;
+        }
+
+        .steps-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 10px;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .step-dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .final-step {
+            text-align: center;
+        }
+
+        .download-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            margin-top: 1.5rem;
+        }
+
+        .download-btn:hover {
+            background-color: #c9974a;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--accent-color);
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .steps-container, .preview-container {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>非物质遗产模拟器</h1>
+            <p class="subtitle">在这个快节奏的世界中，有些东西比物质财富更值得传承。花几分钟时间，思考并构建一份属于你的非物质遗产——那种你想通过生活传递给世界的感觉、观点或品质。</p>
+        </header>
+
+        <div class="app-container">
+            <div class="steps-container">
+                <!-- 步骤1：选择遗产类型 -->
+                <div class="step active" id="step1">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h2 class="step-title">选择你的遗产类型</h2>
+                    </div>
+                    <p class="step-description">首先，选择你希望传承的非物质遗产类型。这可以是一种感觉、一个核心观点，或一种人生品质。</p>
+                    
+                    <div class="form-group">
+                        <label>你想传递的是什么？</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="type-feeling" name="heritageType" value="感觉" checked>
+                                <label for="type-feeling">一种感觉</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="type-perspective" name="heritageType" value="观点">
+                                <label for="type-perspective">一个观点</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="type-quality" name="heritageType" value="品质">
+                                <label for="type-quality">一种品质</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="heritageFocus">具体描述你的遗产</label>
+                        <input type="text" id="heritageFocus" placeholder="例如：温暖、乐观、坚韧、尊重自然...">
+                    </div>
+                    
+                    <div class="buttons-container">
+                        <button class="btn btn-prev" disabled>上一步</button>
+                        <button class="btn btn-next" data-next="step2">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 步骤2：定义遗产内涵 -->
+                <div class="step" id="step2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h2 class="step-title">定义遗产内涵</h2>
+                    </div>
+                    <p class="step-description">现在，详细描述这份遗产的内涵。它对你意味着什么？你希望它如何影响他人？</p>
+                    
+                    <div class="form-group">
+                        <label for="heritageMeaning">这份遗产的核心意义</label>
+                        <textarea id="heritageMeaning" placeholder="描述这份遗产对你和他人的意义..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>你希望如何传递这份遗产？</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="method-daily" name="transmissionMethod" value="日常生活" checked>
+                                <label for="method-daily">日常生活</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="method-teach" name="transmissionMethod" value="言传身教">
+                                <label for="method-teach">言传身教</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="method-work" name="transmissionMethod" value="工作成果">
+                                <label for="method-work">工作成果</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="method-creation" name="transmissionMethod" value="艺术创作">
+                                <label for="method-creation">艺术创作</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="buttons-container">
+                        <button class="btn btn-prev" data-prev="step1">上一步</button>
+                        <button class="btn btn-next" data-next="step3">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 步骤3：选择表达方式 -->
+                <div class="step" id="step3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h2 class="step-title">选择表达方式</h2>
+                    </div>
+                    <p class="step-description">选择如何表达你的非物质遗产。你可以创作一句箴言，或选择一个象征性图像来代表它。</p>
+                    
+                    <div class="form-group">
+                        <label>表达方式</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="expression-motto" name="expressionType" value="motto" checked>
+                                <label for="expression-motto">一句箴言</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="expression-symbol" name="expressionType" value="symbol">
+                                <label for="expression-symbol">象征图像</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="motto-section">
+                        <label for="mottoInput">创作你的箴言</label>
+                        <textarea id="mottoInput" placeholder="例如：在平凡中发现不平凡，在困境中保持希望..."></textarea>
+                        <p style="font-size:0.9rem; color:#666; margin-top:5px;">箴言应当简洁、有力，能够概括你的非物质遗产精髓。</p>
+                    </div>
+                    
+                    <div class="form-group" id="symbol-section" style="display:none;">
+                        <label for="symbolSelect">选择象征图像</label>
+                        <select id="symbolSelect">
+                            <option value="tree">🌳 大树 - 代表成长与根基</option>
+                            <option value="light">🕯️ 烛光 - 代表希望与指引</option>
+                            <option value="wave">🌊 海浪 - 代表适应与力量</option>
+                            <option value="bird">🕊️ 飞鸟 - 代表自由与探索</option>
+                            <option value="bridge">🌉 桥梁 - 代表连接与沟通</option>
+                            <option value="seed">🌱 种子 - 代表潜力与新生</option>
+                            <option value="mountain">⛰️ 山峰 - 代表坚持与高度</option>
+                            <option value="heart">❤️ 爱心 - 代表关爱与同理</option>
+                        </select>
+                        
+                        <div style="margin-top: 1rem;">
+                            <label for="symbolMeaning">图像意义解释</label>
+                            <textarea id="symbolMeaning" placeholder="解释为什么选择这个图像代表你的非物质遗产..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="buttons-container">
+                        <button class="btn btn-prev" data-prev="step2">上一步</button>
+                        <button class="btn btn-next" data-next="step4">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 步骤4：生成遗产卡片 -->
+                <div class="step" id="step4">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <h2 class="step-title">完成你的非物质遗产</h2>
+                    </div>
+                    
+                    <div class="final-step">
+                        <p class="step-description">你的非物质遗产已经构建完成！下方是生成的遗产卡片，包含了你的思考与表达。你可以保存或分享这份独特的精神遗产。</p>
+                        
+                        <div class="form-group">
+                            <label for="heritageName">为你的遗产命名</label>
+                            <input type="text" id="heritageName" placeholder="例如：乐观精神、坚韧力量、自然之爱...">
+                        </div>
+                        
+                        <div class="buttons-container">
+                            <button class="btn btn-prev" data-prev="step3">上一步</button>
+                            <button class="btn btn-generate" id="generateBtn">生成遗产卡片</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤指示器 -->
+                <div class="steps-indicator">
+                    <div class="step-dot active" data-step="step1"></div>
+                    <div class="step-dot" data-step="step2"></div>
+                    <div class="step-dot" data-step="step3"></div>
+                    <div class="step-dot" data-step="step4"></div>
+                </div>
+            </div>
+
+            <!-- 预览区域 -->
+            <div class="preview-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title" id="preview-title">非物质遗产卡片</h3>
+                        <p class="card-subtitle">你的精神传承</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="heritage-type" id="preview-type">感觉</div>
+                        <h4 id="preview-focus">等待生成...</h4>
+                        
+                        <div id="preview-motto" class="motto">
+                            你的箴言将显示在这里
+                        </div>
+                        
+                        <div id="preview-symbol" class="symbol-image" style="display:none;">
+                            🌳
+                        </div>
+                        
+                        <div id="preview-symbol-meaning" style="display:none; text-align:center; font-style:italic; margin-top:10px;">
+                            象征意义解释
+                        </div>
+                        
+                        <div class="heritage-description">
+                            <p><strong>遗产内涵：</strong><span id="preview-meaning">等待生成...</span></p>
+                            <p><strong>传递方式：</strong><span id="preview-methods">等待生成...</span></p>
+                            <p><strong>创建者：</strong><span id="preview-creator">你</span></p>
+                            <p><strong>创建日期：</strong><span id="preview-date">今天</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn download-btn" id="downloadBtn" style="display:none;">
+                    <i class="fas fa-download"></i> 保存遗产卡片
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>非物质遗产模拟器 | 每个人的精神遗产都值得被看见和传承</p>
+            <p>© 2023 精神遗产项目 | 本工具仅供反思与启发之用</p>
+        </footer>
+    </div>
+
+    <script>
+        // 步骤切换逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.step');
+            const stepDots = document.querySelectorAll('.step-dot');
+            const nextButtons = document.querySelectorAll('.btn-next');
+            const prevButtons = document.querySelectorAll('.btn-prev');
+            const generateBtn = document.getElementById('generateBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const expressionTypeRadios = document.querySelectorAll('input[name="expressionType"]');
+            const mottoSection = document.getElementById('motto-section');
+            const symbolSection = document.getElementById('symbol-section');
+            const previewMotto = document.getElementById('preview-motto');
+            const previewSymbol = document.getElementById('preview-symbol');
+            const previewSymbolMeaning = document.getElementById('preview-symbol-meaning');
+            
+            let currentStep = 'step1';
+            
+            // 初始化日期
+            document.getElementById('preview-date').textContent = new Date().toLocaleDateString('zh-CN');
+            
+            // 表达方式切换
+            expressionTypeRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'motto') {
+                        mottoSection.style.display = 'block';
+                        symbolSection.style.display = 'none';
+                        previewMotto.style.display = 'block';
+                        previewSymbol.style.display = 'none';
+                        previewSymbolMeaning.style.display = 'none';
+                    } else {
+                        mottoSection.style.display = 'none';
+                        symbolSection.style.display = 'block';
+                        previewMotto.style.display = 'none';
+                        previewSymbol.style.display = 'flex';
+                        previewSymbolMeaning.style.display = 'block';
+                        updateSymbolPreview();
+                    }
+                    updatePreview();
+                });
+            });
+            
+            // 符号选择变化时更新预览
+            document.getElementById('symbolSelect').addEventListener('change', updateSymbolPreview);
+            document.getElementById('symbolMeaning').addEventListener('input', updateSymbolPreview);
+            
+            function updateSymbolPreview() {
+                const symbolSelect = document.getElementById('symbolSelect');
+                const selectedOption = symbolSelect.options[symbolSelect.selectedIndex];
+                const symbolText = selectedOption.text.split(' ')[0]; // 获取表情符号
+                const symbolName = selectedOption.text.split('- ')[1]; // 获取符号名称
+                
+                document.getElementById('preview-symbol').innerHTML = symbolText;
+                document.getElementById('preview-symbol-meaning').textContent = 
+                    document.getElementById('symbolMeaning').value || `${symbolName}：代表你的非物质遗产`;
+            }
+            
+            // 下一步按钮点击事件
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextStep = this.getAttribute('data-next');
+                    switchStep(nextStep);
+                });
+            });
+            
+            // 上一步按钮点击事件
+            prevButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.hasAttribute('data-prev')) {
+                        const prevStep = this.getAttribute('data-prev');
+                        switchStep(prevStep);
+                    }
+                });
+            });
+            
+            // 步骤指示器点击事件
+            stepDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const step = this.getAttribute('data-step');
+                    switchStep(step);
+                });
+            });
+            
+            // 切换步骤函数
+            function switchStep(stepId) {
+                // 隐藏当前步骤
+                document.getElementById(currentStep).classList.remove('active');
+                document.querySelector(`.step-dot[data-step="${currentStep}"]`).classList.remove('active');
+                
+                // 显示目标步骤
+                document.getElementById(stepId).classList.add('active');
+                document.querySelector(`.step-dot[data-step="${stepId}"]`).classList.add('active');
+                
+                // 更新当前步骤
+                currentStep = stepId;
+                
+                // 更新预览
+                updatePreview();
+                
+                // 如果是最后一步，显示下载按钮
+                if (stepId === 'step4') {
+                    downloadBtn.style.display = 'block';
+                } else {
+                    downloadBtn.style.display = 'none';
+                }
+            }
+            
+            // 更新预览函数
+            function updatePreview() {
+                // 获取遗产类型
+                const heritageType = document.querySelector('input[name="heritageType"]:checked').value;
+                document.getElementById('preview-type').textContent = heritageType;
+                
+                // 获取遗产焦点
+                const heritageFocus = document.getElementById('heritageFocus').value || '待定义';
+                document.getElementById('preview-focus').textContent = heritageFocus;
+                
+                // 获取遗产内涵
+                const heritageMeaning = document.getElementById('heritageMeaning').value || '待完善';
+                document.getElementById('preview-meaning').textContent = heritageMeaning.length > 100 ? 
+                    heritageMeaning.substring(0, 100) + '...' : heritageMeaning;
+                
+                // 获取传递方式
+                const transmissionMethods = Array.from(document.querySelectorAll('input[name="transmissionMethod"]:checked'))
+                    .map(cb => cb.value).join('、') || '待选择';
+                document.getElementById('preview-methods').textContent = transmissionMethods;
+                
+                // 获取遗产名称
+                const heritageName = document.getElementById('heritageName').value;
+                if (heritageName) {
+                    document.getElementById('preview-title').textContent = heritageName;
+                }
+                
+                // 更新箴言或符号
+                if (document.getElementById('expression-motto').checked) {
+                    const motto = document.getElementById('mottoInput').value || '你的箴言将显示在这里';
+                    document.getElementById('preview-motto').textContent = motto;
+                } else {
+                    updateSymbolPreview();
+                }
+            }
+            
+            // 为所有输入框添加输入事件监听
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', updatePreview);
+                input.addEventListener('change', updatePreview);
+            });
+            
+            // 生成按钮点击事件
+            generateBtn.addEventListener('click', function() {
+                updatePreview();
+                
+                // 如果遗产名称为空，使用焦点作为名称
+                const heritageName = document.getElementById('heritageName').value;
+                const heritageFocus = document.getElementById('heritageFocus').value;
+                
+                if (!heritageName && heritageFocus) {
+                    document.getElementById('heritageName').value = `${heritageFocus}传承`;
+                    document.getElementById('preview-title').textContent = `${heritageFocus}传承`;
+                }
+                
+                // 显示成功消息
+                this.innerHTML = '<i class="fas fa-check"></i> 已生成！';
+                this.style.backgroundColor = '#4caf50';
+                
+                setTimeout(() => {
+                    this.innerHTML = '生成遗产卡片';
+                    this.style.backgroundColor = '';
+                }, 2000);
+                
+                // 滚动到预览区域
+                document.querySelector('.preview-container').scrollIntoView({behavior: 'smooth'});
+            });
+            
+            // 下载按钮点击事件
+            downloadBtn.addEventListener('click', function() {
+                // 创建虚拟卡片用于下载
+                const card = document.querySelector('.card');
+                const cardClone = card.cloneNode(true);
+                
+                // 添加下载样式
+                cardClone.style.transform = 'none';
+                cardClone.style.boxShadow = 'none';
+                cardClone.style.border = '1px solid #ddd';
+                
+                // 创建下载内容
+                const downloadContent = `
+                    非物质遗产卡片
+                    ====================
+                    
+                    遗产名称：${document.getElementById('preview-title').textContent}
+                    遗产类型：${document.getElementById('preview-type').textContent}
+                    核心内容：${document.getElementById('preview-focus').textContent}
+                    
+                    ${document.getElementById('expression-motto').checked ? 
+                      `箴言：${document.getElementById('preview-motto').textContent}` : 
+                      `象征：${document.getElementById('symbolSelect').options[document.getElementById('symbolSelect').selectedIndex].text.split('- ')[1]}`}
+                    
+                    遗产内涵：${document.getElementById('heritageMeaning').value || '未提供'}
+                    传递方式：${Array.from(document.querySelectorAll('input[name="transmissionMethod"]:checked')).map(cb => cb.value).join('、')}
+                    
+                    创建者：你
+                    创建日期：${new Date().toLocaleDateString('zh-CN')}
+                    
+                    ---
+                    使用非物质遗产模拟器创建
+                    每个人的精神遗产都值得被看见和传承
+                `;
+                
+                // 创建下载链接
+                const blob = new Blob([downloadContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `非物质遗产_${document.getElementById('preview-title').textContent || '我的精神传承'}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // 显示下载成功消息
+                this.innerHTML = '<i class="fas fa-check"></i> 已下载！';
+                this.style.backgroundColor = '#4caf50';
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-download"></i> 保存遗产卡片';
+                    this.style.backgroundColor = '';
+                }, 2000);
+            });
+            
+            // 初始化预览
+            updatePreview();
+            
+            // 添加示例箴言
+            const mottoExamples = [
+                "在平凡中发现不平凡，在困境中保持希望",
+                "温柔待人，坚韧待己，与世界和解",
+                "每一份微小的善意都能让世界更美好",
+                "尊重自然，敬畏生命，与万物共成长",
+                "保持好奇，终身学习，永远探索未知"
+            ];
+            
+            // 随机选择一个示例箴言
+            document.getElementById('mottoInput').placeholder = mottoExamples[Math.floor(Math.random() * mottoExamples.length)];
+        });
+    </script>
+</body>
+</html>

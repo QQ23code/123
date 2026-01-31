@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>困境转换视角镜：50个认知重评角度</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7f7;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 95%;
+            margin: 0 auto;
+        }
+        
+        /* 顶部区域 */
+        .header {
+            background: linear-gradient(135deg, #112d4e 0%, #3f72af 100%);
+            color: white;
+            padding: 70px 20px 50px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23dbe2ef' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #dbe2ef;
+            border-radius: 2px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #dbe2ef;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #a8c3e8;
+            margin-top: 5px;
+        }
+        
+        /* 引言部分 */
+        .intro {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid #3f72af;
+        }
+        
+        .intro h2 {
+            color: #112d4e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .intro h2 i {
+            margin-right: 15px;
+            color: #3f72af;
+        }
+        
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .intro-text {
+            flex: 1;
+        }
+        
+        .intro-image {
+            flex: 0 0 250px;
+            text-align: center;
+        }
+        
+        .intro-image i {
+            font-size: 8rem;
+            color: #3f72af;
+            opacity: 0.8;
+        }
+        
+        /* 分类导航 */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .category-btn {
+            padding: 15px 30px;
+            background-color: white;
+            border: 2px solid #dbe2ef;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #3f72af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-btn:hover {
+            background-color: #f0f4ff;
+            transform: translateY(-5px);
+        }
+        
+        .category-btn.active {
+            background-color: #3f72af;
+            color: white;
+            border-color: #3f72af;
+        }
+        
+        /* 视角卡片区域 */
+        .perspectives-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .perspective-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid #3f72af;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .perspective-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            padding: 25px 25px 15px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: #dbe2ef;
+            color: #112d4e;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: #112d4e;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .card-body {
+            padding: 20px 25px;
+            flex-grow: 1;
+        }
+        
+        .problem-section, .reframe-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .problem-section .section-title {
+            color: #f67280;
+        }
+        
+        .reframe-section .section-title {
+            color: #4caF87;
+        }
+        
+        .problem-text, .reframe-text {
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        .problem-text {
+            background-color: #fff5f5;
+            border-left: 4px solid #f67280;
+        }
+        
+        .reframe-text {
+            background-color: #f0fff8;
+            border-left: 4px solid #4caF87;
+        }
+        
+        .card-footer {
+            padding: 15px 25px 25px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .save-btn {
+            background-color: #e8f4ff;
+            color: #3f72af;
+        }
+        
+        .save-btn:hover {
+            background-color: #d4e9ff;
+        }
+        
+        .share-btn {
+            background-color: #f0f0f0;
+            color: #666;
+        }
+        
+        .share-btn:hover {
+            background-color: #e5e5e5;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag {
+            padding: 4px 10px;
+            background-color: #f0f4ff;
+            color: #3f72af;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* 搜索和过滤 */
+        .search-filter {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #dbe2ef;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #3f72af;
+            box-shadow: 0 0 0 3px rgba(63, 114, 175, 0.1);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: #f0f4ff;
+            border: none;
+            border-radius: 8px;
+            color: #3f72af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-btn.active {
+            background-color: #3f72af;
+            color: white;
+        }
+        
+        /* 工具区域 */
+        .tools-section {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tools-section h2 {
+            color: #112d4e;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .tool-card {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid #3f72af;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tool-icon {
+            font-size: 3.5rem;
+            color: #3f72af;
+            margin-bottom: 20px;
+        }
+        
+        .tool-title {
+            font-size: 1.5rem;
+            color: #112d4e;
+            margin-bottom: 15px;
+        }
+        
+        .tool-desc {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .tool-btn {
+            padding: 12px 25px;
+            background-color: #3f72af;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tool-btn:hover {
+            background-color: #2a5a9c;
+            transform: translateY(-3px);
+        }
+        
+        /* 随机视角生成器 */
+        .random-generator {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .random-generator h2 {
+            color: #112d4e;
+            margin-bottom: 20px;
+        }
+        
+        .generator-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .random-perspective {
+            background-color: #f0f4ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .random-perspective p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #112d4e;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .generate-btn {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #3f72af 0%, #112d4e 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(63, 114, 175, 0.3);
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(63, 114, 175, 0.4);
+        }
+        
+        /* 底部区域 */
+        .footer {
+            background-color: #112d4e;
+            color: #dbe2ef;
+            padding: 50px 20px;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .footer p {
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: #dbe2ef;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .copyright {
+            color: #8fa3c9;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .perspectives-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .intro-content {
+                flex-direction: column;
+            }
+            
+            .intro-image {
+                margin-top: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .perspectives-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tools-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-sync-alt"></i> 困境转换视角镜</h1>
+            <p>50个精心设计的认知重评角度，帮助你在面临挑战时转换视角，从问题中寻找可能性或学习点。</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">50</div>
+                    <div class="stat-label">重评角度</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">主题分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">10+</div>
+                    <div class="stat-label">实用工具</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">∞</div>
+                    <div class="stat-label">可能性</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2><i class="fas fa-lightbulb"></i> 什么是认知重评？</h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>认知重评是一种情绪调节策略，通过改变对情绪事件的理解，重新解释事件的意义，从而改变情绪体验。</p>
+                    <p>当我们面临困境时，常常陷入单一的负面视角。认知重评帮助我们切换视角，从问题中发现机会，从挫折中看到成长，从限制中找到可能性。</p>
+                    <p>本指南提供了50个精心设计的认知重评角度，涵盖工作、关系、健康、财务、成长和挫折六大领域，帮助你培养更灵活、更富建设性的思维方式。</p>
+                </div>
+                <div class="intro-image">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-filter">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="搜索重评角度 (如：工作、失败、关系...)">
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn" data-filter="favorite">
+                    <i class="fas fa-star"></i> 收藏
+                </button>
+                <button class="filter-btn" data-filter="recent">
+                    <i class="fas fa-history"></i> 最近查看
+                </button>
+                <button class="filter-btn" data-filter="popular">
+                    <i class="fas fa-fire"></i> 最受欢迎
+                </button>
+            </div>
+        </div>
+        
+        <div class="category-nav" id="categoryNav">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-globe"></i> 全部视角 (50)
+            </button>
+            <button class="category-btn" data-category="work">
+                <i class="fas fa-briefcase"></i> 工作与事业 (15)
+            </button>
+            <button class="category-btn" data-category="relationship">
+                <i class="fas fa-users"></i> 人际关系 (10)
+            </button>
+            <button class="category-btn" data-category="health">
+                <i class="fas fa-heartbeat"></i> 健康与身心 (8)
+            </button>
+            <button class="category-btn" data-category="finance">
+                <i class="fas fa-coins"></i> 财务与物质 (7)
+            </button>
+            <button class="category-btn" data-category="growth">
+                <i class="fas fa-seedling"></i> 个人成长 (5)
+            </button>
+            <button class="category-btn" data-category="failure">
+                <i class="fas fa-exclamation-triangle"></i> 失败与挫折 (5)
+            </button>
+        </div>
+        
+        <div class="perspectives-container" id="perspectivesContainer">
+            <!-- 视角卡片将通过JavaScript动态生成 -->
+        </div>
+        
+        <div class="tools-section">
+            <h2><i class="fas fa-tools"></i> 认知重评实用工具</h2>
+            <div class="tools-container">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3 class="tool-title">问题重构练习</h3>
+                    <p class="tool-desc">通过系统性的提问，将问题重新定义为机会或学习挑战。包含10个引导性问题，帮助你打破思维定势。</p>
+                    <button class="tool-btn" id="problemReframeBtn">
+                        <i class="fas fa-play-circle"></i> 开始练习
+                    </button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="tool-title">时间视角转换</h3>
+                    <p class="tool-desc">学习从不同时间维度（一周、一个月、一年后）看待当前困境，获得更平衡的视角。</p>
+                    <button class="tool-btn" id="timePerspectiveBtn">
+                        <i class="fas fa-clock"></i> 尝试工具
+                    </button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="tool-title">利弊分析矩阵</h3>
+                    <p class="tool-desc">通过分析当前困境的利弊，发现隐藏的机会和可能被忽视的积极方面。</p>
+                    <button class="tool-btn" id="prosConsBtn">
+                        <i class="fas fa-chart-bar"></i> 开始分析
+                    </button>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="tool-title">多角度审视</h3>
+                    <p class="tool-desc">从自己、他人、旁观者、未来自我等多个角度审视问题，获得更全面的理解。</p>
+                    <button class="tool-btn" id="multiPerspectiveBtn">
+                        <i class="fas fa-eye"></i> 多角度审视
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="random-generator">
+            <h2><i class="fas fa-random"></i> 随机视角生成器</h2>
+            <div class="generator-content">
+                <div class="random-perspective" id="randomPerspective">
+                    <p>点击下方按钮，获取一个随机的认知重评视角。</p>
+                </div>
+                <button class="generate-btn" id="generateRandomBtn">
+                    <i class="fas fa-redo"></i> 生成新视角
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="footer-content">
+            <h3>困境转换视角镜</h3>
+            <p>本资源旨在帮助你在面临挑战时，培养更灵活、更有建设性的思维方式。记住，视角的转换不会改变事实，但会改变你与事实的关系。</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link"><i class="fas fa-book"></i> 关于认知重评</a>
+                <a href="#" class="footer-link"><i class="fas fa-download"></i> 下载PDF版本</a>
+                <a href="#" class="footer-link"><i class="fas fa-share-alt"></i> 分享给朋友</a>
+                <a href="#" class="footer-link"><i class="fas fa-envelope"></i> 反馈建议</a>
+            </div>
+            <div class="copyright">
+                <p>© 2023 认知重评指南 | 设计：心理健康促进实验室</p>
+                <p>免责声明：本资源不替代专业心理咨询。如需专业帮助，请咨询心理健康专家。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 50个认知重评数据
+        const perspectives = [
+            // 工作与事业 (15个)
+            {
+                id: 1,
+                category: "work",
+                title: "项目被取消或失败",
+                problem: "我投入了这么多时间和精力，现在全都白费了。我的能力受到了质疑，职业生涯可能受到影响。",
+                reframe: "这次经历为我提供了宝贵的复盘机会。我可以分析失败原因，积累经验，这些教训在未来的项目中会成为我的竞争优势。",
+                tags: ["项目管理", "职业发展", "学习机会"],
+                views: 1245,
+                saved: false
+            },
+            {
+                id: 2,
+                category: "work",
+                title: "没有得到期待的晋升",
+                problem: "我不被重视，能力得不到认可。比我资历浅的人都升职了，我可能永远无法实现职业目标。",
+                reframe: "这给了我一个客观评估自己能力的机会。我可以与领导沟通，了解需要提升的领域，并制定明确的成长计划。晋升延迟可能是为了更好地准备我承担更大责任。",
+                tags: ["职业发展", "自我提升", "沟通机会"],
+                views: 987,
+                saved: false
+            },
+            {
+                id: 3,
+                category: "work",
+                title: "工作与生活失去平衡",
+                problem: "我被工作淹没，没有个人生活。我无法满足所有要求，正在失去对生活的掌控。",
+                reframe: "这种情况是一个明确的信号，提示我需要重新评估优先事项和界限。我可以借此机会学习更有效的委托、沟通和时间管理技能，这些将在整个职业生涯中受益。",
+                tags: ["时间管理", "界限设置", "自我照顾"],
+                views: 1543,
+                saved: false
+            },
+            {
+                id: 4,
+                category: "work",
+                title: "对当前工作失去热情",
+                problem: "每天上班都是一种煎熬，我的工作毫无意义。我浪费了自己的才能，陷入职业倦怠。",
+                reframe: "这种感受提示我需要重新连接工作的意义，或探索新的可能性。我可以利用这段时间发展新技能，为职业转变做准备。许多成功人士都经历过职业迷茫期。",
+                tags: ["职业转型", "意义追寻", "技能发展"],
+                views: 876,
+                saved: false
+            },
+            {
+                id: 5,
+                category: "work",
+                title: "与同事或上司关系紧张",
+                problem: "工作环境变得有毒，我每天都感到压力。这种关系可能无法修复，影响我的职业发展。",
+                reframe: "人际关系挑战是发展沟通和冲突解决技能的绝佳机会。我可以学习如何在困难环境中保持专业性，这些技能在任何职业中都有价值。",
+                tags: ["职场关系", "沟通技能", "情商发展"],
+                views: 1123,
+                saved: false
+            },
+            {
+                id: 6,
+                category: "work",
+                title: "被分配到不喜欢的任务",
+                problem: "我被困在无聊、无意义的工作中。这是在浪费我的时间和才能，对我的职业发展没有帮助。",
+                reframe: "即使是不喜欢的任务也提供了学习机会。我可以练习专注力、发现任务的隐藏价值，或借此展示自己的可靠性和适应性，为争取更有趣的任务打下基础。",
+                tags: ["适应性", "专注力", "可靠性"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 7,
+                category: "work",
+                title: "感到职业发展停滞",
+                problem: "我的职业生涯陷入平台期，看不到进步的空间。我可能已经达到了自己的能力极限。",
+                reframe: "平台期是整合所学、深化专业知识的理想时期。我可以利用这段时间横向发展技能、建立人脉，或探索副业和兴趣，为下一个突破做准备。",
+                tags: ["职业整合", "技能拓展", "人脉建立"],
+                views: 789,
+                saved: false
+            },
+            {
+                id: 8,
+                category: "work",
+                title: "面临工作自动化威胁",
+                problem: "我的工作可能被AI或自动化取代。我的技能即将过时，未来充满不确定性。",
+                reframe: "自动化威胁是发展未来技能的催化剂。我可以专注于发展AI无法轻易替代的人类技能，如创造力、同理心和复杂问题解决能力。",
+                tags: ["未来技能", "适应性", "创新思维"],
+                views: 1345,
+                saved: false
+            },
+            {
+                id: 9,
+                category: "work",
+                title: "工作表现受到批评",
+                problem: "我的能力受到质疑，感到尴尬和挫败。这可能会影响我的职业声誉和自信心。",
+                reframe: "建设性批评是个人成长的宝贵礼物。它提供了具体的改进方向，帮助我避免更大的错误。成功人士都善于接受并利用反馈来提升自己。",
+                tags: ["反馈接受", "成长心态", "自我改进"],
+                views: 543,
+                saved: false
+            },
+            {
+                id: 10,
+                category: "work",
+                title: "感到被同事超越",
+                problem: "同事进步更快，获得更多认可。我感到落后，可能永远赶不上他们。",
+                reframe: "他人的成功可以成为我的灵感和学习资源。我可以观察他们的策略，建立合作关系，而不是视之为竞争。每个人都有独特的成长节奏。",
+                tags: ["合作思维", "学习心态", "个人节奏"],
+                views: 432,
+                saved: false
+            },
+            {
+                id: 11,
+                category: "work",
+                title: "必须学习困难的新技能",
+                problem: "新技能太难掌握，我可能会失败。我没有足够的时间或能力学习，感到压力和焦虑。",
+                reframe: "学习困难是大脑成长的机会。每一次挑战都在建立新的神经连接。掌握困难技能后的成就感会增强我的自信心和学习能力。",
+                tags: ["学习能力", "神经可塑性", "成长挑战"],
+                views: 765,
+                saved: false
+            },
+            {
+                id: 12,
+                category: "work",
+                title: "被迫改变职业方向",
+                problem: "我被抛出了舒适区，失去了稳定性和安全感。我没有新领域所需的技能和经验。",
+                reframe: "职业转变是重塑自我、发现新激情的机会。许多人在被迫改变后发现更适合自己的道路。这可以是职业生涯的第二次春天。",
+                tags: ["职业重塑", "适应性", "新机会"],
+                views: 987,
+                saved: false
+            },
+            {
+                id: 13,
+                category: "work",
+                title: "工作成果未被充分认可",
+                problem: "我的贡献被忽视，努力得不到应有的认可。我感到不被重视，工作动力下降。",
+                reframe: "这提醒我发展内在动机的重要性。真正的满足感来自工作本身的质量和我的个人成长，而不仅仅是外部认可。我也可以学习更好地展示自己的工作成果。",
+                tags: ["内在动机", "自我认可", "成果展示"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 14,
+                category: "work",
+                title: "面临裁员或失业风险",
+                problem: "我失去了收入来源和职业身份。未来充满不确定性，我感到恐惧和无助。",
+                reframe: "失业可以是职业反思和重启的机会。我可以利用这段时间探索新方向、发展新技能，或追求长期被搁置的梦想。许多成功的事业始于意外的失业。",
+                tags: ["职业重启", "机会探索", "技能发展"],
+                views: 1243,
+                saved: false
+            },
+            {
+                id: 15,
+                category: "work",
+                title: "创业初期遇到重重困难",
+                problem: "创业比想象中困难得多，我可能没有成功所需的条件。我在浪费时间和资源。",
+                reframe: "创业初期的困难是筛选过程，帮助我建立韧性和解决问题的能力。大多数成功企业都经历过艰难的开始，这些挑战正在塑造我成为真正的企业家。",
+                tags: ["创业韧性", "问题解决", "企业家精神"],
+                views: 876,
+                saved: false
+            },
+            
+            // 人际关系 (10个)
+            {
+                id: 16,
+                category: "relationship",
+                title: "与重要的人发生冲突",
+                problem: "我们的关系出现了裂痕，可能无法修复。我感到被误解和伤害，这段关系可能要结束了。",
+                reframe: "冲突是关系深化的机会。通过坦诚沟通，我们可以更好地了解彼此的需求和边界。解决冲突的过程可以增强关系的韧性和深度。",
+                tags: ["沟通", "关系建设", "情感智慧"],
+                views: 1543,
+                saved: false
+            },
+            {
+                id: 17,
+                category: "relationship",
+                title: "感到孤独或被孤立",
+                problem: "没有人理解我，我无法融入任何圈子。我会一直这样孤独下去，无法建立有意义的关系。",
+                reframe: "孤独感提醒我需要更主动地连接他人，也给了我自我反思和成长的空间。我可以利用这段时间培养自我陪伴的能力，这将使我未来的关系更健康。",
+                tags: ["自我连接", "社交技能", "自我反思"],
+                views: 987,
+                saved: false
+            },
+            {
+                id: 18,
+                category: "relationship",
+                title: "被信任的人背叛或辜负",
+                problem: "我无法再相信任何人。我的判断力有问题，会一直受到伤害。",
+                reframe: "虽然痛苦，但这次经历帮助我识别健康关系的边界。我可以学习在保持开放的同时更好地保护自己。信任的修复或重建过程可以带来更深层次的理解。",
+                tags: ["边界建立", "信任重建", "情感恢复"],
+                views: 1123,
+                saved: false
+            },
+            {
+                id: 19,
+                category: "relationship",
+                title: "与家人关系紧张",
+                problem: "家庭冲突让我痛苦，无法摆脱。这些关系问题可能永远无法解决，影响我的幸福感。",
+                reframe: "家庭挑战是发展情感智慧和边界设置技能的场所。我可以学习在保持联系的同时维护自己的心理健康，这对我所有的人际关系都有益。",
+                tags: ["家庭关系", "情感智慧", "心理边界"],
+                views: 876,
+                saved: false
+            },
+            {
+                id: 20,
+                category: "relationship",
+                title: "友谊逐渐疏远",
+                problem: "我失去了重要的朋友，感到被抛弃。我可能不擅长维持长期关系，会一直失去朋友。",
+                reframe: "关系的自然变化是生活的一部分。疏远为新的连接腾出空间，也让我反思自己对友谊的期望。每个朋友都在我生命的不同阶段扮演了重要角色。",
+                tags: ["关系变化", "友谊本质", "新机会"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 21,
+                category: "relationship",
+                title: "难以建立亲密关系",
+                problem: "我似乎无法建立深刻的亲密关系。我可能有根本性的问题，注定要孤独一生。",
+                reframe: "亲密关系的挑战提示我需要发展的领域，如自我接纳、脆弱性和沟通技巧。建立健康亲密关系的能力是可以学习和发展的。",
+                tags: ["亲密关系", "自我接纳", "沟通技巧"],
+                views: 789,
+                saved: false
+            },
+            {
+                id: 22,
+                category: "relationship",
+                title: "在社交场合感到不自在",
+                problem: "我不擅长社交，总是说错话或做错事。别人可能觉得我无聊或奇怪，我无法融入社交场合。",
+                reframe: "社交不适是发展自我接纳和真实性的机会。我可以练习以真实自我出现，而不是试图符合他人期望。深度连接往往源于真实性而非完美表现。",
+                tags: ["社交焦虑", "真实性", "自我接纳"],
+                views: 543,
+                saved: false
+            },
+            {
+                id: 23,
+                category: "relationship",
+                title: "感到被朋友或伴侣忽视",
+                problem: "我在关系中付出多于收获，感到不被重视。我的需求得不到满足，关系不平衡。",
+                reframe: "这提示我需要更好地沟通自己的需求，并评估关系的健康程度。平衡的关系建立在相互尊重和清晰沟通的基础上，这是学习设置健康界限的机会。",
+                tags: ["需求沟通", "关系平衡", "界限设置"],
+                views: 432,
+                saved: false
+            },
+            {
+                id: 24,
+                category: "relationship",
+                title: "难以原谅他人的过错",
+                problem: "我无法放下过去的伤害，这影响了我现在的幸福。我可能永远无法真正原谅，会一直带着怨恨生活。",
+                reframe: "原谅是一个过程，而不是一个事件。即使不能完全原谅，我也可以选择释放怨恨对自己造成的伤害。原谅最终是为了自己的心灵自由，而不是宽恕他人。",
+                tags: ["原谅", "情感释放", "心灵自由"],
+                views: 765,
+                saved: false
+            },
+            {
+                id: 25,
+                category: "relationship",
+                title: "面临长距离关系的挑战",
+                problem: "距离正在侵蚀我们的关系，我们可能无法维持这种连接。我感到孤独和不安全，关系前景不确定。",
+                reframe: "长距离关系是发展深度沟通和信任的独特机会。它迫使我们建立不以物理接触为基础的情感连接，这可以使关系更加坚固和有意义。",
+                tags: ["长距离关系", "深度沟通", "信任建立"],
+                views: 987,
+                saved: false
+            },
+            
+            // 健康与身心 (8个)
+            {
+                id: 26,
+                category: "health",
+                title: "被诊断出健康问题",
+                problem: "我的身体健康出现问题，未来充满不确定性。我可能永远无法完全康复，生活质量会下降。",
+                reframe: "健康挑战是重新评估生活优先级的机会。它可以促使我发展自我照顾习惯，珍惜当下，并发现内在的韧性。许多人在健康危机后找到了更深刻的生活意义。",
+                tags: ["健康意识", "生活优先级", "内在韧性"],
+                views: 1245,
+                saved: false
+            },
+            {
+                id: 27,
+                category: "health",
+                title: "难以坚持健康习惯",
+                problem: "我缺乏自律，无法坚持锻炼或健康饮食。我会一直保持不健康的状态，无法改变。",
+                reframe: "习惯改变需要时间和自我同情。每一次失败都提供了关于什么方法对我有效的信息。我可以从微小的、可持续的改变开始，逐渐建立健康习惯。",
+                tags: ["习惯形成", "自我同情", "渐进改变"],
+                views: 876,
+                saved: false
+            },
+            {
+                id: 28,
+                category: "health",
+                title: "感到慢性疲劳或精力不足",
+                problem: "我总感到疲倦，无法完成想做的事。我的精力水平可能永远无法改善，会一直感到疲惫。",
+                reframe: "慢性疲劳是身体发出的明确信号，提示我需要更好地照顾自己。我可以学习倾听身体的智慧，调整生活节奏，优先考虑休息和恢复。",
+                tags: ["身体智慧", "自我照顾", "休息优先级"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 29,
+                category: "health",
+                title: "面临年龄相关的身体变化",
+                problem: "我的身体正在衰老，能力在下降。最好的时光已经过去，我只能接受衰退。",
+                reframe: "年龄增长带来智慧、经验和新的视角。每个生命阶段都有独特的礼物和优势。我可以专注于年龄带来的益处，如更深的自我认识和更清晰的优先事项。",
+                tags: ["年龄优势", "生命阶段", "智慧成长"],
+                views: 789,
+                saved: false
+            },
+            {
+                id: 30,
+                category: "health",
+                title: "心理健康挣扎",
+                problem: "我感到焦虑或抑郁，无法控制自己的情绪。我可能有根本性的心理问题，永远无法真正快乐。",
+                reframe: "心理健康挑战是人类体验的一部分，不是个人缺陷。它们提示我需要发展应对技能和自我照顾实践。寻求帮助是力量的象征，而不是弱点。",
+                tags: ["心理健康", "自我照顾", "求助勇气"],
+                views: 1543,
+                saved: false
+            },
+            {
+                id: 31,
+                category: "health",
+                title: "身体形象问题",
+                problem: "我不喜欢自己的外表，感到自卑。我的身体不符合社会标准，这限制了我的生活。",
+                reframe: "身体形象挑战是发展自我接纳和身体中立性的机会。我的价值不在于外表，而在于我的存在本身。我可以学习欣赏身体的功能而非仅仅外观。",
+                tags: ["身体接纳", "自我价值", "身体功能"],
+                views: 543,
+                saved: false
+            },
+            {
+                id: 32,
+                category: "health",
+                title: "睡眠问题困扰",
+                problem: "我无法获得充足的睡眠，这影响了我生活的各个方面。我可能永远无法解决睡眠问题，会一直感到疲倦。",
+                reframe: "睡眠困难是学习放松和自我照顾技能的机会。我可以探索不同的睡眠卫生实践，并利用清醒的时间进行安静反思或创意活动。",
+                tags: ["睡眠卫生", "放松技巧", "自我照顾"],
+                views: 432,
+                saved: false
+            },
+            {
+                id: 33,
+                category: "health",
+                title: "成瘾或依赖行为",
+                problem: "我无法控制自己的行为，感到失控和羞愧。我可能有根本性的弱点，永远无法真正克服这个问题。",
+                reframe: "成瘾行为提示我有未满足的情感需求。恢复过程是发展应对技能和自我同情的深刻旅程。每一次挣扎都是学习的机会，而不是失败。",
+                tags: ["恢复过程", "自我同情", "情感需求"],
+                views: 765,
+                saved: false
+            },
+            
+            // 财务与物质 (7个)
+            {
+                id: 34,
+                category: "finance",
+                title: "面临财务困境",
+                problem: "我金钱紧张，无法满足基本需求。我可能永远无法实现财务稳定，会一直为钱担忧。",
+                reframe: "财务限制是发展创造力和资源管理技能的机会。它可以促使我重新评估消费习惯，发现生活中金钱无法购买的真正价值。许多人在财务挑战后发展出更健康的金钱关系。",
+                tags: ["财务管理", "创造力", "价值评估"],
+                views: 987,
+                saved: false
+            },
+            {
+                id: 35,
+                category: "finance",
+                title: "投资失败或金钱损失",
+                problem: "我失去了辛苦赚来的钱，感到愚蠢和后悔。我的财务安全受到威胁，可能永远无法恢复。",
+                reframe: "金钱损失提供了关于风险管理和决策制定的宝贵教训。它提醒我金钱的真正本质和生活中更持久的价值来源。许多成功投资者都经历过重大损失。",
+                tags: ["风险管理", "决策学习", "价值本质"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 36,
+                category: "finance",
+                title: "感到物质欲望无法满足",
+                problem: "我永远买不起想要的东西，无法获得物质上的满足。我感到不足和嫉妒那些拥有更多物质的人。",
+                reframe: "物质欲望的无法满足提示我寻找更深层次的满足来源。真正的幸福感往往来自体验、关系和成长，而不是物质拥有。我可以练习感恩已有的东西。",
+                tags: ["物质主义", "内在满足", "感恩练习"],
+                views: 543,
+                saved: false
+            },
+            {
+                id: 37,
+                category: "finance",
+                title: "债务压力",
+                problem: "我被债务压得喘不过气，感到被困和绝望。债务可能永远无法还清，限制了我的生活选择。",
+                reframe: "债务是学习财务纪律和优先事项管理的机会。制定还款计划可以培养耐心和坚持，而克服债务的过程会建立财务信心和韧性。",
+                tags: ["财务纪律", "债务管理", "耐心培养"],
+                views: 432,
+                saved: false
+            },
+            {
+                id: 38,
+                category: "finance",
+                title: "收入不稳定",
+                problem: "我的收入不可预测，无法规划未来。我感到不安全，可能永远无法获得财务稳定。",
+                reframe: "收入不稳定性迫使我发展多种收入来源和适应性技能。它可以培养创造力、创业精神和在不确定性中运作的能力，这些都是宝贵的生活技能。",
+                tags: ["收入多样化", "适应性", "创业精神"],
+                views: 789,
+                saved: false
+            },
+            {
+                id: 39,
+                category: "finance",
+                title: "财务比较带来的痛苦",
+                problem: "朋友或同事比我富裕得多，我感到不足和嫉妒。我可能永远无法达到他们的财务水平。",
+                reframe: "财务比较是重新定义个人成功标准的机会。我可以专注于自己的财务旅程和价值观，而不是与他人比较。真正的富足包括时间、健康和人际关系。",
+                tags: ["成功标准", "个人价值", "富足定义"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 40,
+                category: "finance",
+                title: "金钱与价值观的冲突",
+                problem: "为了赚钱，我不得不做违背自己价值观的事情。我在出卖自己的灵魂，感到虚伪和不满。",
+                reframe: "这种冲突是澄清个人价值观和探索财务与意义结合方式的机会。我可以寻找或创造更符合价值观的收入来源，实现财务与人生目标的更好整合。",
+                tags: ["价值观澄清", "财务整合", "意义追寻"],
+                views: 543,
+                saved: false
+            },
+            
+            // 个人成长 (5个)
+            {
+                id: 41,
+                category: "growth",
+                title: "无法坚持新习惯",
+                problem: "我又失败了，缺乏意志力。我永远无法改变自己，会一直困在旧模式中。",
+                reframe: "习惯改变需要时间和调整。每一次失败都提供了关于什么方法对我有效、什么无效的宝贵信息。我可以调整策略，从小步骤重新开始。",
+                tags: ["习惯形成", "自我接纳", "渐进改变"],
+                views: 876,
+                saved: false
+            },
+            {
+                id: 42,
+                category: "growth",
+                title: "感到自己不够好",
+                problem: "我永远达不到自己的标准，也不如别人。我是个失败者，不值得被爱或成功。",
+                reframe: "这种感受可能源于过高的自我要求。我可以练习自我同情，关注自己的进步而非完美。我的价值不在于成就，而在于我的存在本身。",
+                tags: ["自我价值", "自我同情", "内在价值"],
+                views: 987,
+                saved: false
+            },
+            {
+                id: 43,
+                category: "growth",
+                title: "面临年龄相关的限制或偏见",
+                problem: "我因为年龄而被限制或歧视。机会正在减少，最好的时光已经过去了。",
+                reframe: "每个年龄阶段都有独特的优势和视角。我的经验、智慧和成熟度是年轻人无法比拟的优势。许多人在后期生活中取得了最显著的成就。",
+                tags: ["年龄优势", "终身成长", "经验价值"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 44,
+                category: "growth",
+                title: "感到生活缺乏方向",
+                problem: "我不知道自己想要什么，生活缺乏目的和方向。我在浪费生命，没有明确的道路可走。",
+                reframe: "方向不明是探索和发现的机会。我可以利用这段时间尝试不同事物，倾听内心的声音，而不是急于找到正确的道路。自我发现是一个过程，而不是目的地。",
+                tags: ["自我探索", "方向发现", "过程价值"],
+                views: 789,
+                saved: false
+            },
+            {
+                id: 45,
+                category: "growth",
+                title: "难以接受自己的局限性",
+                problem: "我有无法改变的局限性，这让我感到不足和沮丧。我永远无法成为我想成为的人。",
+                reframe: "局限性定义了我们的独特性，而不是我们的缺陷。接受局限性可以释放我专注于发展优势的精力。真正的成长包括接纳完整的自我，包括局限性。",
+                tags: ["自我接纳", "独特性", "优势聚焦"],
+                views: 543,
+                saved: false
+            },
+            
+            // 失败与挫折 (5个)
+            {
+                id: 46,
+                category: "failure",
+                title: "在重要考试或评估中失利",
+                problem: "我所有的努力都白费了，证明我不够聪明或能力不足。这会影响我的未来机会。",
+                reframe: "考试成绩只是能力的一方面衡量，不能定义我的全部价值。这次经历可以揭示我需要加强的领域，并培养面对挫折的韧性。许多成功人士都经历过重大失败。",
+                tags: ["韧性培养", "成长思维", "自我定义"],
+                views: 1245,
+                saved: false
+            },
+            {
+                id: 47,
+                category: "failure",
+                title: "创业或创意项目失败",
+                problem: "我损失了时间、金钱和精力。我的想法不够好，我不具备成功所需的条件。",
+                reframe: "大多数成功企业家都经历过多次失败。这次经历提供了关于市场、执行和个人能力的宝贵见解。我学到的教训会让我下一次尝试更明智、更有可能成功。",
+                tags: ["创业精神", "创新思维", "经验积累"],
+                views: 987,
+                saved: false
+            },
+            {
+                id: 48,
+                category: "failure",
+                title: "重大计划受外部因素影响",
+                problem: "不可控的因素破坏了我的计划。我无力改变环境，所有的准备都白费了。",
+                reframe: "这展示了适应能力和灵活性的重要性。我可以学习在不确定性中前进，培养计划B思维。应对意外情况的能力是成功的关键特质。",
+                tags: ["适应性", "灵活性", "应变能力"],
+                views: 654,
+                saved: false
+            },
+            {
+                id: 49,
+                category: "failure",
+                title: "公开演讲或展示失败",
+                problem: "我在众人面前出丑，感到尴尬和羞愧。我的表现受到质疑，可能会影响我的声誉。",
+                reframe: "公开失败是培养勇气和韧性的机会。大多数人都经历过尴尬的公开时刻，真正重要的是我如何从中恢复。每一次挑战都在建立我面对恐惧的能力。",
+                tags: ["勇气培养", "韧性发展", "恐惧面对"],
+                views: 789,
+                saved: false
+            },
+            {
+                id: 50,
+                category: "failure",
+                title: "尝试新事物时多次失败",
+                problem: "我不断尝试，不断失败。我可能没有这方面的天赋，应该放弃尝试。",
+                reframe: "多次失败是掌握任何技能的必经之路。每一次尝试都在建立神经连接和肌肉记忆。成功往往就在最后一次失败之后。坚持本身就是一种胜利。",
+                tags: ["坚持精神", "学习过程", "神经可塑性"],
+                views: 543,
+                saved: false
+            }
+        ];
+        
+        // 类别映射
+        const categoryMap = {
+            "all": "全部视角",
+            "work": "工作与事业",
+            "relationship": "人际关系",
+            "health": "健康与身心",
+            "finance": "财务与物质",
+            "growth": "个人成长",
+            "failure": "失败与挫折"
+        };
+        
+        // 类别数量统计
+        const categoryCounts = {
+            "all": perspectives.length,
+            "work": perspectives.filter(p => p.category === "work").length,
+            "relationship": perspectives.filter(p => p.category === "relationship").length,
+            "health": perspectives.filter(p => p.category === "health").length,
+            "finance": perspectives.filter(p => p.category === "finance").length,
+            "growth": perspectives.filter(p => p.category === "growth").length,
+            "failure": perspectives.filter(p => p.category === "failure").length
+        };
+        
+        // 状态管理
+        let currentFilter = "all";
+        let currentSearch = "";
+        let savedPerspectives = JSON.parse(localStorage.getItem('savedPerspectives')) || [];
+        let recentViews = JSON.parse(localStorage.getItem('recentViews')) || [];
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 更新类别按钮上的数量
+            updateCategoryCounts();
+            
+            // 渲染所有视角卡片
+            renderPerspectives(getFilteredPerspectives());
+            
+            // 设置类别筛选
+            setupCategoryFilter();
+            
+            // 设置工具按钮事件
+            setupToolButtons();
+            
+            // 设置随机视角生成器
+            setupRandomGenerator();
+            
+            // 设置搜索功能
+            setupSearch();
+            
+            // 设置过滤功能
+            setupFilterButtons();
+            
+            // 更新统计数据
+            updateStats();
+        });
+        
+        // 更新类别按钮上的数量
+        function updateCategoryCounts() {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const category = btn.dataset.category;
+                if (category !== "all") {
+                    const countText = btn.textContent.match(/\((\d+)\)/) ? `(${categoryCounts[category]})` : ` (${categoryCounts[category]})`;
+                    btn.innerHTML = btn.innerHTML.replace(/\(\d+\)/, countText);
+                }
+            });
+        }
+        
+        // 获取筛选后的视角
+        function getFilteredPerspectives() {
+            let filtered = perspectives;
+            
+            // 应用类别筛选
+            if (currentFilter !== "all") {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+            
+            // 应用搜索筛选
+            if (currentSearch) {
+                const searchLower = currentSearch.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.title.toLowerCase().includes(searchLower) ||
+                    p.problem.toLowerCase().includes(searchLower) ||
+                    p.reframe.toLowerCase().includes(searchLower) ||
+                    p.tags.some(tag => tag.toLowerCase().includes(searchLower))
+                );
+            }
+            
+            return filtered;
+        }
+        
+        // 渲染视角卡片
+        function renderPerspectives(perspectivesToRender) {
+            const container = document.getElementById('perspectivesContainer');
+            container.innerHTML = '';
+            
+            if (perspectivesToRender.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #666;">
+                        <i class="fas fa-search" style="font-size: 4rem; margin-bottom: 20px; color: #dbe2ef;"></i>
+                        <h3 style="color: #112d4e; margin-bottom: 15px;">未找到匹配的视角</h3>
+                        <p>尝试使用不同的搜索词，或选择其他类别。</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            perspectivesToRender.forEach(perspective => {
+                const isSaved = savedPerspectives.includes(perspective.id);
+                const card = document.createElement('div');
+                card.className = 'perspective-card';
+                card.dataset.id = perspective.id;
+                card.dataset.category = perspective.category;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-category">${categoryMap[perspective.category]}</span>
+                        <h3 class="card-title">${perspective.title}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="problem-section">
+                            <div class="section-title">
+                                <i class="fas fa-times-circle"></i> 问题视角
+                            </div>
+                            <div class="problem-text">${perspective.problem}</div>
+                        </div>
+                        <div class="reframe-section">
+                            <div class="section-title">
+                                <i class="fas fa-check-circle"></i> 重评视角
+                            </div>
+                            <div class="reframe-text">${perspective.reframe}</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="action-buttons">
+                            <button class="action-btn save-btn" data-id="${perspective.id}">
+                                <i class="${isSaved ? 'fas' : 'far'} fa-bookmark"></i> ${isSaved ? '已收藏' : '收藏'}
+                            </button>
+                            <button class="action-btn share-btn" data-id="${perspective.id}">
+                                <i class="fas fa-share-alt"></i> 分享
+                            </button>
+                        </div>
+                        <div class="card-tags">
+                            ${perspective.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // 为收藏按钮添加事件监听
+            document.querySelectorAll('.save-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    toggleSavePerspective(id, this);
+                });
+            });
+            
+            // 为分享按钮添加事件监听
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    const perspective = perspectives.find(p => p.id === id);
+                    if (perspective) {
+                        sharePerspective(perspective);
+                    }
+                });
+            });
+            
+            // 为卡片添加点击事件（记录查看历史）
+            document.querySelectorAll('.perspective-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // 确保不是点击按钮
+                    if (!e.target.closest('.action-btn')) {
+                        const id = parseInt(this.dataset.id);
+                        recordView(id);
+                    }
+                });
+            });
+        }
+        
+        // 设置类别筛选
+        function setupCategoryFilter() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // 为当前点击的按钮添加active类
+                    this.classList.add('active');
+                    
+                    // 获取选中的类别
+                    currentFilter = this.dataset.category;
+                    
+                    // 渲染筛选后的视角
+                    renderPerspectives(getFilteredPerspectives());
+                });
+            });
+        }
+        
+        // 设置搜索功能
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            let searchTimeout;
+            
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    currentSearch = this.value.trim();
+                    renderPerspectives(getFilteredPerspectives());
+                }, 300);
+            });
+        }
+        
+        // 设置过滤功能
+        function setupFilterButtons() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // 为当前点击的按钮添加active类
+                    this.classList.add('active');
+                    
+                    const filterType = this.dataset.filter;
+                    applyFilter(filterType);
+                });
+            });
+        }
+        
+        // 应用过滤
+        function applyFilter(filterType) {
+            let filtered = perspectives;
+            
+            if (filterType === "favorite") {
+                filtered = filtered.filter(p => savedPerspectives.includes(p.id));
+            } else if (filterType === "recent") {
+                // 获取最近查看的视角（最多10个）
+                const recentIds = recentViews.slice(-10).reverse();
+                filtered = filtered.filter(p => recentIds.includes(p.id));
+            } else if (filterType === "popular") {
+                // 按查看次数排序
+                filtered = [...filtered].sort((a, b) => b.views - a.views).slice(0, 10);
+            }
+            
+            renderPerspectives(filtered);
+        }
+        
+        // 收藏视角
+        function toggleSavePerspective(id, button) {
+            // 检查是否已收藏
+            const isSaved = savedPerspectives.includes(id);
+            
+            if (isSaved) {
+                // 如果已收藏，则移除
+                savedPerspectives = savedPerspectives.filter(savedId => savedId !== id);
+                button.innerHTML = '<i class="far fa-bookmark"></i> 收藏';
+                showNotification('已从收藏夹移除', 'info');
+            } else {
+                // 如果未收藏，则添加
+                savedPerspectives.push(id);
+                button.innerHTML = '<i class="fas fa-bookmark"></i> 已收藏';
+                showNotification('已添加到收藏夹', 'success');
+            }
+            
+            // 保存到本地存储
+            localStorage.setItem('savedPerspectives', JSON.stringify(savedPerspectives));
+            
+            // 更新统计数据
+            updateStats();
+        }
+        
+        // 记录查看
+        function recordView(id) {
+            // 添加到最近查看
+            if (!recentViews.includes(id)) {
+                recentViews.push(id);
+                // 只保留最近20个
+                if (recentViews.length > 20) {
+                    recentViews = recentViews.slice(-20);
+                }
+                localStorage.setItem('recentViews', JSON.stringify(recentViews));
+            }
+            
+            // 增加查看计数（在演示中，我们只在内存中增加）
+            const perspective = perspectives.find(p => p.id === id);
+            if (perspective) {
+                perspective.views++;
+            }
+        }
+        
+        // 分享视角
+        function sharePerspective(perspective) {
+            if (navigator.share) {
+                navigator.share({
+                    title: `困境转换视角镜：${perspective.title}`,
+                    text: `${perspective.title}\n\n问题视角：${perspective.problem}\n\n重评视角：${perspective.reframe}\n\n来自《困境转换视角镜》`,
+                    url: window.location.href,
+                })
+                .then(() => showNotification('分享成功', 'success'))
+                .catch(error => showNotification('分享失败', 'error'));
+            } else {
+                // 如果浏览器不支持Web Share API，则复制到剪贴板
+                const textToCopy = `困境转换视角镜：${perspective.title}\n\n问题视角：${perspective.problem}\n\n重评视角：${perspective.reframe}\n\n更多认知重评角度请访问: ${window.location.href}`;
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => showNotification('已复制分享内容到剪贴板', 'success'))
+                    .catch(() => showNotification('复制失败，请手动复制', 'error'));
+            }
+        }
+        
+        // 设置工具按钮事件
+        function setupToolButtons() {
+            document.getElementById('problemReframeBtn').addEventListener('click', function() {
+                showToolModal('问题重构练习', [
+                    '1. 这个问题让我学到了什么关于自己的东西？',
+                    '2. 如果这是一个成长的机会，它会是什么？',
+                    '3. 五年后，我会如何看待这个问题？',
+                    '4. 这个问题有没有可能带来意想不到的好处？',
+                    '5. 如果我的朋友面临同样的问题，我会给他什么建议？',
+                    '6. 这个问题在提醒我关注什么被忽视的事情？',
+                    '7. 如果我把这个问题看作一个谜题，该如何解决它？',
+                    '8. 这个问题是否暴露了我需要发展的新能力？',
+                    '9. 在什么情况下，这个问题实际上是一个优势？',
+                    '10. 如果这个问题有一个隐藏的礼物，那会是什么？'
+                ]);
+            });
+            
+            document.getElementById('timePerspectiveBtn').addEventListener('click', function() {
+                showToolModal('时间视角转换', [
+                    '一周后：到那时，这个问题还会像现在一样重要吗？我会如何看待它？',
+                    '一个月后：到那时，这个问题可能带来什么变化或新的理解？',
+                    '一年后：到那时，这个问题在我的人生故事中会扮演什么角色？',
+                    '五年后：到那时，这个问题会如何影响我的成长轨迹？',
+                    '临终前：在生命尽头回望，这个问题会显得多么重要？我会希望自己如何应对它？'
+                ]);
+            });
+            
+            document.getElementById('prosConsBtn').addEventListener('click', function() {
+                showToolModal('利弊分析矩阵', [
+                    '当前困境的明显缺点：',
+                    '1. ____________________',
+                    '2. ____________________',
+                    '3. ____________________',
+                    '当前困境的潜在优点：',
+                    '1. ____________________',
+                    '2. ____________________',
+                    '3. ____________________',
+                    '被忽视的机会：',
+                    '1. ____________________',
+                    '2. ____________________',
+                    '3. ____________________',
+                    '可能的积极变化：',
+                    '1. ____________________',
+                    '2. ____________________',
+                    '3. ____________________'
+                ]);
+            });
+            
+            document.getElementById('multiPerspectiveBtn').addEventListener('click', function() {
+                showToolModal('多角度审视', [
+                    '自己的角度：我现在对这个问题的感受和想法是什么？',
+                    '他人的角度：与此事相关的其他人会如何看待这个问题？',
+                    '中立旁观者角度：一个完全中立的观察者会如何看待这个情况？',
+                    '未来自我角度：一年后的我会如何看待和应对这个问题？',
+                    '导师或榜样角度：我敬佩的人会如何建议我处理这个问题？',
+                    '关爱者角度：如果我是关爱自己的人，我会如何照顾自己应对这个问题？'
+                ]);
+            });
+        }
+        
+        // 设置随机视角生成器
+        function setupRandomGenerator() {
+            const generateBtn = document.getElementById('generateRandomBtn');
+            const randomPerspectiveEl = document.getElementById('randomPerspective');
+            
+            generateBtn.addEventListener('click', function() {
+                // 随机选择一个视角
+                const randomIndex = Math.floor(Math.random() * perspectives.length);
+                const randomPerspective = perspectives[randomIndex];
+                
+                // 更新显示
+                randomPerspectiveEl.innerHTML = `
+                    <p style="font-size: 1.5rem; margin-bottom: 15px; color: #112d4e;"><strong>${randomPerspective.title}</strong></p>
+                    <p style="margin-bottom: 20px;"><strong>问题视角：</strong>${randomPerspective.problem}</p>
+                    <p><strong>重评视角：</strong>${randomPerspective.reframe}</p>
+                    <div style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+                        <span class="tag">${categoryMap[randomPerspective.category]}</span>
+                    </div>
+                `;
+                
+                // 添加动画效果
+                randomPerspectiveEl.style.animation = 'none';
+                setTimeout(() => {
+                    randomPerspectiveEl.style.animation = 'fadeIn 0.8s ease';
+                }, 10);
+                
+                // 按钮反馈
+                this.innerHTML = '<i class="fas fa-redo"></i> 再生成一个';
+                
+                // 记录查看
+                recordView(randomPerspective.id);
+            });
+        }
+        
+        // 更新统计数据
+        function updateStats() {
+            const savedCount = savedPerspectives.length;
+            const totalViews = perspectives.reduce((sum, p) => sum + p.views, 0);
+            
+            // 更新头部统计
+            document.querySelectorAll('.stat-item')[0].querySelector('.stat-value').textContent = perspectives.length;
+            document.querySelectorAll('.stat-item')[3].querySelector('.stat-value').textContent = savedCount;
+        }
+        
+        // 显示工具模态框
+        function showToolModal(title, content) {
+            // 创建模态框
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.7);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                padding: 20px;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background-color: white;
+                border-radius: 20px;
+                padding: 40px;
+                max-width: 700px;
+                width: 100%;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+                position: relative;
+            `;
+            
+            // 添加关闭按钮
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: #666;
+                cursor: pointer;
+            `;
+            closeBtn.addEventListener('click', () => document.body.removeChild(modal));
+            
+            // 添加标题
+            const titleEl = document.createElement('h2');
+            titleEl.textContent = title;
+            titleEl.style.cssText = `
+                color: #112d4e;
+                margin-bottom: 25px;
+                padding-bottom: 15px;
+                border-bottom: 2px solid #dbe2ef;
+            `;
+            
+            // 添加内容
+            const contentEl = document.createElement('div');
+            contentEl.style.cssText = `
+                font-size: 1.1rem;
+                line-height: 1.7;
+                color: #555;
+            `;
+            
+            content.forEach(item => {
+                const p = document.createElement('p');
+                p.textContent = item;
+                p.style.marginBottom = '15px';
+                contentEl.appendChild(p);
+            });
+            
+            // 添加操作按钮
+            const actionBtn = document.createElement('button');
+            actionBtn.textContent = '开始练习';
+            actionBtn.style.cssText = `
+                margin-top: 30px;
+                padding: 15px 30px;
+                background-color: #3f72af;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 1.1rem;
+                cursor: pointer;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            `;
+            actionBtn.addEventListener('click', () => {
+                showNotification('练习已开始，建议用纸笔记录你的思考', 'success');
+                document.body.removeChild(modal);
+            });
+            
+            // 组装模态框
+            modalContent.appendChild(closeBtn);
+            modalContent.appendChild(titleEl);
+            modalContent.appendChild(contentEl);
+            modalContent.appendChild(actionBtn);
+            modal.appendChild(modalContent);
+            
+            // 添加到页面
+            document.body.appendChild(modal);
+            
+            // 点击模态框外部关闭
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+        
+        // 显示通知
+        function showNotification(message, type) {
+            // 创建通知元素
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background-color: ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#3f72af'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 1001;
+                animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+                animation-fill-mode: forwards;
+            `;
+            
+            // 添加到页面
+            document.body.appendChild(notification);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

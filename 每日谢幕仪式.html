@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日谢幕仪式 - 晚间引导清单</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a0b1e;
+            --secondary-color: #c9a959;
+            --accent-color: #a8323a;
+            --text-color: #f0e6d6;
+            --shadow-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(169, 51, 58, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(201, 169, 89, 0.1) 0%, transparent 20%);
+        }
+        
+        /* 帷幕效果 */
+        .curtain {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            height: 100vh;
+            background: linear-gradient(to bottom, #8b0000 0%, #5a0000 100%);
+            z-index: 1000;
+            transition: transform 2s ease;
+        }
+        
+        .curtain-left {
+            left: 0;
+            box-shadow: 5px 0 15px var(--shadow-color);
+            transform: translateX(0);
+        }
+        
+        .curtain-right {
+            right: 0;
+            box-shadow: -5px 0 15px var(--shadow-color);
+            transform: translateX(0);
+        }
+        
+        .curtain-open .curtain-left {
+            transform: translateX(-100%);
+        }
+        
+        .curtain-open .curtain-right {
+            transform: translateX(100%);
+        }
+        
+        /* 舞台灯光 */
+        .spotlight {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(201, 169, 89, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        
+        .curtain-open .container {
+            opacity: 1;
+        }
+        
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(201, 169, 89, 0.5);
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: rgba(240, 230, 214, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .stage {
+            display: inline-block;
+            width: 100px;
+            height: 10px;
+            background: linear-gradient(to right, transparent, var(--secondary-color), transparent);
+            margin-top: 1.5rem;
+        }
+        
+        /* 引导卡片 */
+        .guide-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: rgba(30, 15, 35, 0.8);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--secondary-color), transparent);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--secondary-color);
+            text-align: center;
+            border-bottom: 1px solid rgba(201, 169, 89, 0.3);
+            padding-bottom: 0.5rem;
+        }
+        
+        .card-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: rgba(240, 230, 214, 0.9);
+        }
+        
+        .input-area {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(10, 5, 15, 0.7);
+            border: 1px solid rgba(201, 169, 89, 0.3);
+            border-radius: 5px;
+            padding: 1rem;
+            color: var(--text-color);
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-area:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .card:nth-child(3) {
+            border-top-color: var(--accent-color);
+        }
+        
+        .card:nth-child(3) .card-icon,
+        .card:nth-child(3) .card-title {
+            color: var(--accent-color);
+        }
+        
+        /* 按钮样式 */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--secondary-color), #d4b65c);
+            color: var(--primary-color);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #d4b65c, var(--secondary-color));
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(201, 169, 89, 0.1);
+        }
+        
+        /* 结束语 */
+        .closing {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            background: rgba(10, 5, 15, 0.6);
+            border-radius: 10px;
+            border-top: 1px solid rgba(201, 169, 89, 0.2);
+            display: none;
+        }
+        
+        .closing.active {
+            display: block;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .closing-title {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+        
+        .closing-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(240, 230, 214, 0.9);
+        }
+        
+        .curtain-close {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .guide-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        /* 引导文字 */
+        .guidance {
+            font-style: italic;
+            color: rgba(201, 169, 89, 0.7);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* 计数器 */
+        .counter {
+            text-align: right;
+            font-size: 0.9rem;
+            color: rgba(240, 230, 214, 0.6);
+            margin-top: 0.3rem;
+        }
+        
+        /* 清除按钮 */
+        .clear-btn {
+            background: transparent;
+            border: none;
+            color: rgba(201, 169, 89, 0.7);
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            float: right;
+            transition: color 0.3s ease;
+        }
+        
+        .clear-btn:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* 开场提示 */
+        .opening-instruction {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 1s ease;
+        }
+        
+        .opening-text {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(201, 169, 89, 0.5);
+        }
+        
+        .begin-btn {
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            background: linear-gradient(to right, var(--secondary-color), #d4b65c);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .begin-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(201, 169, 89, 0.5);
+        }
+        
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 开场提示 -->
+    <div class="opening-instruction" id="opening">
+        <div class="opening-text">今晚的演出即将开始<br>请准备谢幕</div>
+        <button class="begin-btn" id="begin-btn">拉开帷幕</button>
+    </div>
+    
+    <!-- 舞台灯光 -->
+    <div class="spotlight"></div>
+    
+    <!-- 帷幕 -->
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    
+    <!-- 主要内容 -->
+    <div class="container" id="main-container">
+        <header class="header">
+            <h1 class="title">每日谢幕仪式</h1>
+            <div class="stage"></div>
+            <p class="subtitle">像剧场谢幕一样回顾一天：感谢今天"出演"的人、事件，放下"演砸"的部分，平静地拉上帷幕</p>
+        </header>
+        
+        <main class="guide-cards">
+            <!-- 感谢出演的人 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h2 class="card-title">感谢今天"出演"的人</h2>
+                <p class="card-content">回顾今天出现在你生活中的人，无论是给予你帮助、带来欢笑，还是让你学到重要一课的人。感谢他们的"出演"，让今天的故事更加完整。</p>
+                <textarea class="input-area" id="people-input" placeholder="写下你想感谢的人以及原因..."></textarea>
+                <div class="counter"><span id="people-count">0</span>/300</div>
+                <button class="clear-btn" data-target="people-input">清空内容</button>
+                <p class="guidance">例如：感谢同事小明帮我解决工作难题，感谢朋友晚上陪我聊天...</p>
+            </div>
+            
+            <!-- 感谢今天的事件 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h2 class="card-title">感谢今天的事件</h2>
+                <p class="card-content">回想今天发生的美好时刻、小确幸或重要进展。无论事件大小，都值得被记录和感激。</p>
+                <textarea class="input-area" id="events-input" placeholder="写下今天让你感激的事件..."></textarea>
+                <div class="counter"><span id="events-count">0</span>/300</div>
+                <button class="clear-btn" data-target="events-input">清空内容</button>
+                <p class="guidance">例如：感谢午后的阳光让我心情愉悦，感谢顺利完成了项目报告...</p>
+            </div>
+            
+            <!-- 放下"演砸"的部分 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <h2 class="card-title">放下"演砸"的部分</h2>
+                <p class="card-content">承认今天不完美的地方，接纳自己的失误与遗憾。写下它们，然后释放这些负担，告诉自己明天可以重新开始。</p>
+                <textarea class="input-area" id="let-go-input" placeholder="写下你想放下的遗憾或失误..."></textarea>
+                <div class="counter"><span id="let-go-count">0</span>/300</div>
+                <button class="clear-btn" data-target="let-go-input">清空内容</button>
+                <p class="guidance">例如：放下对早上会议发言的紧张，原谅自己今天拖延了一会儿...</p>
+            </div>
+        </main>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" id="complete-btn">
+                <i class="fas fa-theater-masks"></i>
+                完成谢幕仪式
+            </button>
+            <button class="btn btn-secondary" id="reset-btn">
+                <i class="fas fa-redo"></i>
+                重新开始
+            </button>
+        </div>
+        
+        <div class="closing" id="closing-section">
+            <h2 class="closing-title">今日演出圆满结束</h2>
+            <p class="closing-text" id="closing-text">
+                感谢你今天的倾情演出。无论精彩还是遗憾，都已成过往。<br>
+                带着感恩与释然，平静地拉上今日的帷幕。<br>
+                愿你好梦，明日再启新篇。
+            </p>
+            <div class="curtain-close" id="close-curtain-btn">
+                <i class="fas fa-chevron-down"></i> 拉上帷幕 <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 元素引用
+        const openingElement = document.getElementById('opening');
+        const beginBtn = document.getElementById('begin-btn');
+        const mainContainer = document.getElementById('main-container');
+        const body = document.body;
+        const completeBtn = document.getElementById('complete-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const closingSection = document.getElementById('closing-section');
+        const closeCurtainBtn = document.getElementById('close-curtain-btn');
+        const textAreas = document.querySelectorAll('.input-area');
+        const clearBtns = document.querySelectorAll('.clear-btn');
+        
+        // 开场动画
+        beginBtn.addEventListener('click', () => {
+            openingElement.classList.add('fade-out');
+            body.classList.add('curtain-open');
+            
+            // 播放声音效果（可选）
+            const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ');
+            audio.volume = 0.3;
+            audio.play().catch(e => console.log("音频播放失败:", e));
+            
+            // 3秒后完全移除开场提示
+            setTimeout(() => {
+                openingElement.style.display = 'none';
+            }, 1000);
+        });
+        
+        // 文本区域字数统计
+        textAreas.forEach(textarea => {
+            const counterId = textarea.id.replace('-input', '-count');
+            const counter = document.getElementById(counterId);
+            
+            textarea.addEventListener('input', () => {
+                const count = textarea.value.length;
+                counter.textContent = count;
+                
+                // 字数接近限制时改变颜色
+                if (count > 250) {
+                    counter.style.color = 'rgba(168, 50, 58, 0.8)';
+                } else if (count > 200) {
+                    counter.style.color = 'rgba(201, 169, 89, 0.8)';
+                } else {
+                    counter.style.color = 'rgba(240, 230, 214, 0.6)';
+                }
+                
+                // 限制最大字数
+                if (count > 300) {
+                    textarea.value = textarea.value.substring(0, 300);
+                    counter.textContent = 300;
+                }
+            });
+        });
+        
+        // 清空按钮功能
+        clearBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                const textarea = document.getElementById(targetId);
+                textarea.value = '';
+                
+                // 重置计数器
+                const counterId = targetId.replace('-input', '-count');
+                document.getElementById(counterId).textContent = '0';
+                document.getElementById(counterId).style.color = 'rgba(240, 230, 214, 0.6)';
+            });
+        });
+        
+        // 完成谢幕仪式
+        completeBtn.addEventListener('click', () => {
+            // 检查是否所有区域都有内容
+            let allFilled = true;
+            const peopleInput = document.getElementById('people-input').value.trim();
+            const eventsInput = document.getElementById('events-input').value.trim();
+            const letGoInput = document.getElementById('let-go-input').value.trim();
+            
+            if (!peopleInput || !eventsInput || !letGoInput) {
+                alert("请先完成所有三个部分的回顾，再完成谢幕仪式。");
+                allFilled = false;
+            }
+            
+            if (allFilled) {
+                // 显示结束语
+                closingSection.classList.add('active');
+                
+                // 滚动到结束语
+                closingSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // 添加一些个性化内容到结束语
+                const closingText = document.getElementById('closing-text');
+                const today = new Date();
+                const dateStr = today.toLocaleDateString('zh-CN', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    weekday: 'long'
+                });
+                
+                closingText.innerHTML = `
+                    今天是${dateStr}，你的演出已圆满落幕。<br>
+                    你感谢了 ${peopleInput.split('\n').length} 位"出演者"，<br>
+                    铭记了 ${eventsInput.split('\n').length} 个珍贵时刻，<br>
+                    并放下了 ${letGoInput.split('\n').length} 个遗憾。<br><br>
+                    带着感恩与释然，平静地拉上今日的帷幕。<br>
+                    愿你好梦，明日再启新篇。
+                `;
+            }
+        });
+        
+        // 重新开始按钮
+        resetBtn.addEventListener('click', () => {
+            if (confirm("确定要重新开始吗？这将清空所有内容。")) {
+                // 清空所有文本区域
+                textAreas.forEach(textarea => {
+                    textarea.value = '';
+                });
+                
+                // 重置计数器
+                document.querySelectorAll('.counter span').forEach(span => {
+                    span.textContent = '0';
+                    span.style.color = 'rgba(240, 230, 214, 0.6)';
+                });
+                
+                // 隐藏结束语
+                closingSection.classList.remove('active');
+                
+                // 滚动回顶部
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        
+        // 拉上帷幕按钮
+        closeCurtainBtn.addEventListener('click', () => {
+            // 移除帷幕开启类，关闭帷幕
+            body.classList.remove('curtain-open');
+            
+            // 显示提示信息
+            setTimeout(() => {
+                alert("今日谢幕仪式已完成。帷幕已拉上，祝你晚安！");
+                
+                // 重新拉开帷幕，以便继续使用
+                setTimeout(() => {
+                    body.classList.add('curtain-open');
+                }, 500);
+            }, 1500);
+        });
+        
+        // 添加一些随机名言，在页面加载时显示
+        const quotes = [
+            "生活没有彩排，每一天都是现场直播。",
+            "感恩是心灵的记忆。",
+            "放下过去，才能拥抱未来。",
+            "每一天的结束都是新故事的前奏。",
+            "最精彩的演出，往往来自最真实的生活。"
+        ];
+        
+        // 随机选择一句名言显示在副标题下方
+        window.addEventListener('DOMContentLoaded', () => {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            const subtitle = document.querySelector('.subtitle');
+            subtitle.innerHTML += `<br><br><i>"${randomQuote}"</i>`;
+        });
+    </script>
+</body>
+</html>

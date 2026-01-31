@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>内在小孩安抚信件 | 与过去的自己对话</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #ffb6c1;
+            --secondary: #b0e0e6;
+            --accent: #ffcc99;
+            --dark: #5d5c61;
+            --light: #fff9f5;
+            --text: #333333;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff9f5 0%, #f0f8ff 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: var(--dark);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .heart-icon {
+            color: var(--primary);
+            margin: 0 10px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .guide-section, .letter-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            color: var(--dark);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .prompts {
+            background-color: rgba(176, 224, 230, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .prompt-item {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .prompt-item:before {
+            content: "💭";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 20px;
+            border: 2px dashed var(--secondary);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: vertical;
+            background-color: #fff;
+            transition: all 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.2);
+        }
+        
+        .letter-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .inspiration {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(255, 204, 153, 0.2);
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .decoration {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+        
+        .decoration-2 {
+            bottom: 10%;
+            right: 5%;
+            width: 150px;
+            height: 150px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            filter: blur(25px);
+        }
+        
+        .decoration-3 {
+            top: 40%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            filter: blur(15px);
+        }
+        
+        .quote {
+            text-align: center;
+            font-style: italic;
+            color: var(--dark);
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--dark);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-title {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .letter-actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+    <div class="decoration decoration-3"></div>
+    
+    <div class="container">
+        <header>
+            <h1>内在小孩安抚信件</h1>
+            <p class="tagline">一份引导你以"现在的自己"给"过去的自己"写信的模板与指南</p>
+            <p>完成一次内心的对话与宽恕，疗愈你的内在小孩 <i class="fas fa-heart heart-icon"></i></p>
+        </header>
+        
+        <div class="main-content">
+            <section class="guide-section">
+                <h2 class="section-title"><i class="fas fa-compass"></i> 写信指南</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <span class="step-title">选择一个需要疗愈的过去时刻</span>
+                    <p>回想一个你希望安慰、支持或宽恕的过去自己。可以是童年时期的某个时刻，或是过去某个困难的经历。</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-title">以现在的视角与智慧</span>
+                    <p>想象现在的你回到那个时刻，用你现在的经验、智慧和慈悲去拥抱当时的自己。你知道后来发生了什么，也理解当时的处境。</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-title">表达理解与共情</span>
+                    <p>告诉过去的自己，你理解他/她的感受、恐惧和痛苦。承认那些感受是真实且合理的，无需评判。</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-title">给予安慰与支持</span>
+                    <p>提供过去的自己当时可能需要但未能得到的安慰、支持和鼓励。你可以成为一个理想的支持者。</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <span class="step-title">宽恕与释怀</span>
+                    <p>如果合适，表达对过去自己或他人的宽恕。放下内疚、羞耻或遗憾，让过去的伤痛得到疗愈。</p>
+                </div>
+                
+                <div class="prompts">
+                    <h3><i class="fas fa-lightbulb"></i> 写作提示：</h3>
+                    <div class="prompt-item">亲爱的[过去自己的名字/称呼]，我想对你说...</div>
+                    <div class="prompt-item">我现在明白了，当时的你...</div>
+                    <div class="prompt-item">我想让你知道，那些感受是合理的，因为...</div>
+                    <div class="prompt-item">我希望你能原谅自己/他人，因为...</div>
+                    <div class="prompt-item">我想感谢你，因为...</div>
+                    <div class="prompt-item">现在的我想让你知道...</div>
+                </div>
+            </section>
+            
+            <section class="letter-section">
+                <h2 class="section-title"><i class="fas fa-pen-fancy"></i> 给过去自己的信</h2>
+                
+                <div class="inspiration">
+                    <p><i class="fas fa-quote-left"></i> 给自己写信是一次温柔的自我拥抱，让你可以用现在的智慧和爱去疗愈过去的伤痛。</p>
+                </div>
+                
+                <textarea id="letterContent" placeholder="在这里写下给过去自己的信... 可以从'亲爱的[过去自己的名字]'开始。"></textarea>
+                
+                <div class="letter-actions">
+                    <button class="btn-primary" id="saveLetter">
+                        <i class="fas fa-save"></i> 保存信件
+                    </button>
+                    <button class="btn-secondary" id="loadTemplate">
+                        <i class="fas fa-magic"></i> 加载模板
+                    </button>
+                    <button class="btn-accent" id="printLetter">
+                        <i class="fas fa-print"></i> 打印信件
+                    </button>
+                    <button class="btn-secondary" id="clearLetter">
+                        <i class="fas fa-eraser"></i> 清空内容
+                    </button>
+                </div>
+            </section>
+        </div>
+        
+        <div class="quote">
+            <p>"疗愈内在小孩的过程，就是重新成为自己慈爱的父母，给予自己从未得到或未足得到的无条件的爱。"</p>
+            <p style="margin-top: 10px;">—— 约翰·布拉德肖《回家：内在小孩疗愈》</p>
+        </div>
+        
+        <footer>
+            <p>© 2023 内在小孩安抚信件 | 心理健康自我疗愈工具 | 本页面内容仅供自我疗愈参考</p>
+            <p style="margin-top: 10px;">提示：如果过去的伤痛严重影响你的生活，建议寻求专业心理咨询师的帮助。</p>
+        </footer>
+    </div>
+    
+    <!-- 模板示例模态框 -->
+    <div class="modal" id="templateModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title">信件模板示例</h2>
+            <div id="templateContent">
+                <p>亲爱的[过去自己的名字]：</p>
+                <p>我写这封信给你，是想穿越时光，回到[某个时刻/年龄段]的你身边。现在的我，带着这些年积累的智慧和经验，想对那时的你说一些话。</p>
+                <p>首先，我想告诉你，我完全理解你当时的感受。[描述当时的情绪和处境]。那些感受都是真实的、合理的，你不需要为此感到羞耻或自责。</p>
+                <p>我想让你知道，你并不孤单。即使当时你感到被误解或孤立，现在的我在这里陪伴你、支持你。你已经做得足够好，以你所拥有的资源和理解，你尽了最大的努力。</p>
+                <p>如果有什么我想让你原谅自己的，那就是[具体的事情]。请放下那些自责，因为当时的你已经尽力了。我也想让你原谅[他人]，因为他们也受限于自己的经历和认知。</p>
+                <p>我想感谢你，感谢你的坚强和韧性。正是因为你的经历，才塑造了今天的我。你教会了我[学到的教训或品质]。</p>
+                <p>最后，我想让你知道，一切都会好起来的。你会成长、学习、疗愈，并且找到内心的平静。我会一直在这里，用爱拥抱你。</p>
+                <p>带着所有的爱，<br>现在的你</p>
+            </div>
+            <button class="btn-primary" id="useTemplate" style="margin-top: 20px;">
+                <i class="fas fa-copy"></i> 使用此模板
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // DOM元素
+        const letterContent = document.getElementById('letterContent');
+        const saveButton = document.getElementById('saveLetter');
+        const loadTemplateButton = document.getElementById('loadTemplate');
+        const printButton = document.getElementById('printLetter');
+        const clearButton = document.getElementById('clearLetter');
+        const templateModal = document.getElementById('templateModal');
+        const closeModal = document.getElementById('closeModal');
+        const useTemplateButton = document.getElementById('useTemplate');
+        const templateContent = document.getElementById('templateContent');
+        
+        // 加载模板按钮点击事件
+        loadTemplateButton.addEventListener('click', () => {
+            templateModal.style.display = 'flex';
+        });
+        
+        // 关闭模态框
+        closeModal.addEventListener('click', () => {
+            templateModal.style.display = 'none';
+        });
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', (event) => {
+            if (event.target === templateModal) {
+                templateModal.style.display = 'none';
+            }
+        });
+        
+        // 使用模板按钮点击事件
+        useTemplateButton.addEventListener('click', () => {
+            letterContent.value = templateContent.innerText;
+            templateModal.style.display = 'none';
+            
+            // 添加一个简单的动画效果
+            letterContent.style.borderColor = '#ffb6c1';
+            letterContent.style.boxShadow = '0 0 0 3px rgba(255, 182, 193, 0.3)';
+            setTimeout(() => {
+                letterContent.style.borderColor = '#b0e0e6';
+                letterContent.style.boxShadow = 'none';
+            }, 1000);
+        });
+        
+        // 保存信件按钮点击事件
+        saveButton.addEventListener('click', () => {
+            if (letterContent.value.trim() === '') {
+                alert('请先写点内容再保存哦！');
+                return;
+            }
+            
+            // 创建一个blob对象并下载
+            const blob = new Blob([letterContent.value], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `给过去自己的信_${new Date().toLocaleDateString()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // 显示保存成功提示
+            alert('信件已保存！你可以随时打开这个文件回顾你的疗愈旅程。');
+        });
+        
+        // 打印信件按钮点击事件
+        printButton.addEventListener('click', () => {
+            if (letterContent.value.trim() === '') {
+                alert('请先写点内容再打印哦！');
+                return;
+            }
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>给过去自己的信</title>
+                    <style>
+                        body { font-family: 'Microsoft YaHei', sans-serif; line-height: 1.6; padding: 40px; max-width: 800px; margin: 0 auto; }
+                        h1 { color: #5d5c61; text-align: center; margin-bottom: 30px; }
+                        .letter-content { white-space: pre-wrap; font-size: 1.1rem; }
+                        .signature { margin-top: 40px; text-align: right; font-style: italic; }
+                        @media print {
+                            body { padding: 20px; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>给过去自己的信</h1>
+                    <div class="letter-content">${letterContent.value}</div>
+                    <div class="signature">—— 现在的你，${new Date().toLocaleDateString()}</div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 250);
+        });
+        
+        // 清空信件按钮点击事件
+        clearButton.addEventListener('click', () => {
+            if (letterContent.value.trim() !== '') {
+                if (confirm('确定要清空信件内容吗？')) {
+                    letterContent.value = '';
+                    letterContent.focus();
+                }
+            } else {
+                alert('信件已经是空的了哦！');
+            }
+        });
+        
+        // 页面加载时检查是否有已保存的信件
+        window.addEventListener('load', () => {
+            const savedLetter = localStorage.getItem('innerChildLetter');
+            if (savedLetter) {
+                if (confirm('检测到有之前保存的信件，是否加载？')) {
+                    letterContent.value = savedLetter;
+                }
+            }
+            
+            // 自动保存信件内容到本地存储
+            letterContent.addEventListener('input', () => {
+                localStorage.setItem('innerChildLetter', letterContent.value);
+            });
+        });
+        
+        // 添加一些随机鼓励话语
+        const encouragements = [
+            "你正在做一件非常勇敢的事情！",
+            "疗愈是一个过程，每一步都值得肯定。",
+            "你的内在小孩感谢你的关注和爱。",
+            "宽恕自己是最伟大的礼物之一。",
+            "你比自己想象中更坚强、更有韧性。"
+        ];
+        
+        // 随机显示鼓励话语
+        setTimeout(() => {
+            const randomIndex = Math.floor(Math.random() * encouragements.length);
+            const inspirationBox = document.querySelector('.inspiration p');
+            if (inspirationBox) {
+                const originalText = inspirationBox.innerHTML;
+                inspirationBox.innerHTML = `<i class="fas fa-quote-left"></i> ${encouragements[randomIndex]}`;
+                
+                // 5秒后恢复原文本
+                setTimeout(() => {
+                    inspirationBox.innerHTML = originalText;
+                }, 8000);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

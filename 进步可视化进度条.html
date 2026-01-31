@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>进步可视化进度条生成器</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: #333;
+            background-color: #f5f7fa;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-panel, .progress-display {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .control-panel:hover, .progress-display:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .progress-value-input {
+            display: flex;
+            align-items: center;
+        }
+
+        .progress-value-input input {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+
+        .value-display {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #3498db;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+
+        .btn-outline:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-dark {
+            background-color: #34495e;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background-color: #2c3e50;
+            transform: translateY(-2px);
+        }
+
+        /* 进度条样式 */
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background-color: #ecf0f1;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 15px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 50px 50px;
+            animation: moveStripes 2s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 0; }
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .progress-percentage {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.5s;
+        }
+
+        .milestone-container {
+            margin-top: 30px;
+        }
+
+        .milestone-list {
+            list-style-type: none;
+        }
+
+        .milestone-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .milestone-item:last-child {
+            border-bottom: none;
+        }
+
+        .milestone-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #95a5a6;
+        }
+
+        .milestone-check.active {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .milestone-text {
+            flex-grow: 1;
+        }
+
+        .milestone-percentage {
+            font-weight: 700;
+            color: #3498db;
+        }
+
+        /* 进度历史 */
+        .history-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .history-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .history-controls .btn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            min-width: auto;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .history-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-date {
+            font-weight: 500;
+            color: #555;
+            min-width: 120px;
+        }
+
+        .history-value {
+            font-weight: 700;
+            color: #3498db;
+            min-width: 100px;
+        }
+
+        .history-change {
+            font-weight: 500;
+            color: #2ecc71;
+            min-width: 80px;
+        }
+
+        .history-change.negative {
+            color: #e74c3c;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .history-item:hover .history-actions {
+            opacity: 1;
+        }
+
+        .history-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #95a5a6;
+            transition: color 0.2s;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .history-action-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .history-action-btn.edit:hover {
+            color: #3498db;
+        }
+
+        .history-action-btn.delete:hover {
+            color: #e74c3c;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 40px 20px;
+            color: #95a5a6;
+        }
+
+        .empty-history i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ecf0f1;
+        }
+
+        /* 编辑历史记录模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #95a5a6;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* 庆祝动画 */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: #f1c40f;
+            top: 0;
+            opacity: 0;
+        }
+
+        /* 通知 */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .notification.warning {
+            background-color: #e74c3c;
+        }
+
+        .notification.info {
+            background-color: #3498db;
+        }
+
+        /* 主题颜色选择器 */
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .theme-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .theme-color:hover {
+            transform: scale(1.2);
+        }
+
+        .theme-color.active {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> 进步可视化进度条</h1>
+            <p class="subtitle">每天记录你的复习进度，看着进度条从1%走到100%，积累掌控感和成就感。你的坚持，看得见！</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h2 class="section-title"><i class="fas fa-sliders-h"></i> 进度控制</h2>
+                
+                <div class="form-group">
+                    <label for="goalName"><i class="fas fa-bullseye"></i> 目标名称</label>
+                    <input type="text" id="goalName" placeholder="例如：高等数学复习" value="高等数学复习">
+                </div>
+                
+                <div class="form-group">
+                    <label for="progressValue"><i class="fas fa-tachometer-alt"></i> 当前进度 (%)</label>
+                    <div class="progress-value-input">
+                        <input type="range" id="progressSlider" min="0" max="100" value="25">
+                        <div class="value-display" id="progressValueDisplay">25%</div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <input type="number" id="progressInput" min="0" max="100" step="1" value="25">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-palette"></i> 进度条主题色</label>
+                    <div class="theme-selector">
+                        <div class="theme-color active" style="background: linear-gradient(90deg, #3498db, #2ecc71);" data-theme="blue-green"></div>
+                        <div class="theme-color" style="background: linear-gradient(90deg, #9b59b6, #e74c3c);" data-theme="purple-red"></div>
+                        <div class="theme-color" style="background: linear-gradient(90deg, #f39c12, #d35400);" data-theme="orange-dark"></div>
+                        <div class="theme-color" style="background: linear-gradient(90deg, #1abc9c, #16a085);" data-theme="teal-dark"></div>
+                        <div class="theme-color" style="background: linear-gradient(90deg, #e74c3c, #c0392b);" data-theme="red-dark"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="milestones"><i class="fas fa-flag-checkered"></i> 里程碑 (用逗号分隔)</label>
+                    <input type="text" id="milestones" placeholder="例如：第一章,期中复习,模拟考试,最终复习" value="第一章,期中复习,模拟考试,最终复习">
+                </div>
+                
+                <div class="buttons">
+                    <button id="updateBtn" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> 更新进度
+                    </button>
+                    <button id="add5Btn" class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> 增加5%
+                    </button>
+                    <button id="resetBtn" class="btn btn-warning">
+                        <i class="fas fa-redo"></i> 重置进度
+                    </button>
+                </div>
+                
+                <div class="buttons">
+                    <button id="saveBtn" class="btn btn-outline">
+                        <i class="fas fa-save"></i> 保存进度
+                    </button>
+                    <button id="loadBtn" class="btn btn-outline">
+                        <i class="fas fa-folder-open"></i> 加载进度
+                    </button>
+                </div>
+            </div>
+            
+            <div class="progress-display">
+                <h2 class="section-title"><i class="fas fa-chart-bar"></i> 进度可视化</h2>
+                
+                <div class="progress-text">
+                    <span id="currentGoalName">高等数学复习</span>
+                    <span id="currentProgressText">25%</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-percentage" id="progressPercentage">25%</div>
+                
+                <div class="milestone-container">
+                    <h3 class="section-title"><i class="fas fa-flag"></i> 里程碑</h3>
+                    <ul class="milestone-list" id="milestoneList">
+                        <!-- 里程碑将在这里动态生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="history-section">
+            <div class="history-header">
+                <h2 class="section-title"><i class="fas fa-history"></i> 进度历史记录</h2>
+                <div class="history-controls">
+                    <button id="clearHistoryBtn" class="btn btn-warning">
+                        <i class="fas fa-trash-alt"></i> 清空历史
+                    </button>
+                    <button id="exportHistoryBtn" class="btn btn-outline">
+                        <i class="fas fa-download"></i> 导出历史
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-list" id="historyList">
+                <div class="empty-history" id="emptyHistory">
+                    <i class="fas fa-history"></i>
+                    <p>暂无历史记录，开始更新你的进度吧！</p>
+                </div>
+                <!-- 历史记录将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 编辑历史记录模态框 -->
+    <div class="modal" id="editHistoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">编辑历史记录</h3>
+                <button class="modal-close" id="closeEditModal">&times;</button>
+            </div>
+            
+            <form id="editHistoryForm" class="modal-form">
+                <div class="form-group">
+                    <label for="editDate">日期</label>
+                    <input type="date" id="editDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editTime">时间</label>
+                    <input type="time" id="editTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editOldValue">原始进度 (%)</label>
+                    <input type="number" id="editOldValue" min="0" max="100" step="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editNewValue">新进度 (%)</label>
+                    <input type="number" id="editNewValue" min="0" max="100" step="1" required>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">保存更改</button>
+                    <button type="button" class="btn btn-outline" id="cancelEdit">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 庆祝动画 -->
+    <div class="celebration" id="celebration"></div>
+    
+    <!-- 通知 -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">进度已更新！</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const goalNameInput = document.getElementById('goalName');
+            const progressSlider = document.getElementById('progressSlider');
+            const progressInput = document.getElementById('progressInput');
+            const progressValueDisplay = document.getElementById('progressValueDisplay');
+            const progressFill = document.getElementById('progressFill');
+            const progressPercentage = document.getElementById('progressPercentage');
+            const currentGoalName = document.getElementById('currentGoalName');
+            const currentProgressText = document.getElementById('currentProgressText');
+            const milestoneInput = document.getElementById('milestones');
+            const milestoneList = document.getElementById('milestoneList');
+            const historyList = document.getElementById('historyList');
+            const emptyHistory = document.getElementById('emptyHistory');
+            
+            // 按钮
+            const updateBtn = document.getElementById('updateBtn');
+            const add5Btn = document.getElementById('add5Btn');
+            const resetBtn = document.getElementById('resetBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const loadBtn = document.getElementById('loadBtn');
+            const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+            const exportHistoryBtn = document.getElementById('exportHistoryBtn');
+            
+            // 主题颜色
+            const themeColors = document.querySelectorAll('.theme-color');
+            
+            // 模态框元素
+            const editHistoryModal = document.getElementById('editHistoryModal');
+            const closeEditModal = document.getElementById('closeEditModal');
+            const cancelEdit = document.getElementById('cancelEdit');
+            const editHistoryForm = document.getElementById('editHistoryForm');
+            const editDateInput = document.getElementById('editDate');
+            const editTimeInput = document.getElementById('editTime');
+            const editOldValueInput = document.getElementById('editOldValue');
+            const editNewValueInput = document.getElementById('editNewValue');
+            
+            // 庆祝动画和通知
+            const celebration = document.getElementById('celebration');
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            // 当前进度和历史记录
+            let currentProgress = 25;
+            let progressHistory = [];
+            let milestones = [];
+            let currentTheme = 'blue-green';
+            let editingHistoryIndex = -1; // 正在编辑的历史记录索引
+            
+            // 初始化
+            function init() {
+                // 从本地存储加载数据
+                loadFromLocalStorage();
+                
+                // 更新UI
+                updateProgressDisplay();
+                updateMilestones();
+                updateHistoryList();
+                
+                // 设置事件监听器
+                setupEventListeners();
+                
+                // 显示加载完成通知
+                showNotification('进度加载完成！', 'success');
+            }
+            
+            // 设置事件监听器
+            function setupEventListeners() {
+                // 滑块和输入框同步
+                progressSlider.addEventListener('input', function() {
+                    currentProgress = parseInt(this.value);
+                    progressInput.value = currentProgress;
+                    progressValueDisplay.textContent = `${currentProgress}%`;
+                });
+                
+                progressInput.addEventListener('input', function() {
+                    let value = parseInt(this.value);
+                    if (isNaN(value)) value = 0;
+                    if (value < 0) value = 0;
+                    if (value > 100) value = 100;
+                    
+                    currentProgress = value;
+                    progressSlider.value = currentProgress;
+                    progressValueDisplay.textContent = `${currentProgress}%`;
+                });
+                
+                // 更新进度按钮
+                updateBtn.addEventListener('click', function() {
+                    const oldProgress = currentProgress;
+                    currentProgress = parseInt(progressInput.value);
+                    
+                    if (isNaN(currentProgress)) {
+                        showNotification('请输入有效的进度值！', 'warning');
+                        return;
+                    }
+                    
+                    if (currentProgress < 0) currentProgress = 0;
+                    if (currentProgress > 100) currentProgress = 100;
+                    
+                    // 添加到历史记录
+                    addToHistory(oldProgress, currentProgress);
+                    
+                    // 更新显示
+                    updateProgressDisplay();
+                    
+                    // 检查是否完成
+                    if (currentProgress === 100) {
+                        celebrateCompletion();
+                    }
+                    
+                    // 保存到本地存储
+                    saveToLocalStorage();
+                    
+                    showNotification(`进度已更新到 ${currentProgress}%！`, 'success');
+                });
+                
+                // 增加5%按钮
+                add5Btn.addEventListener('click', function() {
+                    const oldProgress = currentProgress;
+                    currentProgress += 5;
+                    
+                    if (currentProgress > 100) currentProgress = 100;
+                    
+                    // 更新输入控件
+                    progressSlider.value = currentProgress;
+                    progressInput.value = currentProgress;
+                    progressValueDisplay.textContent = `${currentProgress}%`;
+                    
+                    // 添加到历史记录
+                    addToHistory(oldProgress, currentProgress);
+                    
+                    // 更新显示
+                    updateProgressDisplay();
+                    
+                    // 检查是否完成
+                    if (currentProgress === 100) {
+                        celebrateCompletion();
+                    }
+                    
+                    // 保存到本地存储
+                    saveToLocalStorage();
+                    
+                    showNotification(`进度增加了5%，现在是 ${currentProgress}%！`, 'success');
+                });
+                
+                // 重置进度按钮
+                resetBtn.addEventListener('click', function() {
+                    if (confirm('确定要重置进度吗？这将把进度设为0%，但会保留历史记录。')) {
+                        const oldProgress = currentProgress;
+                        currentProgress = 0;
+                        
+                        // 更新输入控件
+                        progressSlider.value = currentProgress;
+                        progressInput.value = currentProgress;
+                        progressValueDisplay.textContent = `${currentProgress}%`;
+                        
+                        // 添加到历史记录
+                        addToHistory(oldProgress, currentProgress);
+                        
+                        // 更新显示
+                        updateProgressDisplay();
+                        
+                        // 保存到本地存储
+                        saveToLocalStorage();
+                        
+                        showNotification('进度已重置为0%！', 'warning');
+                    }
+                });
+                
+                // 保存按钮
+                saveBtn.addEventListener('click', function() {
+                    saveToLocalStorage();
+                    showNotification('进度已保存到本地存储！', 'success');
+                });
+                
+                // 加载按钮
+                loadBtn.addEventListener('click', function() {
+                    loadFromLocalStorage();
+                    updateProgressDisplay();
+                    updateMilestones();
+                    updateHistoryList();
+                    showNotification('已加载保存的进度！', 'success');
+                });
+                
+                // 清空历史按钮
+                clearHistoryBtn.addEventListener('click', function() {
+                    if (progressHistory.length === 0) {
+                        showNotification('历史记录已经是空的！', 'info');
+                        return;
+                    }
+                    
+                    if (confirm('确定要清空所有历史记录吗？此操作不可撤销。')) {
+                        progressHistory = [];
+                        updateHistoryList();
+                        saveToLocalStorage();
+                        showNotification('历史记录已清空！', 'warning');
+                    }
+                });
+                
+                // 导出历史按钮
+                exportHistoryBtn.addEventListener('click', function() {
+                    exportHistoryToCSV();
+                });
+                
+                // 目标名称输入
+                goalNameInput.addEventListener('input', function() {
+                    currentGoalName.textContent = this.value || '未命名目标';
+                    saveToLocalStorage();
+                });
+                
+                // 里程碑输入
+                milestoneInput.addEventListener('change', function() {
+                    updateMilestones();
+                    saveToLocalStorage();
+                });
+                
+                // 主题颜色选择
+                themeColors.forEach(color => {
+                    color.addEventListener('click', function() {
+                        // 移除所有active类
+                        themeColors.forEach(c => c.classList.remove('active'));
+                        
+                        // 添加active类到当前颜色
+                        this.classList.add('active');
+                        
+                        // 更新主题
+                        currentTheme = this.getAttribute('data-theme');
+                        updateProgressBarTheme();
+                        saveToLocalStorage();
+                    });
+                });
+                
+                // 模态框关闭按钮
+                closeEditModal.addEventListener('click', function() {
+                    editHistoryModal.classList.remove('active');
+                });
+                
+                cancelEdit.addEventListener('click', function() {
+                    editHistoryModal.classList.remove('active');
+                });
+                
+                // 点击模态框外部关闭
+                editHistoryModal.addEventListener('click', function(e) {
+                    if (e.target === editHistoryModal) {
+                        editHistoryModal.classList.remove('active');
+                    }
+                });
+                
+                // 编辑历史记录表单提交
+                editHistoryForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const oldValue = parseInt(editOldValueInput.value);
+                    const newValue = parseInt(editNewValueInput.value);
+                    
+                    if (isNaN(oldValue) || isNaN(newValue)) {
+                        showNotification('请输入有效的进度值！', 'warning');
+                        return;
+                    }
+                    
+                    if (oldValue < 0 || oldValue > 100 || newValue < 0 || newValue > 100) {
+                        showNotification('进度值必须在0-100之间！', 'warning');
+                        return;
+                    }
+                    
+                    // 更新历史记录
+                    if (editingHistoryIndex >= 0 && editingHistoryIndex < progressHistory.length) {
+                        const historyItem = progressHistory[editingHistoryIndex];
+                        historyItem.oldValue = oldValue;
+                        historyItem.newValue = newValue;
+                        historyItem.change = newValue - oldValue;
+                        
+                        // 更新日期和时间
+                        const date = editDateInput.value;
+                        const time = editTimeInput.value;
+                        if (date && time) {
+                            const dateObj = new Date(`${date}T${time}`);
+                            historyItem.date = dateObj.toLocaleDateString('zh-CN');
+                            historyItem.time = dateObj.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                            historyItem.timestamp = dateObj.getTime();
+                        }
+                        
+                        // 排序历史记录（按时间倒序）
+                        progressHistory.sort((a, b) => b.timestamp - a.timestamp);
+                        
+                        // 更新显示
+                        updateHistoryList();
+                        
+                        // 保存到本地存储
+                        saveToLocalStorage();
+                        
+                        showNotification('历史记录已更新！', 'success');
+                    }
+                    
+                    // 关闭模态框
+                    editHistoryModal.classList.remove('active');
+                });
+            }
+            
+            // 更新进度显示
+            function updateProgressDisplay() {
+                // 更新进度条
+                progressFill.style.width = `${currentProgress}%`;
+                
+                // 更新百分比显示
+                progressPercentage.textContent = `${currentProgress}%`;
+                currentProgressText.textContent = `${currentProgress}%`;
+                
+                // 更新目标名称
+                currentGoalName.textContent = goalNameInput.value || '未命名目标';
+                
+                // 更新输入控件
+                progressSlider.value = currentProgress;
+                progressInput.value = currentProgress;
+                progressValueDisplay.textContent = `${currentProgress}%`;
+                
+                // 更新里程碑状态
+                updateMilestoneStatus();
+            }
+            
+            // 更新进度条主题
+            function updateProgressBarTheme() {
+                let gradient = '';
+                
+                switch(currentTheme) {
+                    case 'blue-green':
+                        gradient = 'linear-gradient(90deg, #3498db, #2ecc71)';
+                        break;
+                    case 'purple-red':
+                        gradient = 'linear-gradient(90deg, #9b59b6, #e74c3c)';
+                        break;
+                    case 'orange-dark':
+                        gradient = 'linear-gradient(90deg, #f39c12, #d35400)';
+                        break;
+                    case 'teal-dark':
+                        gradient = 'linear-gradient(90deg, #1abc9c, #16a085)';
+                        break;
+                    case 'red-dark':
+                        gradient = 'linear-gradient(90deg, #e74c3c, #c0392b)';
+                        break;
+                    default:
+                        gradient = 'linear-gradient(90deg, #3498db, #2ecc71)';
+                }
+                
+                progressFill.style.background = gradient;
+            }
+            
+            // 更新里程碑
+            function updateMilestones() {
+                const milestoneText = milestoneInput.value;
+                if (!milestoneText.trim()) {
+                    milestones = [];
+                    milestoneList.innerHTML = '<li class="milestone-item"><div class="milestone-text">暂无里程碑</div></li>';
+                    return;
+                }
+                
+                milestones = milestoneText.split(',').map(m => m.trim()).filter(m => m.length > 0);
+                milestoneList.innerHTML = '';
+                
+                // 计算每个里程碑的百分比
+                const milestoneCount = milestones.length;
+                
+                milestones.forEach((milestone, index) => {
+                    const percentage = Math.round((index + 1) * (100 / milestoneCount));
+                    
+                    const li = document.createElement('li');
+                    li.className = 'milestone-item';
+                    li.innerHTML = `
+                        <div class="milestone-check" id="milestoneCheck${index}">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="milestone-text">${milestone}</div>
+                        <div class="milestone-percentage">${percentage}%</div>
+                    `;
+                    
+                    milestoneList.appendChild(li);
+                });
+                
+                // 更新里程碑状态
+                updateMilestoneStatus();
+            }
+            
+            // 更新里程碑状态
+            function updateMilestoneStatus() {
+                const milestoneCount = milestones.length;
+                
+                milestones.forEach((milestone, index) => {
+                    const percentage = Math.round((index + 1) * (100 / milestoneCount));
+                    const checkElement = document.getElementById(`milestoneCheck${index}`);
+                    
+                    if (checkElement) {
+                        if (currentProgress >= percentage) {
+                            checkElement.classList.add('active');
+                        } else {
+                            checkElement.classList.remove('active');
+                        }
+                    }
+                });
+            }
+            
+            // 添加到历史记录
+            function addToHistory(oldValue, newValue) {
+                const now = new Date();
+                const dateString = now.toLocaleDateString('zh-CN');
+                const timeString = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                const change = newValue - oldValue;
+                
+                const historyItem = {
+                    date: dateString,
+                    time: timeString,
+                    oldValue: oldValue,
+                    newValue: newValue,
+                    change: change,
+                    timestamp: now.getTime()
+                };
+                
+                progressHistory.unshift(historyItem);
+                
+                // 只保留最近50条记录
+                if (progressHistory.length > 50) {
+                    progressHistory = progressHistory.slice(0, 50);
+                }
+                
+                updateHistoryList();
+            }
+            
+            // 更新历史记录列表
+            function updateHistoryList() {
+                // 清空列表
+                historyList.innerHTML = '';
+                
+                if (progressHistory.length === 0) {
+                    historyList.appendChild(emptyHistory);
+                    emptyHistory.style.display = 'block';
+                    return;
+                }
+                
+                emptyHistory.style.display = 'none';
+                
+                // 添加历史记录项
+                progressHistory.forEach((item, index) => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.dataset.index = index;
+                    
+                    const changeClass = item.change >= 0 ? 'history-change' : 'history-change negative';
+                    const changeSign = item.change >= 0 ? '+' : '';
+                    
+                    historyItem.innerHTML = `
+                        <div class="history-date">${item.date} ${item.time}</div>
+                        <div class="history-value">${item.oldValue}% → ${item.newValue}%</div>
+                        <div class="${changeClass}">${changeSign}${item.change}%</div>
+                        <div class="history-actions">
+                            <button class="history-action-btn edit" data-index="${index}" title="编辑记录">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="history-action-btn delete" data-index="${index}" title="删除记录">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    historyList.appendChild(historyItem);
+                });
+                
+                // 为编辑和删除按钮添加事件监听器
+                document.querySelectorAll('.history-action-btn.edit').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const index = parseInt(this.dataset.index);
+                        editHistoryRecord(index);
+                    });
+                });
+                
+                document.querySelectorAll('.history-action-btn.delete').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const index = parseInt(this.dataset.index);
+                        deleteHistoryRecord(index);
+                    });
+                });
+            }
+            
+            // 编辑历史记录
+            function editHistoryRecord(index) {
+                if (index >= 0 && index < progressHistory.length) {
+                    const historyItem = progressHistory[index];
+                    editingHistoryIndex = index;
+                    
+                    // 设置表单值
+                    // 将日期字符串转换为YYYY-MM-DD格式
+                    const dateParts = historyItem.date.split('/');
+                    const formattedDate = `${dateParts[0]}-${dateParts[1].padStart(2, '0')}-${dateParts[2].padStart(2, '0')}`;
+                    
+                    editDateInput.value = formattedDate;
+                    editTimeInput.value = historyItem.time;
+                    editOldValueInput.value = historyItem.oldValue;
+                    editNewValueInput.value = historyItem.newValue;
+                    
+                    // 显示模态框
+                    editHistoryModal.classList.add('active');
+                }
+            }
+            
+            // 删除历史记录
+            function deleteHistoryRecord(index) {
+                if (index >= 0 && index < progressHistory.length) {
+                    if (confirm('确定要删除这条历史记录吗？')) {
+                        progressHistory.splice(index, 1);
+                        updateHistoryList();
+                        saveToLocalStorage();
+                        showNotification('历史记录已删除！', 'warning');
+                    }
+                }
+            }
+            
+            // 导出历史记录为CSV
+            function exportHistoryToCSV() {
+                if (progressHistory.length === 0) {
+                    showNotification('没有历史记录可导出！', 'info');
+                    return;
+                }
+                
+                // 创建CSV内容
+                let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+                csvContent += "日期,时间,原始进度(%),新进度(%),变化量(%)\n";
+                
+                progressHistory.forEach(item => {
+                    const row = [
+                        item.date,
+                        item.time,
+                        item.oldValue,
+                        item.newValue,
+                        item.change
+                    ];
+                    csvContent += row.join(",") + "\n";
+                });
+                
+                // 创建下载链接
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", `进度历史记录_${new Date().toISOString().slice(0, 10)}.csv`);
+                document.body.appendChild(link);
+                
+                // 触发下载
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('历史记录已导出为CSV文件！', 'success');
+            }
+            
+            // 庆祝完成
+            function celebrateCompletion() {
+                celebration.style.display = 'block';
+                
+                // 创建彩色纸屑
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    // 随机颜色
+                    const colors = ['#f1c40f', '#e74c3c', '#9b59b6', '#3498db', '#2ecc71', '#1abc9c'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.backgroundColor = color;
+                    
+                    // 随机位置
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    
+                    // 随机大小
+                    const width = 5 + Math.random() * 10;
+                    const height = 10 + Math.random() * 15;
+                    confetti.style.width = `${width}px`;
+                    confetti.style.height = `${height}px`;
+                    
+                    // 随机动画
+                    const duration = 1 + Math.random() * 2;
+                    const delay = Math.random() * 2;
+                    
+                    confetti.style.animation = `
+                        fall ${duration}s ease-in ${delay}s forwards,
+                        sway ${duration/2}s ease-in-out ${delay}s infinite alternate
+                    `;
+                    
+                    celebration.appendChild(confetti);
+                    
+                    // 移除动画完成后的元素
+                    setTimeout(() => {
+                        if (confetti.parentNode) {
+                            confetti.parentNode.removeChild(confetti);
+                        }
+                    }, (duration + delay) * 1000);
+                }
+                
+                // 隐藏庆祝动画
+                setTimeout(() => {
+                    celebration.style.display = 'none';
+                    celebration.innerHTML = '';
+                }, 5000);
+                
+                // 显示庆祝通知
+                showNotification('🎉 恭喜！你已经完成了100%的进度！', 'success');
+            }
+            
+            // 显示通知
+            function showNotification(message, type = 'success') {
+                notificationText.textContent = message;
+                
+                // 设置通知类型
+                notification.className = 'notification';
+                if (type === 'warning') {
+                    notification.classList.add('warning');
+                    notification.querySelector('i').className = 'fas fa-exclamation-triangle';
+                } else if (type === 'info') {
+                    notification.classList.add('info');
+                    notification.querySelector('i').className = 'fas fa-info-circle';
+                } else {
+                    notification.querySelector('i').className = 'fas fa-check-circle';
+                }
+                
+                notification.classList.add('show');
+                
+                // 3秒后隐藏通知
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // 保存到本地存储
+            function saveToLocalStorage() {
+                const data = {
+                    goalName: goalNameInput.value,
+                    progress: currentProgress,
+                    milestones: milestoneInput.value,
+                    theme: currentTheme,
+                    history: progressHistory
+                };
+                
+                localStorage.setItem('progressTrackerData', JSON.stringify(data));
+            }
+            
+            // 从本地存储加载
+            function loadFromLocalStorage() {
+                const savedData = localStorage.getItem('progressTrackerData');
+                
+                if (savedData) {
+                    try {
+                        const data = JSON.parse(savedData);
+                        
+                        goalNameInput.value = data.goalName || '高等数学复习';
+                        currentProgress = data.progress || 25;
+                        milestoneInput.value = data.milestones || '第一章,期中复习,模拟考试,最终复习';
+                        currentTheme = data.theme || 'blue-green';
+                        progressHistory = data.history || [];
+                        
+                        // 更新主题选择
+                        themeColors.forEach(color => {
+                            color.classList.remove('active');
+                            if (color.getAttribute('data-theme') === currentTheme) {
+                                color.classList.add('active');
+                            }
+                        });
+                        
+                    } catch (e) {
+                        console.error('加载保存的数据时出错:', e);
+                    }
+                }
+            }
+            
+            // 添加CSS动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    to {
+                        top: 100vh;
+                        opacity: 0;
+                    }
+                }
+                
+                @keyframes sway {
+                    from {
+                        transform: translateX(-10px);
+                    }
+                    to {
+                        transform: translateX(10px);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // 初始化应用
+            init();
+        });
+    </script>
+</body>
+</html>

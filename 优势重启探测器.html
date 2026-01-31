@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优势重启探测器 | 发现隐藏的自我力量</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6A67CE;
+            --secondary: #9D65C9;
+            --accent: #FF7E5F;
+            --light: #F8F9FF;
+            --dark: #2D3047;
+            --success: #4ECDC4;
+            --shadow: 0 15px 35px rgba(106, 103, 206, 0.12);
+            --gradient: linear-gradient(135deg, #6A67CE 0%, #9D65C9 50%, #FF7E5F 100%);
+        }
+
+        body {
+            font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(106, 103, 206, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(157, 101, 201, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(255, 126, 95, 0.08) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            border-radius: 25px;
+            background: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(106, 103, 206, 0.3);
+            animation: pulse 3s infinite alternate;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3.2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 10px rgba(106, 103, 206, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #5D5D7A;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(106, 103, 206, 0.15) 0%, rgba(157, 101, 201, 0.15) 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: var(--shadow);
+            margin-bottom: 35px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(106, 103, 206, 0.18);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(106, 103, 206, 0.02) 100%);
+            z-index: 0;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            color: #5D5D7A;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+        }
+
+        .intro-illustration {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(106, 103, 206, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .icon-item:hover .icon-circle {
+            transform: scale(1.1);
+        }
+
+        .icon-label {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(106, 103, 206, 0.25);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-start {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .btn-start:hover {
+            box-shadow: 0 12px 25px rgba(106, 103, 206, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .question-container {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: slideInUp 0.7s ease-out;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #E8EAF6;
+        }
+
+        .question-number-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.6rem;
+            margin-right: 20px;
+            box-shadow: 0 8px 20px rgba(106, 103, 206, 0.3);
+        }
+
+        .question-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-count {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .question-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            font-weight: 600;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        .question-hint {
+            background: linear-gradient(135deg, #F8F9FF, #E8EAF6);
+            padding: 20px 25px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent);
+            position: relative;
+        }
+
+        .hint-icon {
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        .hint-text {
+            color: #5D5D7A;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .answer-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .answer-area {
+            width: 100%;
+            min-height: 180px;
+            padding: 25px;
+            border: 2px solid #E8EAF6;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(106, 103, 206, 0.05);
+        }
+
+        .answer-area:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(106, 103, 206, 0.15);
+        }
+
+        .answer-area::placeholder {
+            color: #A5A6C0;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #A5A6C0;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: #5D5D7A;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: #E8EAF6;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn-prev {
+            background: white;
+            color: var(--primary);
+            border: 2px solid #E8EAF6;
+        }
+
+        .btn-prev:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-next {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-next:hover {
+            box-shadow: 0 12px 25px rgba(106, 103, 206, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 8px 20px rgba(106, 103, 206, 0.25) !important;
+        }
+
+        .btn:disabled:hover::before {
+            width: 0%;
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+
+        .results-header {
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .results-icon {
+            font-size: 5.5rem;
+            color: var(--success);
+            margin-bottom: 25px;
+            animation: bounce 1.5s infinite alternate;
+            filter: drop-shadow(0 10px 15px rgba(78, 205, 196, 0.3));
+        }
+
+        .results-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Ma Shan Zheng', cursive;
+            letter-spacing: 1.5px;
+        }
+
+        .results-subtitle {
+            font-size: 1.3rem;
+            color: #5D5D7A;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .strengths-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .strengths-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #E8EAF6;
+        }
+
+        .strengths-title i {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 2rem;
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .strength-card {
+            background: linear-gradient(135deg, #F8F9FF, #F0F2FF);
+            border-radius: 18px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid #E8EAF6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strength-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(106, 103, 206, 0.15);
+            border-color: var(--primary);
+        }
+
+        .strength-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .strength-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .strength-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .strength-description {
+            color: #5D5D7A;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .results-message {
+            background: linear-gradient(135deg, #F8F9FF, #E8EAF6);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .message-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .message-title i {
+            color: var(--accent);
+            margin-right: 15px;
+        }
+
+        .message-content {
+            color: #5D5D7A;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .results-footer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-restart {
+            background: linear-gradient(90deg, var(--accent), #FF9F80);
+            color: white;
+        }
+
+        .btn-download {
+            background: white;
+            color: var(--primary);
+            border: 2px solid #E8EAF6;
+        }
+
+        .btn-download:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(106, 103, 206, 0.1), rgba(157, 101, 201, 0.1));
+            animation: float 20s infinite linear;
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 5%;
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .shape-3 {
+            width: 70px;
+            height: 70px;
+            bottom: 15%;
+            left: 15%;
+            animation-delay: -10s;
+            animation-duration: 18s;
+        }
+
+        .shape-4 {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 15%;
+            animation-delay: -15s;
+            animation-duration: 22s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                padding: 30px;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .strengths-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-title {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 1rem;
+            }
+            
+            .icon-group {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .question-number-container {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <i class="fas fa-search logo-icon"></i>
+                </div>
+                <h1>优势重启探测器</h1>
+            </div>
+            <p class="subtitle">通过回顾人生中的高光时刻（哪怕很小），重新发现被你遗忘的个人优势与韧性，重建自信</p>
+        </header>
+        
+        <main>
+            <!-- 介绍部分 -->
+            <div class="card intro-card" id="introCard">
+                <div class="intro-text">
+                    <p>欢迎来到 <span class="highlight">优势重启探测器</span>！</p>
+                    <p>在忙碌的生活中，我们常常忘记了自己的闪光点。这个探测器将引导你回顾过去的成功经历和美好时刻，帮助你重新发现自己的优势、韧性和潜力。</p>
+                    <p>准备好开始这段自我发现的旅程了吗？让我们一起探索你的内在光芒！</p>
+                </div>
+                
+                <div class="intro-illustration">
+                    <div class="icon-group">
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="icon-label">发现优势</div>
+                        </div>
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="icon-label">重建自信</div>
+                        </div>
+                        <div class="icon-item">
+                            <div class="icon-circle">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="icon-label">激发潜能</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn btn-start" id="startBtn">
+                        <i class="fas fa-play-circle"></i> 开始探测
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 问题部分 -->
+            <div class="card question-card" id="questionCard" style="display: none;">
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <span id="currentQuestion">1</span>/<span id="totalQuestions">8</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                
+                <!-- 问题容器将通过JavaScript动态加载 -->
+                <div id="questionContainer"></div>
+            </div>
+            
+            <!-- 结果部分 -->
+            <div class="results-container" id="resultsContainer">
+                <div class="results-header">
+                    <div class="results-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2 class="results-title">优势探测完成！</h2>
+                    <p class="results-subtitle">基于你的回答，我们发现了以下个人优势与韧性特质</p>
+                </div>
+                
+                <!-- 优势总结部分 -->
+                <div class="strengths-container">
+                    <h3 class="strengths-title"><i class="fas fa-star"></i> 识别出的核心优势</h3>
+                    <div class="strengths-grid" id="strengthsGrid">
+                        <!-- 优势卡片将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 个性化消息 -->
+                <div class="results-message">
+                    <h3 class="message-title"><i class="fas fa-quote-left"></i> 给你的特别提醒</h3>
+                    <div class="message-content" id="personalMessage">
+                        <!-- 个性化消息将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 结果页脚 -->
+                <div class="results-footer">
+                    <button class="btn btn-download" id="downloadBtn">
+                        <i class="fas fa-download"></i> 保存我的优势
+                    </button>
+                    <button class="btn btn-restart" id="restartBtn">
+                        <i class="fas fa-redo"></i> 重新开始
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <footer style="text-align: center; color: #A5A6C0; padding: 30px; margin-top: 40px;">
+            <p>© 2023 优势重启探测器 | 设计用于个人成长与自我发现</p>
+            <p style="font-size: 0.9rem; margin-top: 10px; font-style: italic;">每一个微小的闪光点，都是你独特光芒的一部分</p>
+        </footer>
+    </div>
+
+    <script>
+        // 问题数据
+        const questions = [
+            {
+                id: 1,
+                text: "回想一个你感到真正自豪的成就，无论大小。当时发生了什么？你是如何做到的？",
+                hint: "可以是工作上的成功、学会一项新技能、帮助他人，甚至是克服了一个小困难。详细描述当时的细节，越具体越好。"
+            },
+            {
+                id: 2,
+                text: "描述一次你从挫折或失败中恢复过来的经历。是什么帮助你重新站起来的？",
+                hint: "想想你内心的力量、他人的支持，或是你采取的具体行动。这次经历教会了你什么关于自己的事情？"
+            },
+            {
+                id: 3,
+                text: "有没有一个时刻，别人因为你的帮助而特别感激你？你做了什么？",
+                hint: "帮助朋友、家人、同事，甚至是陌生人的经历都可以。关注你提供的帮助以及它对他人的影响。"
+            },
+            {
+                id: 4,
+                text: "当你面临压力或挑战时，你通常如何应对？有没有特别有效的应对策略？",
+                hint: "思考你处理压力的独特方式，比如深呼吸、与他人交谈、制定计划、运动或任何对你有效的方法。"
+            },
+            {
+                id: 5,
+                text: "回想一次你学习新事物并掌握它的经历。你是如何保持动力和坚持学习的？",
+                hint: "可以是一种语言、一项运动、一种乐器、一个软件，或是任何你投入时间学习并最终掌握的东西。"
+            },
+            {
+                id: 6,
+                text: "描述一次你为他人带来积极影响的经历。你看到了什么样的改变？",
+                hint: "可能是激励了某人、改善了团队氛围、帮助他人成长，或是为社区做出了贡献。"
+            },
+            {
+                id: 7,
+                text: "有没有一个时刻，你做出了艰难但正确的决定？是什么引导你做出这个决定的？",
+                hint: "思考你的价值观、直觉、理性分析或道德准则如何帮助你做出了那个艰难的决定。"
+            },
+            {
+                id: 8,
+                text: "基于前面的反思，你现在如何总结自己的三个最大优点？有什么新的自我发现？",
+                hint: "不要过于谦虚，真诚地认可自己的优势。基于之前的回答，你现在对自己的优势有什么新的认识？"
+            }
+        ];
+
+        // 优势库
+        const strengthsLibrary = [
+            {
+                name: "坚韧不拔",
+                icon: "fas fa-fist-raised",
+                description: "在困难面前保持决心，能够从挫折中快速恢复并继续前进。",
+                keywords: ["坚持", "毅力", "不放弃", "持续", "克服", "恢复"]
+            },
+            {
+                name: "创造力",
+                icon: "fas fa-palette",
+                description: "能够产生新想法、新方法，以独特和创新的方式解决问题。",
+                keywords: ["创新", "创造", "独特", "新颖", "原创", "想象力"]
+            },
+            {
+                name: "同理心",
+                icon: "fas fa-hands-helping",
+                description: "能够理解他人的感受和观点，与他人建立深刻的情感连接。",
+                keywords: ["理解", "感受", "关心", "体贴", "同情", "支持"]
+            },
+            {
+                name: "领导力",
+                icon: "fas fa-crown",
+                description: "能够引导和激励他人，为团队设定方向并承担责任。",
+                keywords: ["带领", "组织", "指导", "激励", "影响", "责任"]
+            },
+            {
+                name: "适应力",
+                icon: "fas fa-sync-alt",
+                description: "能够适应新环境、新挑战，灵活调整策略和方法。",
+                keywords: ["适应", "调整", "灵活", "应变", "变化", "开放"]
+            },
+            {
+                name: "解决问题",
+                icon: "fas fa-puzzle-piece",
+                description: "能够分析复杂情况，制定有效策略并找到解决方案。",
+                keywords: ["解决", "分析", "处理", "应对", "策略", "逻辑"]
+            },
+            {
+                name: "沟通能力",
+                icon: "fas fa-comments",
+                description: "能够清晰表达想法，有效倾听并与他人建立良好沟通。",
+                keywords: ["表达", "倾听", "解释", "交流", "说服", "清晰"]
+            },
+            {
+                name: "团队合作",
+                icon: "fas fa-users",
+                description: "能够在团队中有效工作，支持他人并为共同目标努力。",
+                keywords: ["合作", "协作", "支持", "配合", "团队", "贡献"]
+            },
+            {
+                name: "责任心",
+                icon: "fas fa-shield-alt",
+                description: "对自己的行为和承诺负责，值得他人信赖和依靠。",
+                keywords: ["负责", "可靠", "尽责", "承诺", "担当", "诚信"]
+            },
+            {
+                name: "积极乐观",
+                icon: "fas fa-sun",
+                description: "保持积极心态，看到困难中的机会，对未来充满信心和希望。",
+                keywords: ["积极", "乐观", "希望", "正面", "阳光", "信心"]
+            },
+            {
+                name: "自我反思",
+                icon: "fas fa-brain",
+                description: "能够从经验中学习，不断反思和改进自己的行为和思维。",
+                keywords: ["反思", "思考", "内省", "学习", "成长", "改进"]
+            },
+            {
+                name: "决策能力",
+                icon: "fas fa-balance-scale",
+                description: "能够在复杂情况下做出明智决定，坚持自己的价值观和原则。",
+                keywords: ["决定", "选择", "判断", "权衡", "果断", "价值观"]
+            }
+        ];
+
+        // 个性化消息
+        const messages = [
+            "记住，这些优势一直存在于你身上，只是有时会被生活的忙碌所掩盖。请珍视这些特质，它们是你面对挑战的宝贵资源！",
+            "你的每一次努力都在塑造更好的自己。这些优势是你过去所有经历的结晶，也是你未来成长的基石。",
+            "优势就像肌肉，越使用越强大。继续在日常中运用这些优势，你会发现自己变得更自信、更有能力。",
+            "即使在你觉得自己不够好的时候，这些优势也在默默地支持着你。认可并信任自己的内在力量。",
+            "优势不是一成不变的。随着你的成长和经历，它们会不断发展和演化，成为你独特的个人标志。"
+        ];
+
+        // 当前问题索引
+        let currentQuestionIndex = 0;
+        // 用户答案存储
+        let userAnswers = new Array(questions.length).fill('');
+        // 检测到的优势
+        let detectedStrengths = [];
+
+        // DOM元素
+        const introCard = document.getElementById('introCard');
+        const questionCard = document.getElementById('questionCard');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const questionContainer = document.getElementById('questionContainer');
+        const progressFill = document.getElementById('progressFill');
+        const currentQuestionSpan = document.getElementById('currentQuestion');
+        const totalQuestionsSpan = document.getElementById('totalQuestions');
+        const progressPercent = document.getElementById('progressPercent');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const strengthsGrid = document.getElementById('strengthsGrid');
+        const personalMessage = document.getElementById('personalMessage');
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            totalQuestionsSpan.textContent = questions.length;
+            
+            // 事件监听
+            startBtn.addEventListener('click', startQuestionnaire);
+            restartBtn.addEventListener('click', restartQuestionnaire);
+            downloadBtn.addEventListener('click', downloadResults);
+            
+            // 初始显示介绍卡片
+            introCard.style.display = 'block';
+            questionCard.style.display = 'none';
+            resultsContainer.style.display = 'none';
+        });
+
+        // 开始问卷
+        function startQuestionnaire() {
+            introCard.style.display = 'none';
+            questionCard.style.display = 'block';
+            questionCard.classList.add('active');
+            currentQuestionIndex = 0;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // 加载问题
+        function loadQuestion(index) {
+            const question = questions[index];
+            
+            // 更新进度
+            const progress = ((index + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            currentQuestionSpan.textContent = index + 1;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+            
+            // 创建问题HTML
+            questionContainer.innerHTML = `
+                <div class="question-container active">
+                    <div class="question-header">
+                        <div class="question-number-container">
+                            <div class="question-number">${question.id}</div>
+                            <div class="question-info">
+                                <div class="question-count">问题 ${question.id} / ${questions.length}</div>
+                                <div class="question-title">${getCategoryTitle(question.id)}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-text">${question.text}</div>
+                    
+                    <div class="question-hint">
+                        <div class="hint-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="hint-text">${question.hint}</div>
+                    </div>
+                    
+                    <div class="answer-container">
+                        <textarea 
+                            class="answer-area" 
+                            id="answerInput" 
+                            placeholder="请在这里写下你的回答（尽量详细，这将帮助我们更准确地分析你的优势）..."
+                            maxlength="1000"
+                        >${userAnswers[index]}</textarea>
+                        <div class="char-count">
+                            <span id="charCount">${userAnswers[index].length}</span>/1000 字符
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加按钮
+            const buttonsHTML = `
+                <div class="buttons">
+                    <button class="btn btn-prev" id="prevBtn" ${index === 0 ? 'disabled' : ''}>
+                        <i class="fas fa-arrow-left"></i> 上一题
+                    </button>
+                    <button class="btn btn-next" id="nextBtn" ${userAnswers[index].trim().length === 0 ? 'disabled' : ''}>
+                        ${index === questions.length - 1 ? '查看结果 <i class="fas fa-chart-bar"></i>' : '下一题 <i class="fas fa-arrow-right"></i>'}
+                    </button>
+                </div>
+            `;
+            
+            questionContainer.insertAdjacentHTML('beforeend', buttonsHTML);
+            
+            // 事件监听
+            const answerInput = document.getElementById('answerInput');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const charCount = document.getElementById('charCount');
+            
+            // 字符计数
+            answerInput.addEventListener('input', function() {
+                const text = answerInput.value;
+                charCount.textContent = text.length;
+                userAnswers[index] = text;
+                
+                // 启用/禁用下一题按钮
+                if (text.trim().length > 0) {
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.disabled = true;
+                }
+            });
+            
+            // 上一题按钮
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestionIndex > 0) {
+                    saveAnswer(index);
+                    currentQuestionIndex--;
+                    loadQuestion(currentQuestionIndex);
+                }
+            });
+            
+            // 下一题/完成按钮
+            nextBtn.addEventListener('click', function() {
+                saveAnswer(index);
+                
+                if (index === questions.length - 1) {
+                    analyzeStrengths();
+                    showResults();
+                } else {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                }
+            });
+            
+            // 初始焦点
+            answerInput.focus();
+        }
+
+        // 获取分类标题
+        function getCategoryTitle(questionId) {
+            const categories = [
+                "成就回顾",
+                "韧性展现", 
+                "助人经历",
+                "压力应对",
+                "学习成长",
+                "积极影响",
+                "艰难决策",
+                "自我总结"
+            ];
+            return categories[questionId - 1] || "自我探索";
+        }
+
+        // 保存答案
+        function saveAnswer(index) {
+            const answerInput = document.getElementById('answerInput');
+            if (answerInput) {
+                userAnswers[index] = answerInput.value;
+            }
+        }
+
+        // 分析优势
+        function analyzeStrengths() {
+            detectedStrengths = [];
+            const allAnswers = userAnswers.join(' ').toLowerCase();
+            
+            // 检查每个优势
+            strengthsLibrary.forEach(strength => {
+                let matchCount = 0;
+                
+                strength.keywords.forEach(keyword => {
+                    const regex = new RegExp(keyword.toLowerCase(), 'g');
+                    const matches = allAnswers.match(regex);
+                    if (matches) {
+                        matchCount += matches.length;
+                    }
+                });
+                
+                if (matchCount > 0) {
+                    detectedStrengths.push({
+                        ...strength,
+                        matchCount: matchCount
+                    });
+                }
+            });
+            
+            // 按匹配次数排序
+            detectedStrengths.sort((a, b) => b.matchCount - a.matchCount);
+            
+            // 如果没有检测到优势，提供默认优势
+            if (detectedStrengths.length === 0) {
+                detectedStrengths = [
+                    { name: "自我反思", icon: "fas fa-brain", description: "能够从经验中学习，不断反思和改进自己。" },
+                    { name: "成长心态", icon: "fas fa-seedling", description: "相信能力可以通过努力和发展来培养。" },
+                    { name: "真诚", icon: "fas fa-heart", description: "保持真实和诚实，对自己的感受和想法坦率。" }
+                ];
+            }
+            
+            // 限制最多显示6个优势
+            if (detectedStrengths.length > 6) {
+                detectedStrengths = detectedStrengths.slice(0, 6);
+            }
+        }
+
+        // 显示结果
+        function showResults() {
+            questionCard.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            // 清空优势网格
+            strengthsGrid.innerHTML = '';
+            
+            // 添加检测到的优势卡片
+            detectedStrengths.forEach(strength => {
+                const strengthCard = document.createElement('div');
+                strengthCard.className = 'strength-card';
+                strengthCard.innerHTML = `
+                    <div class="strength-icon">
+                        <i class="${strength.icon}"></i>
+                    </div>
+                    <h4 class="strength-name">${strength.name}</h4>
+                    <p class="strength-description">${strength.description}</p>
+                `;
+                strengthsGrid.appendChild(strengthCard);
+            });
+            
+            // 添加个性化消息
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            personalMessage.textContent = randomMessage;
+            
+            // 添加结果动画
+            const strengthCards = document.querySelectorAll('.strength-card');
+            strengthCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fadeInUp');
+            });
+        }
+
+        // 下载结果
+        function downloadResults() {
+            // 创建报告内容
+            let reportContent = `优势重启探测器 - 个人优势报告\n`;
+            reportContent += `生成时间: ${new Date().toLocaleString()}\n\n`;
+            reportContent += `识别出的核心优势:\n\n`;
+            
+            detectedStrengths.forEach((strength, index) => {
+                reportContent += `${index + 1}. ${strength.name}\n`;
+                reportContent += `   描述: ${strength.description}\n\n`;
+            });
+            
+            reportContent += `个人提醒:\n`;
+            reportContent += `${personalMessage.textContent}\n\n`;
+            reportContent += `---\n`;
+            reportContent += `优势重启探测器 | 发现隐藏的自我力量\n`;
+            
+            // 创建下载
+            const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `我的优势报告_${new Date().toISOString().slice(0, 10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // 显示成功消息
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<i class="fas fa-check"></i> 已保存！';
+            downloadBtn.style.background = 'linear-gradient(90deg, #4ECDC4, #6A67CE)';
+            
+            setTimeout(() => {
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.style.background = '';
+            }, 2000);
+        }
+
+        // 重新开始问卷
+        function restartQuestionnaire() {
+            userAnswers = new Array(questions.length).fill('');
+            detectedStrengths = [];
+            resultsContainer.style.display = 'none';
+            introCard.style.display = 'block';
+            introCard.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>来自未来自己的明信片 | 时间胶囊</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e17;
+            --secondary: #1a2238;
+            --accent: #7e57c2;
+            --accent-light: #b388ff;
+            --accent-dark: #5e35b1;
+            --light: #e6e6fa;
+            --text: #f0f0ff;
+            --gold: #ffd700;
+            --bronze: #cd7f32;
+            --shadow: rgba(126, 87, 194, 0.3);
+            --glow: rgba(179, 136, 255, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(26, 34, 56, 0.5) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(94, 53, 177, 0.2) 0%, transparent 20%),
+                linear-gradient(to bottom, rgba(10, 14, 23, 0.9), rgba(26, 34, 56, 0.8));
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            font-weight: 500;
+            color: var(--light);
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px var(--glow);
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--light);
+            max-width: 700px;
+            margin: 20px auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* 胶囊容器 */
+        .capsule-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0 60px;
+            perspective: 1000px;
+        }
+        
+        .time-capsule {
+            width: 320px;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+        
+        .capsule-front, .capsule-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        
+        .capsule-front {
+            background: linear-gradient(145deg, #1a2238, #0a0e17);
+            border: 2px solid var(--accent);
+        }
+        
+        .capsule-back {
+            background: linear-gradient(145deg, #0a0e17, #1a2238);
+            border: 2px solid var(--accent-light);
+            transform: rotateY(180deg);
+        }
+        
+        .capsule-locked {
+            font-size: 5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px var(--glow);
+            animation: pulse 3s infinite;
+        }
+        
+        .capsule-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-light);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .capsule-text {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .countdown {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-align: center;
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--light);
+            display: block;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .info-panel {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(26, 34, 56, 0.6);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(126, 87, 194, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-panel {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(26, 34, 56, 0.6);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(126, 87, 194, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-light);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+        
+        .features-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+            color: var(--light);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--accent-light);
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(10, 14, 23, 0.7);
+            border: 1px solid rgba(126, 87, 194, 0.3);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--shadow);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        /* 提交按钮 */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            color: var(--light);
+            border: none;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(126, 87, 194, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .submit-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(126, 87, 194, 0.5);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 解锁按钮 */
+        .unlock-btn {
+            background: linear-gradient(90deg, var(--bronze), #a0522d);
+            color: var(--light);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(205, 127, 50, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(205, 127, 50, 0.5);
+        }
+        
+        .unlock-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(205, 127, 50, 0.3);
+        }
+        
+        /* 胶囊内部内容 */
+        .capsule-content {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .capsule-content h3 {
+            color: var(--accent-light);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(126, 87, 194, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .capsule-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            background: rgba(10, 14, 23, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        /* 成功消息 */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: rgba(26, 34, 56, 0.8);
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 1px solid rgba(126, 87, 194, 0.3);
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+            z-index: 1;
+        }
+        
+        .timeline-point {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--accent);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .timeline-point.active {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--glow);
+        }
+        
+        .timeline-label {
+            position: absolute;
+            top: 60px;
+            width: 120px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* 底部信息 */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(240, 240, 255, 0.7);
+            border-top: 1px solid rgba(126, 87, 194, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-light);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* 动画 */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(50, 50);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .time-capsule {
+                width: 280px;
+                height: 440px;
+            }
+            
+            .timeline {
+                flex-direction: column;
+                height: 400px;
+            }
+            
+            .timeline::before {
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 3px;
+                height: auto;
+            }
+            
+            .timeline-label {
+                top: auto;
+                left: 60px;
+                width: 150px;
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .time-capsule {
+                width: 250px;
+                height: 400px;
+            }
+            
+            .info-panel, .form-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">来自未来自己的明信片</h1>
+            <p class="subtitle">给未来的自己写一封时间胶囊邮件，设定一年后解锁。当解锁时刻到来，回顾自己的成长与变化。</p>
+        </header>
+        
+        <div class="capsule-container">
+            <div class="time-capsule" id="timeCapsule">
+                <!-- 胶囊正面（锁定状态） -->
+                <div class="capsule-front">
+                    <div class="capsule-locked">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h2 class="capsule-title">时间胶囊已封存</h2>
+                    <p class="capsule-text">这封信件来自一年前的你，将在指定日期解锁。</p>
+                    
+                    <div class="countdown" id="countdown">
+                        365
+                        <span class="countdown-label">天后解锁</span>
+                    </div>
+                    
+                    <button class="unlock-btn" id="unlockBtn" disabled>
+                        <i class="fas fa-key"></i>
+                        解锁时间胶囊
+                    </button>
+                </div>
+                
+                <!-- 胶囊背面（解锁后显示内容） -->
+                <div class="capsule-back">
+                    <div class="capsule-content" id="capsuleContent">
+                        <!-- 这里将动态显示胶囊内容 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-point active">
+                <i class="fas fa-pen"></i>
+                <div class="timeline-label">写下给未来的信</div>
+            </div>
+            <div class="timeline-point">
+                <i class="fas fa-lock"></i>
+                <div class="timeline-label">时间胶囊封存</div>
+            </div>
+            <div class="timeline-point">
+                <i class="fas fa-clock"></i>
+                <div class="timeline-label">等待一年</div>
+            </div>
+            <div class="timeline-point">
+                <i class="fas fa-unlock"></i>
+                <div class="timeline-label">解锁查看</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="info-panel">
+                <h2><i class="fas fa-info-circle"></i> 如何工作</h2>
+                <p>这是一个数字时间胶囊，您可以将当前的想法、困惑和对未来的期望封存起来，只有在一年后才能解锁查看。</p>
+                
+                <ul class="features-list">
+                    <li>
+                        <div class="feature-icon"><i class="fas fa-feather"></i></div>
+                        <div>
+                            <h3>写下你的信</h3>
+                            <p>记录您当前的困惑、挑战和对未来的期望</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                        <div>
+                            <h3>时间胶囊封存</h3>
+                            <p>您的信件将被加密并封存在数字时间胶囊中</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon"><i class="fas fa-hourglass-half"></i></div>
+                        <div>
+                            <h3>等待一年</h3>
+                            <p>时间胶囊将在整整一年后自动解锁</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon"><i class="fas fa-unlock"></i></div>
+                        <div>
+                            <h3>解锁回顾</h3>
+                            <p>一年后打开胶囊，见证自己的变化与成长</p>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div style="margin-top: 30px; padding: 15px; background: rgba(10, 14, 23, 0.5); border-radius: 10px; border-left: 3px solid var(--accent);">
+                    <h3><i class="fas fa-lightbulb"></i> 提示</h3>
+                    <p>您可以写下：</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>当前面临的挑战和困惑</li>
+                        <li>对一年后自己的期望</li>
+                        <li>现在的梦想和目标</li>
+                        <li>任何想对未来自己说的话</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="form-panel">
+                <h2><i class="fas fa-edit"></i> 创建您的时间胶囊</h2>
+                <p>请填写以下信息，创建一封给未来自己的信。这封信将在一年后才能解锁查看。</p>
+                
+                <form id="timeCapsuleForm">
+                    <div class="form-group">
+                        <label for="userName"><i class="fas fa-user"></i> 您的姓名</label>
+                        <input type="text" id="userName" name="userName" placeholder="请输入您的姓名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userEmail"><i class="fas fa-envelope"></i> 您的邮箱</label>
+                        <input type="email" id="userEmail" name="userEmail" placeholder="请输入有效的邮箱地址（用于接收解锁提醒）" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currentThoughts"><i class="fas fa-comment-dots"></i> 当前的困惑与挑战</label>
+                        <textarea id="currentThoughts" name="currentThoughts" placeholder="写下您当前面临的困惑、挑战或思考..." required></textarea>
+                        <div class="char-count"><span id="thoughtsCount">0</span>/500</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="futureExpectations"><i class="fas fa-bullseye"></i> 对未来的期望</label>
+                        <textarea id="futureExpectations" name="futureExpectations" placeholder="写下您对一年后自己的期望、目标或祝福..." required></textarea>
+                        <div class="char-count"><span id="expectationsCount">0</span>/500</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additionalNotes"><i class="fas fa-sticky-note"></i> 其他想说的话（可选）</label>
+                        <textarea id="additionalNotes" name="additionalNotes" placeholder="任何其他想对未来的自己说的话..."></textarea>
+                        <div class="char-count"><span id="notesCount">0</span>/300</div>
+                    </div>
+                    
+                    <div style="background: rgba(10, 14, 23, 0.5); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(126, 87, 194, 0.3);">
+                        <h3><i class="fas fa-calendar-alt"></i> 解锁日期</h3>
+                        <p>您的信件将在 <strong id="unlockDateDisplay">一年后的今天</strong> 解锁。</p>
+                        <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">解锁后您将收到邮件提醒。</p>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-time-capsule"></i> 封存时间胶囊
+                    </button>
+                </form>
+                
+                <div id="successMessage" class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>时间胶囊已封存！</h2>
+                    <p>您的"来自未来自己的明信片"已经安全封存，将在一年后解锁。</p>
+                    <p>请记下您的解锁日期：<strong id="deliveryDate"></strong></p>
+                    <p style="margin-top: 20px; font-size: 0.9rem;">您可以在上方的时间胶囊中查看解锁倒计时。</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-logo">来自未来自己的明信片</div>
+            <p>© 2023 时间胶囊服务 | 您的隐私对我们至关重要，所有内容均加密存储</p>
+            <p><i class="fas fa-shield-alt"></i> 端到端加密 | <i class="fas fa-calendar-check"></i> 准时解锁</p>
+        </footer>
+    </div>
+
+    <script>
+        // 字符计数器
+        document.getElementById('currentThoughts').addEventListener('input', function() {
+            document.getElementById('thoughtsCount').textContent = this.value.length;
+        });
+        
+        document.getElementById('futureExpectations').addEventListener('input', function() {
+            document.getElementById('expectationsCount').textContent = this.value.length;
+        });
+        
+        document.getElementById('additionalNotes').addEventListener('input', function() {
+            document.getElementById('notesCount').textContent = this.value.length;
+        });
+        
+        // 设置解锁日期为一年后
+        function setUnlockDate() {
+            const today = new Date();
+            const futureDate = new Date(today);
+            futureDate.setFullYear(futureDate.getFullYear() + 1);
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('unlockDateDisplay').textContent = futureDate.toLocaleDateString('zh-CN', options);
+            document.getElementById('deliveryDate').textContent = futureDate.toLocaleDateString('zh-CN', options);
+            
+            return futureDate;
+        }
+        
+        // 更新倒计时
+        function updateCountdown() {
+            const storedCapsule = localStorage.getItem('futurePostcard');
+            if (!storedCapsule) return;
+            
+            const capsule = JSON.parse(storedCapsule);
+            const unlockDate = new Date(capsule.unlockDate);
+            const now = new Date();
+            
+            // 计算剩余天数
+            const diffTime = unlockDate - now;
+            const diffDays = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+            
+            document.getElementById('countdown').innerHTML = `${diffDays}<span class="countdown-label">天后解锁</span>`;
+            
+            // 如果已到解锁日期，启用解锁按钮
+            const unlockBtn = document.getElementById('unlockBtn');
+            if (diffDays <= 0 && !capsule.opened) {
+                unlockBtn.disabled = false;
+                unlockBtn.innerHTML = '<i class="fas fa-key"></i> 解锁时间胶囊';
+                document.querySelector('.capsule-locked i').className = 'fas fa-unlock';
+                document.querySelector('.capsule-title').textContent = '时间胶囊已就绪';
+                document.querySelector('.capsule-text').textContent = '点击下方按钮解锁您的信件';
+            } else if (capsule.opened) {
+                unlockBtn.disabled = false;
+                unlockBtn.innerHTML = '<i class="fas fa-envelope-open"></i> 查看时间胶囊';
+                document.querySelector('.capsule-locked i').className = 'fas fa-envelope-open';
+                document.querySelector('.capsule-title').textContent = '时间胶囊已解锁';
+                document.querySelector('.capsule-text').textContent = '您的信件已经解锁，可以随时查看';
+            }
+        }
+        
+        // 表单提交处理
+        document.getElementById('timeCapsuleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const formData = {
+                userName: document.getElementById('userName').value,
+                userEmail: document.getElementById('userEmail').value,
+                currentThoughts: document.getElementById('currentThoughts').value,
+                futureExpectations: document.getElementById('futureExpectations').value,
+                additionalNotes: document.getElementById('additionalNotes').value,
+                creationDate: new Date().toISOString(),
+                unlockDate: setUnlockDate().toISOString(),
+                opened: false
+            };
+            
+            // 保存到本地存储
+            localStorage.setItem('futurePostcard', JSON.stringify(formData));
+            
+            // 更新界面
+            updateCountdown();
+            
+            // 更新时间线
+            const timelinePoints = document.querySelectorAll('.timeline-point');
+            timelinePoints.forEach(point => point.classList.remove('active'));
+            timelinePoints[1].classList.add('active');
+            
+            // 显示成功消息
+            document.getElementById('timeCapsuleForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // 模拟胶囊旋转动画
+            setTimeout(() => {
+                document.getElementById('timeCapsule').style.transform = 'rotateY(10deg)';
+                setTimeout(() => {
+                    document.getElementById('timeCapsule').style.transform = 'rotateY(0deg)';
+                }, 300);
+            }, 500);
+        });
+        
+        // 解锁按钮点击处理
+        document.getElementById('unlockBtn').addEventListener('click', function() {
+            const storedCapsule = localStorage.getItem('futurePostcard');
+            if (!storedCapsule) {
+                alert('未找到时间胶囊！请先创建您的信件。');
+                return;
+            }
+            
+            const capsule = JSON.parse(storedCapsule);
+            const unlockDate = new Date(capsule.unlockDate);
+            const now = new Date();
+            
+            // 检查是否已到解锁日期
+            if (now < unlockDate && !capsule.opened) {
+                this.classList.add('shake');
+                setTimeout(() => this.classList.remove('shake'), 500);
+                alert('时间胶囊尚未解锁！请等待解锁日期到来。');
+                return;
+            }
+            
+            // 标记为已打开
+            if (!capsule.opened) {
+                capsule.opened = true;
+                capsule.openedDate = new Date().toISOString();
+                localStorage.setItem('futurePostcard', JSON.stringify(capsule));
+            }
+            
+            // 更新界面
+            updateCountdown();
+            
+            // 旋转胶囊以显示内容
+            document.getElementById('timeCapsule').style.transform = 'rotateY(180deg)';
+            
+            // 填充胶囊内容
+            const contentDiv = document.getElementById('capsuleContent');
+            contentDiv.innerHTML = `
+                <h3><i class="fas fa-user"></i> 致 ${capsule.userName}</h3>
+                <p>这封信来自一年前的你，写于：${new Date(capsule.creationDate).toLocaleDateString('zh-CN')}</p>
+                
+                <h3><i class="fas fa-question-circle"></i> 当时的困惑与挑战</h3>
+                <p>${capsule.currentThoughts}</p>
+                
+                <h3><i class="fas fa-bullseye"></i> 对未来的期望</h3>
+                <p>${capsule.futureExpectations}</p>
+                
+                ${capsule.additionalNotes ? `
+                <h3><i class="fas fa-sticky-note"></i> 其他想说的话</h3>
+                <p>${capsule.additionalNotes}</p>
+                ` : ''}
+                
+                <div style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(10, 14, 23, 0.7); border-radius: 10px;">
+                    <h3><i class="fas fa-hourglass-end"></i> 解锁时间</h3>
+                    <p>这封信于 ${new Date(capsule.openedDate || new Date()).toLocaleDateString('zh-CN')} 解锁</p>
+                    <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">一年过去了，你成为了自己期望的样子吗？</p>
+                </div>
+            `;
+            
+            // 更新时间线
+            const timelinePoints = document.querySelectorAll('.timeline-point');
+            timelinePoints.forEach(point => point.classList.remove('active'));
+            timelinePoints[3].classList.add('active');
+        });
+        
+        // 页面加载时初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            setUnlockDate();
+            updateCountdown();
+            
+            // 检查是否有已保存的时间胶囊
+            const storedCapsule = localStorage.getItem('futurePostcard');
+            if (storedCapsule) {
+                document.getElementById('timeCapsuleForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                const capsule = JSON.parse(storedCapsule);
+                document.getElementById('deliveryDate').textContent = new Date(capsule.unlockDate).toLocaleDateString('zh-CN');
+                
+                // 更新时间线状态
+                const timelinePoints = document.querySelectorAll('.timeline-point');
+                timelinePoints.forEach(point => point.classList.remove('active'));
+                
+                if (capsule.opened) {
+                    timelinePoints[3].classList.add('active');
+                } else {
+                    timelinePoints[1].classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

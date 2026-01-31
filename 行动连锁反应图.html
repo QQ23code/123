@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行动连锁反应图 | 可视化微小行动的长期价值</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --accent-light: #5dade2;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --row-odd: #f8fafc;
+            --row-even: #f0f7ff;
+            --row-highlight: #e3f2fd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #9b59b6);
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 20px auto 0;
+        }
+        
+        /* 主内容布局 */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* 左侧控制面板 */
+        .control-panel {
+            flex: 1;
+            min-width: 320px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+        
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            color: var(--accent);
+        }
+        
+        /* 输入区域 */
+        .input-section {
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .input-hint {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 8px;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: var(--secondary);
+            border: 2px solid #e0e6ed;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        /* 右侧表格区域 */
+        .table-container {
+            flex: 2;
+            min-width: 320px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .table-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .table-title i {
+            color: var(--success);
+        }
+        
+        /* 表格样式 */
+        .reactions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            flex: 1;
+        }
+        
+        .reactions-table thead {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .reactions-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .reactions-table th:first-child {
+            border-top-left-radius: 8px;
+        }
+        
+        .reactions-table th:last-child {
+            border-top-right-radius: 8px;
+        }
+        
+        .reactions-table tbody tr {
+            border-bottom: 1px solid #eaeaea;
+            transition: all 0.2s ease;
+        }
+        
+        .reactions-table tbody tr:nth-child(odd) {
+            background-color: var(--row-odd);
+        }
+        
+        .reactions-table tbody tr:nth-child(even) {
+            background-color: var(--row-even);
+        }
+        
+        .reactions-table tbody tr:hover {
+            background-color: var(--row-highlight);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .reactions-table td {
+            padding: 16px 20px;
+            vertical-align: top;
+        }
+        
+        .sequence-cell {
+            width: 70px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+        
+        .benefit-cell {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .actions-cell {
+            width: 100px;
+            text-align: center;
+        }
+        
+        .action-icons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .action-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #666;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .action-icon:hover {
+            transform: scale(1.1);
+            background-color: white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .edit-icon:hover {
+            color: var(--accent);
+        }
+        
+        .delete-icon:hover {
+            color: #e74c3c;
+        }
+        
+        /* 空状态 */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            color: #95a5a6;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* 保存和加载区域 */
+        .save-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .save-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .save-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .save-controls .btn {
+            flex: 1;
+        }
+        
+        /* 添加好处表单 */
+        .add-benefit-form {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px dashed #d0d7e0;
+        }
+        
+        .form-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #d0d7e0;
+            border-radius: 8px;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        /* 保存的连锁反应列表 */
+        .saved-reactions {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .saved-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .saved-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .saved-item {
+            padding: 12px 18px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .saved-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .saved-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .saved-item-action {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background-color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .saved-item-action:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            margin-top: 50px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .control-panel, .table-container {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .reactions-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+            }
+            
+            .save-controls {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .control-panel, .table-container {
+                padding: 20px;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .reactions-table th, .reactions-table td {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">行动连锁反应图</h1>
+            <p class="subtitle">一行行可视化微小积极行动的长期价值，发现一个简单行动可能带来的连锁积极后果</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- 左侧控制面板 -->
+            <div class="control-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-plus-circle"></i>
+                    创建你的行动链
+                </h2>
+                
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="initialAction">
+                            <i class="fas fa-running"></i>
+                            你的微小积极行动
+                        </label>
+                        <input type="text" id="initialAction" placeholder="例如：今天去散步15分钟">
+                        <div class="input-hint">从一个简单、可执行的积极行动开始</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="actionCategory">
+                            <i class="fas fa-tags"></i>
+                            行动类别
+                        </label>
+                        <select id="actionCategory">
+                            <option value="health">健康与运动</option>
+                            <option value="learning">学习与成长</option>
+                            <option value="social">社交与人际</option>
+                            <option value="work">工作与效率</option>
+                            <option value="home">家居与生活</option>
+                            <option value="mindfulness">正念与心理</option>
+                            <option value="environment">环境与公益</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="actionDetails">
+                            <i class="fas fa-info-circle"></i>
+                            行动详情（可选）
+                        </label>
+                        <textarea id="actionDetails" placeholder="描述你的行动细节..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="generateBenefits">
+                        <i class="fas fa-magic"></i>
+                        生成连锁好处
+                    </button>
+                    <button class="btn btn-success" id="clearAll">
+                        <i class="fas fa-trash-alt"></i>
+                        清空所有
+                    </button>
+                </div>
+                
+                <!-- 添加好处表单 -->
+                <div class="add-benefit-form">
+                    <h3 class="form-title">
+                        <i class="fas fa-plus-square"></i>
+                        添加自定义好处
+                    </h3>
+                    <div class="form-row">
+                        <input type="text" id="newBenefit" class="form-input" placeholder="输入一个新的好处...">
+                        <button class="btn btn-success" id="addBenefitBtn">
+                            <i class="fas fa-plus"></i>
+                            添加
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 保存和加载区域 -->
+                <div class="save-section">
+                    <h3 class="save-title">保存你的连锁反应</h3>
+                    <div class="save-controls">
+                        <button class="btn btn-primary" id="saveReactionBtn">
+                            <i class="fas fa-save"></i>
+                            保存当前
+                        </button>
+                        <button class="btn btn-secondary" id="loadReactionBtn">
+                            <i class="fas fa-folder-open"></i>
+                            加载已有
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 保存的连锁反应列表 -->
+                <div class="saved-reactions" id="savedReactionsSection">
+                    <h3 class="saved-title">已保存的连锁反应</h3>
+                    <div class="saved-list" id="savedReactionsList">
+                        <!-- 已保存的连锁反应将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧表格区域 -->
+            <div class="table-container">
+                <h2 class="table-title">
+                    <i class="fas fa-list-ul"></i>
+                    连锁好处列表
+                </h2>
+                
+                <table class="reactions-table">
+                    <thead>
+                        <tr>
+                            <th width="70">#</th>
+                            <th>连锁积极后果</th>
+                            <th width="100">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="benefitsTableBody">
+                        <!-- 空状态 -->
+                        <tr id="emptyTableRow">
+                            <td colspan="3">
+                                <div class="empty-state">
+                                    <i class="fas fa-list-alt"></i>
+                                    <h3>尚未生成连锁好处</h3>
+                                    <p>输入一个微小积极行动，点击"生成连锁好处"按钮，查看它可能带来的积极后果。</p>
+                                    <p>或者直接在左侧"添加自定义好处"。</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="action-buttons" style="margin-top: 20px;">
+                    <button class="btn btn-warning" id="exportBtn">
+                        <i class="fas fa-file-export"></i>
+                        导出为文本
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>行动连锁反应图生成器 &copy; 2023 | 可视化微小行动的长期价值，激励积极生活</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">设计理念：每一个微小积极行动都可能引发连锁积极反应，创造更美好的生活。</p>
+        </footer>
+    </div>
+
+    <script>
+        // 连锁反应数据
+        const chainReactions = {
+            // 健康与运动类别
+            health: [
+                "促进血液循环，提高身体活力",
+                "释放内啡肽，立即改善心情",
+                "提高新陈代谢，有助于维持健康体重",
+                "增强心肺功能，提高耐力",
+                "减轻压力，提高夜间睡眠质量",
+                "长期坚持可降低慢性病风险",
+                "改善身体姿势，减少肌肉疼痛",
+                "增加阳光暴露，提升维生素D水平"
+            ],
+            
+            // 学习与成长类别
+            learning: [
+                "获取新知识或观点，拓宽视野",
+                "刺激大脑活动，增强认知功能",
+                "扩大词汇量和语言表达能力",
+                "培养专注力和深度思考能力",
+                "提供与他人交流的新话题",
+                "长期积累形成完整的知识体系",
+                "增强自信心和自我效能感",
+                "可能激发新的兴趣和热情"
+            ],
+            
+            // 社交与人际类别
+            social: [
+                "维系和加强友情或亲情关系",
+                "让对方感到被关心和重视",
+                "可能收到积极回复，改善心情",
+                "为深入交流和建立信任创造机会",
+                "增强社交安全感和归属感",
+                "建立互相关心的健康习惯",
+                "提升沟通和倾听技巧",
+                "扩大社交网络，创造新机会"
+            ],
+            
+            // 工作与效率类别
+            work: [
+                "创造整洁有序的工作环境",
+                "减少寻找物品的时间浪费",
+                "提高工作效率和产出质量",
+                "减少视觉干扰，增强专注力",
+                "带来秩序感和控制感",
+                "提升工作满意度和成就感",
+                "减少决策疲劳，保留精力给重要任务",
+                "可能提前完成任务，获得额外时间"
+            ],
+            
+            // 家居与生活类别
+            home: [
+                "房间看起来更整洁舒适",
+                "带来秩序感和小小的成就感",
+                "改善睡眠环境，提升休息质量",
+                "培养自律和负责任的生活习惯",
+                "可能激发整理其他区域的动力",
+                "提升居家幸福感和生活品质",
+                "减少杂乱带来的心理压力",
+                "为来访者创造良好印象"
+            ],
+            
+            // 正念与心理类别
+            mindfulness: [
+                "立即降低压力水平，平静心情",
+                "增加氧气供应，清醒头脑",
+                "中断焦虑和负面思维的循环",
+                "增强对当下的觉知和专注",
+                "为理性思考和决策创造条件",
+                "培养应对压力的健康习惯",
+                "改善情绪调节能力",
+                "长期改善心理健康和生活满意度"
+            ],
+            
+            // 环境与公益类别
+            environment: [
+                "减少环境污染，保护自然资源",
+                "促进资源的回收和再利用",
+                "培养环保意识和责任感",
+                "可能影响他人也参与环保行动",
+                "为可持续发展做出实际贡献",
+                "带来社会责任感满足感",
+                "节约能源，降低个人碳足迹",
+                "创造更清洁、健康的生活环境"
+            ]
+        };
+        
+        // 默认连锁反应（当找不到匹配时使用）
+        const defaultChain = [
+            "完成了一个小目标，获得成就感",
+            "增强自我效能感，相信自己能完成更多事情",
+            "可能形成积极习惯，带来长期改变",
+            "改善心情，为其他活动提供能量",
+            "可能影响他人，创造积极环境",
+            "积累微小进步，最终达成大目标",
+            "提升自我形象和自我价值感",
+            "创造积极循环，吸引更多积极事物"
+        ];
+        
+        // DOM元素
+        const initialActionInput = document.getElementById('initialAction');
+        const actionCategorySelect = document.getElementById('actionCategory');
+        const actionDetailsTextarea = document.getElementById('actionDetails');
+        const generateButton = document.getElementById('generateBenefits');
+        const clearButton = document.getElementById('clearAll');
+        const newBenefitInput = document.getElementById('newBenefit');
+        const addBenefitButton = document.getElementById('addBenefitBtn');
+        const saveReactionButton = document.getElementById('saveReactionBtn');
+        const loadReactionButton = document.getElementById('loadReactionBtn');
+        const benefitsTableBody = document.getElementById('benefitsTableBody');
+        const emptyTableRow = document.getElementById('emptyTableRow');
+        const exportButton = document.getElementById('exportBtn');
+        const savedReactionsList = document.getElementById('savedReactionsList');
+        const savedReactionsSection = document.getElementById('savedReactionsSection');
+        
+        // 应用数据
+        let benefits = [];
+        let savedReactions = [];
+        let nextBenefitId = 1;
+        
+        // 初始化页面
+        function initPage() {
+            // 加载保存的连锁反应
+            loadSavedReactions();
+            
+            // 添加事件监听器
+            generateButton.addEventListener('click', generateBenefits);
+            clearButton.addEventListener('click', clearAllBenefits);
+            addBenefitButton.addEventListener('click', addCustomBenefit);
+            saveReactionButton.addEventListener('click', saveCurrentReaction);
+            loadReactionButton.addEventListener('click', showLoadDialog);
+            exportButton.addEventListener('click', exportBenefits);
+            
+            // 输入框回车键支持
+            initialActionInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    generateBenefits();
+                }
+            });
+            
+            newBenefitInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addCustomBenefit();
+                }
+            });
+            
+            // 设置示例数据
+            setExampleData();
+            
+            // 初始动作输入框获得焦点
+            initialActionInput.focus();
+        }
+        
+        // 设置示例数据
+        function setExampleData() {
+            initialActionInput.value = "今天去散步15分钟";
+            actionCategorySelect.value = "health";
+            actionDetailsTextarea.value = "在小区或附近公园散步15分钟，呼吸新鲜空气，活动身体";
+        }
+        
+        // 生成连锁好处
+        function generateBenefits() {
+            const action = initialActionInput.value.trim();
+            const category = actionCategorySelect.value;
+            const details = actionDetailsTextarea.value.trim();
+            
+            if (!action) {
+                alert("请输入一个微小积极行动！");
+                initialActionInput.focus();
+                return;
+            }
+            
+            // 获取连锁反应
+            let chain = chainReactions[category] || defaultChain;
+            
+            // 清空现有好处
+            benefits = [];
+            nextBenefitId = 1;
+            
+            // 创建初始行动作为第一个好处
+            benefits.push({
+                id: nextBenefitId++,
+                text: `采取行动：${action}${details ? `（${details}）` : ''}`,
+                isCustom: false
+            });
+            
+            // 添加连锁反应好处
+            chain.forEach((benefitText) => {
+                benefits.push({
+                    id: nextBenefitId++,
+                    text: benefitText,
+                    isCustom: false
+                });
+            });
+            
+            // 渲染表格
+            renderBenefitsTable();
+        }
+        
+        // 添加自定义好处
+        function addCustomBenefit() {
+            const benefitText = newBenefitInput.value.trim();
+            
+            if (!benefitText) {
+                alert("请输入好处内容！");
+                newBenefitInput.focus();
+                return;
+            }
+            
+            // 如果是第一次添加，清空空状态
+            if (benefits.length === 0) {
+                benefitsTableBody.innerHTML = '';
+            }
+            
+            // 添加好处
+            benefits.push({
+                id: nextBenefitId++,
+                text: benefitText,
+                isCustom: true
+            });
+            
+            // 清空输入框
+            newBenefitInput.value = '';
+            
+            // 重新聚焦输入框
+            newBenefitInput.focus();
+            
+            // 渲染表格
+            renderBenefitsTable();
+        }
+        
+        // 编辑好处
+        function editBenefit(benefitId) {
+            const benefit = benefits.find(b => b.id === benefitId);
+            if (!benefit) return;
+            
+            const newText = prompt("编辑好处内容：", benefit.text);
+            if (newText !== null && newText.trim() !== '') {
+                benefit.text = newText.trim();
+                benefit.isCustom = true; // 标记为自定义
+                renderBenefitsTable();
+            }
+        }
+        
+        // 删除好处
+        function deleteBenefit(benefitId) {
+            if (!confirm("确定要删除这个好处吗？")) return;
+            
+            // 从数组中移除
+            benefits = benefits.filter(b => b.id !== benefitId);
+            
+            // 重新渲染表格
+            renderBenefitsTable();
+            
+            // 如果没有好处了，显示空状态
+            if (benefits.length === 0) {
+                showEmptyState();
+            }
+        }
+        
+        // 上移好处
+        function moveBenefitUp(benefitId) {
+            const index = benefits.findIndex(b => b.id === benefitId);
+            if (index <= 0) return; // 已经在最上面
+            
+            // 交换位置
+            [benefits[index], benefits[index - 1]] = [benefits[index - 1], benefits[index]];
+            
+            // 渲染表格
+            renderBenefitsTable();
+        }
+        
+        // 下移好处
+        function moveBenefitDown(benefitId) {
+            const index = benefits.findIndex(b => b.id === benefitId);
+            if (index >= benefits.length - 1) return; // 已经在最下面
+            
+            // 交换位置
+            [benefits[index], benefits[index + 1]] = [benefits[index + 1], benefits[index]];
+            
+            // 渲染表格
+            renderBenefitsTable();
+        }
+        
+        // 渲染好处表格
+        function renderBenefitsTable() {
+            // 清空表格
+            benefitsTableBody.innerHTML = '';
+            
+            if (benefits.length === 0) {
+                // 显示空状态
+                showEmptyState();
+                return;
+            }
+            
+            // 添加每一行
+            benefits.forEach((benefit, index) => {
+                const row = document.createElement('tr');
+                
+                // 添加行类以区分奇偶行
+                if (index % 2 === 0) {
+                    row.style.backgroundColor = 'var(--row-odd)';
+                } else {
+                    row.style.backgroundColor = 'var(--row-even)';
+                }
+                
+                row.innerHTML = `
+                    <td class="sequence-cell">${index + 1}</td>
+                    <td class="benefit-cell">
+                        ${benefit.text}
+                        ${benefit.isCustom ? '<span style="font-size:0.8rem; color:#666; margin-left:10px;">(自定义)</span>' : ''}
+                    </td>
+                    <td class="actions-cell">
+                        <div class="action-icons">
+                            <div class="action-icon edit-icon" onclick="editBenefit(${benefit.id})" title="编辑">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div class="action-icon delete-icon" onclick="deleteBenefit(${benefit.id})" title="删除">
+                                <i class="fas fa-trash-alt"></i>
+                            </div>
+                            <div class="action-icon" onclick="moveBenefitUp(${benefit.id})" title="上移" ${index === 0 ? 'style="opacity:0.3; cursor:not-allowed;"' : ''}>
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="action-icon" onclick="moveBenefitDown(${benefit.id})" title="下移" ${index === benefits.length - 1 ? 'style="opacity:0.3; cursor:not-allowed;"' : ''}>
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                        </div>
+                    </td>
+                `;
+                
+                benefitsTableBody.appendChild(row);
+            });
+        }
+        
+        // 显示空状态
+        function showEmptyState() {
+            benefitsTableBody.innerHTML = '';
+            const emptyRow = document.createElement('tr');
+            emptyRow.id = 'emptyTableRow';
+            emptyRow.innerHTML = `
+                <td colspan="3">
+                    <div class="empty-state">
+                        <i class="fas fa-list-alt"></i>
+                        <h3>尚未生成连锁好处</h3>
+                        <p>输入一个微小积极行动，点击"生成连锁好处"按钮，查看它可能带来的积极后果。</p>
+                        <p>或者直接在左侧"添加自定义好处"。</p>
+                    </div>
+                </td>
+            `;
+            benefitsTableBody.appendChild(emptyRow);
+        }
+        
+        // 清空所有好处
+        function clearAllBenefits() {
+            if (benefits.length === 0) return;
+            
+            if (confirm("确定要清空所有好处吗？")) {
+                benefits = [];
+                nextBenefitId = 1;
+                initialActionInput.value = '';
+                actionDetailsTextarea.value = '';
+                renderBenefitsTable();
+            }
+        }
+        
+        // 保存当前连锁反应
+        function saveCurrentReaction() {
+            const action = initialActionInput.value.trim();
+            const category = actionCategorySelect.value;
+            const details = actionDetailsTextarea.value.trim();
+            
+            if (!action) {
+                alert("请输入一个行动来保存！");
+                initialActionInput.focus();
+                return;
+            }
+            
+            if (benefits.length === 0) {
+                alert("没有好处可保存，请先生成或添加好处！");
+                return;
+            }
+            
+            const name = prompt("为这个连锁反应命名：", `${action}的连锁反应`);
+            if (!name || name.trim() === '') return;
+            
+            const reactionName = name.trim();
+            
+            // 创建保存对象
+            const reactionToSave = {
+                id: Date.now(), // 使用时间戳作为ID
+                name: reactionName,
+                action: action,
+                category: category,
+                details: details,
+                benefits: JSON.parse(JSON.stringify(benefits)), // 深拷贝数组
+                nextBenefitId: nextBenefitId,
+                date: new Date().toLocaleString()
+            };
+            
+            // 添加到保存列表
+            savedReactions.push(reactionToSave);
+            
+            // 保存到localStorage
+            localStorage.setItem('savedReactions', JSON.stringify(savedReactions));
+            
+            // 更新保存列表显示
+            renderSavedReactionsList();
+            
+            alert(`连锁反应"${reactionName}"已保存！`);
+        }
+        
+        // 加载保存的连锁反应
+        function loadSavedReactions() {
+            const saved = localStorage.getItem('savedReactions');
+            if (saved) {
+                savedReactions = JSON.parse(saved);
+                renderSavedReactionsList();
+            }
+            
+            // 如果没有保存的反应，隐藏该区域
+            if (savedReactions.length === 0) {
+                savedReactionsSection.style.display = 'none';
+            } else {
+                savedReactionsSection.style.display = 'block';
+            }
+        }
+        
+        // 渲染保存的连锁反应列表
+        function renderSavedReactionsList() {
+            savedReactionsList.innerHTML = '';
+            
+            if (savedReactions.length === 0) {
+                savedReactionsList.innerHTML = '<div style="text-align:center; padding:15px; color:#777;">暂无保存的连锁反应</div>';
+                savedReactionsSection.style.display = 'none';
+                return;
+            }
+            
+            savedReactions.forEach(reaction => {
+                const item = document.createElement('div');
+                item.className = 'saved-item';
+                item.innerHTML = `
+                    <div>
+                        <strong>${reaction.name}</strong>
+                        <div style="font-size:0.9rem; color:#666; margin-top:3px;">
+                            ${reaction.action} • ${reaction.date}
+                        </div>
+                    </div>
+                    <div class="saved-item-actions">
+                        <div class="saved-item-action" onclick="loadReaction(${reaction.id})" title="加载">
+                            <i class="fas fa-folder-open" style="color:#3498db;"></i>
+                        </div>
+                        <div class="saved-item-action" onclick="deleteSavedReaction(${reaction.id})" title="删除">
+                            <i class="fas fa-trash-alt" style="color:#e74c3c;"></i>
+                        </div>
+                    </div>
+                `;
+                
+                savedReactionsList.appendChild(item);
+            });
+            
+            savedReactionsSection.style.display = 'block';
+        }
+        
+        // 加载保存的连锁反应
+        function loadReaction(reactionId) {
+            const reaction = savedReactions.find(r => r.id === reactionId);
+            if (!reaction) return;
+            
+            if (confirm(`加载连锁反应"${reaction.name}"？当前未保存的更改将会丢失。`)) {
+                // 设置输入框值
+                initialActionInput.value = reaction.action;
+                actionCategorySelect.value = reaction.category;
+                actionDetailsTextarea.value = reaction.details || '';
+                
+                // 设置好处
+                benefits = JSON.parse(JSON.stringify(reaction.benefits));
+                nextBenefitId = reaction.nextBenefitId || benefits.length + 1;
+                
+                // 渲染表格
+                renderBenefitsTable();
+                
+                // 滚动到顶部
+                window.scrollTo(0, 0);
+                
+                alert(`连锁反应"${reaction.name}"已加载！`);
+            }
+        }
+        
+        // 显示加载对话框
+        function showLoadDialog() {
+            if (savedReactions.length === 0) {
+                alert("暂无保存的连锁反应！");
+                return;
+            }
+            
+            // 创建选择列表
+            let list = "选择要加载的连锁反应：\n\n";
+            savedReactions.forEach((reaction, index) => {
+                list += `${index + 1}. ${reaction.name} (${reaction.action})\n`;
+            });
+            
+            const choice = prompt(list + "\n请输入编号：");
+            if (!choice) return;
+            
+            const index = parseInt(choice) - 1;
+            if (isNaN(index) || index < 0 || index >= savedReactions.length) {
+                alert("无效的选择！");
+                return;
+            }
+            
+            loadReaction(savedReactions[index].id);
+        }
+        
+        // 删除保存的连锁反应
+        function deleteSavedReaction(reactionId) {
+            if (!confirm("确定要删除这个保存的连锁反应吗？")) return;
+            
+            // 从数组中移除
+            savedReactions = savedReactions.filter(r => r.id !== reactionId);
+            
+            // 保存到localStorage
+            localStorage.setItem('savedReactions', JSON.stringify(savedReactions));
+            
+            // 更新保存列表显示
+            renderSavedReactionsList();
+        }
+        
+        // 导出为文本
+        function exportBenefits() {
+            if (benefits.length === 0) {
+                alert("没有好处可导出！");
+                return;
+            }
+            
+            const action = initialActionInput.value.trim() || "未命名行动";
+            const category = actionCategorySelect.options[actionCategorySelect.selectedIndex].text;
+            const details = actionDetailsTextarea.value.trim();
+            
+            let text = `行动连锁反应图 - ${action}\n`;
+            text += `生成时间: ${new Date().toLocaleString()}\n`;
+            text += `行动类别: ${category}\n`;
+            if (details) text += `行动详情: ${details}\n`;
+            text += "=".repeat(50) + "\n\n";
+            
+            text += "连锁积极后果:\n\n";
+            benefits.forEach((benefit, index) => {
+                text += `${index + 1}. ${benefit.text}\n`;
+            });
+            
+            text += "\n" + "=".repeat(50) + "\n";
+            text += "每一个微小积极行动都可能引发连锁积极反应，创造更美好的生活！\n";
+            
+            // 创建下载
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `行动连锁反应_${action}_${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+        
+        // 将函数暴露给全局作用域，以便onclick调用
+        window.editBenefit = editBenefit;
+        window.deleteBenefit = deleteBenefit;
+        window.moveBenefitUp = moveBenefitUp;
+        window.moveBenefitDown = moveBenefitDown;
+        window.loadReaction = loadReaction;
+        window.deleteSavedReaction = deleteSavedReaction;
+    </script>
+</body>
+</html>
